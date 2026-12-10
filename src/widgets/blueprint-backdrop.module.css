@@ -1,0 +1,79 @@
+.backdrop {
+  --cell: 32px;
+  --major: calc(var(--cell) * 4);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  background-image:
+    linear-gradient(#ffffff14 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff14 1px, transparent 1px),
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: var(--major) var(--major), var(--major) var(--major), var(--cell) var(--cell), var(--cell) var(--cell);
+  -webkit-mask-image: radial-gradient(ellipse 85% 95% at 62% 45%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse 85% 95% at 62% 45%, #000 30%, transparent 85%);
+}
+.glow {
+  position: absolute;
+  top: -25%;
+  left: 42%;
+  width: 62cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #0a66c259, transparent);
+  animation: breathe 14s ease-in-out infinite alternate;
+}
+.glow + .glow {
+  top: 38%;
+  left: 2%;
+  width: 42cqw;
+  background: radial-gradient(closest-side, #f5b3011f, transparent);
+  animation-duration: 18s;
+  animation-delay: -6s;
+  animation-direction: alternate-reverse;
+}
+.pulse {
+  --color: #4da3ff;
+  position: absolute;
+  border-radius: 2px;
+  opacity: 0;
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--color) 55%, transparent);
+  animation: var(--duration) linear var(--delay) infinite;
+}
+.pulse[data-tone='amber'] { --color: var(--gold); }
+.pulse[data-axis='x'] {
+  top: calc(var(--line) * var(--cell));
+  left: 0;
+  width: 160px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color));
+  animation-name: pulse-x;
+}
+.pulse[data-axis='y'] {
+  top: 0;
+  left: calc(var(--line) * var(--cell));
+  width: 1px;
+  height: 120px;
+  background: linear-gradient(180deg, transparent, var(--color));
+  animation-name: pulse-y;
+}
+@keyframes breathe {
+  from { opacity: .65; transform: translate(0, 0) scale(1); }
+  to { opacity: 1; transform: translate(-6%, 8%) scale(1.15); }
+}
+@keyframes pulse-x {
+  0% { opacity: 0; transform: translateX(-160px); }
+  12%, 88% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(100cqw); }
+}
+@keyframes pulse-y {
+  0% { opacity: 0; transform: translateY(-120px); }
+  12%, 88% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(100cqh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow { animation: none; }
+  .pulse { display: none; }
+}

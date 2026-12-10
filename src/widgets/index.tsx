@@ -1,0 +1,165 @@
+import { useId, useRef, useState } from 'react'
+import { Link, NavLink } from 'react-router'
+import { useTranslation } from 'react-i18next'
+import { FeedbackButton, PhoneLink, WhatsAppLink } from '../features/contacts'
+import { LanguageMenu, LanguageOptions } from '../features/language'
+import {
+  brand, contacts, emailHref, languageLabels, languageNames, phoneHref, route, sectors, type Language, type Section,
+} from '../shared/site'
+import {
+  CheckIcon, CloseIcon, Container, Dropdown, MailIcon, MapPinIcon, MenuIcon, PhoneIcon, useExitAnimation,
+} from '../shared/ui'
+import styles from './widgets.module.css'
+
+export { BlueprintBackdrop } from './blueprint-backdrop'
+export { Consultation } from './consultation'
+export { HeroSlider } from './hero-slider'
+
+type NavigationProps = { language: Language; section: Section }
+
+export function Header({ language, section }: NavigationProps) {
+  const { t } = useTranslation()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menu = useRef<HTMLDivElement>(null)
+  const { visible: menuVisible, closing: menuClosing } = useExitAnimation(menuOpen, menu)
+  const menuId = useId()
+  const home = route(language)
+
+  return (
+    <header
+      className={styles.header}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && !(event.target as Element).closest('dialog')) setMenuOpen(false)
+      }}
+    >
+      <Container className={styles.headerContent}>
+        <Link to={home} className={styles.brand}>
+          {brand}
+        </Link>
+        <div
+          ref={menu}
+          id={menuId}
+          className={styles.menu}
+          data-open={menuVisible}
+          data-closing={menuClosing}
+          onClick={event => {
+            if ((event.target as Element).closest('a')) setMenuOpen(false)
+          }}
+        >
+          <nav className={styles.mainNav} aria-label={t('nav.main')}>
+            <NavLink to={home} end>{t('nav.home')}</NavLink>
+            <Dropdown label={t('nav.sectors')} className={styles.services}>
+              {sectors.map(sector => (
+                <NavLink key={sector} to={route(language, sector)}>{t(`sectors.${sector}.name`)}</NavLink>
+              ))}
+            </Dropdown>
+            <NavLink to={route(language, 'projects')}>{t('nav.projects')}</NavLink>
+            <NavLink to={route(language, 'contacts')}>{t('nav.contacts')}</NavLink>
+            <NavLink to={route(language, 'about')}>{t('nav.about')}</NavLink>
+            <Dropdown
+              label={<>{t('nav.language')}<span className={styles.languageCode}>{languageLabels[language]}</span></>}
+              ariaLabel={`${t('nav.language')}: ${languageNames[language]}`}
+              className={`${styles.services} ${styles.menuLanguage}`}
+            >
+              <LanguageOptions section={section} />
+            </Dropdown>
+          </nav>
+          <div className={styles.contact}>
+            <PhoneLink className={styles.phone} />
+            <WhatsAppLink />
+          </div>
+          <FeedbackButton className={styles.menuAction} />
+        </div>
+        <FeedbackButton className={styles.barAction} />
+        <div className={styles.headerActions}>
+          <div className={styles.barWhatsapp}>
+            <WhatsAppLink />
+          </div>
+          <div className={styles.barLanguage}>
+            <LanguageMenu language={language} section={section} />
+          </div>
+          <button
+            type="button"
+            className={styles.menuToggle}
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            aria-label={t('nav.menu')}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+      </Container>
+    </header>
+  )
+}
+
+const footerPages = ['projects', 'about', 'contacts'] as const
+
+export function Footer({ language }: { language: Language }) {
+  const { t } = useTranslation()
+  return (
+    <footer className={styles.footer}>
+      <Container>
+        <div className={styles.footerContent}>
+          <div className={styles.footerAbout}>
+            <Link to={route(language)} className={styles.brand}>© {brand}</Link>
+            <p>{t('footer.description')}</p>
+          </div>
+          <nav className={styles.footerNav} aria-label={t('nav.sectors')}>
+            <strong>{t('nav.sectors')}</strong>
+            <ul>
+              {sectors.map(sector => (
+                <li key={sector}><NavLink to={route(language, sector)}>{t(`sectors.${sector}.name`)}</NavLink></li>
+              ))}
+            </ul>
+          </nav>
+          <nav className={styles.footerNav} aria-label={t('footer.info')}>
+            <strong>{t('footer.info')}</strong>
+            <ul>
+              {footerPages.map(page => (
+                <li key={page}><NavLink to={route(language, page)}>{t(`nav.${page}`)}</NavLink></li>
+              ))}
+            </ul>
+          </nav>
+          <div className={styles.footerNav}>
+            <strong>{t('nav.contacts')}</strong>
+            <ul className={styles.footerContacts}>
+              <li><MapPinIcon />{t('contacts.city')}</li>
+              <li><PhoneIcon /><a href={phoneHref}>{contacts.phone}</a></li>
+              <li><MailIcon /><a href={emailHref}>{contacts.email}</a></li>
+            </ul>
+          </div>
+        </div>
+      </Container>
+    </footer>
+  )
+}
+
+const steps = ['request', 'survey', 'design', 'contract', 'installation', 'handover'] as const
+
+export function Process() {
+  const { t } = useTranslation()
+  return (
+    <section className={styles.process}>
+      <Container>
+        <div className={styles.processHeading}>
+          <p className={styles.processEyebrow}>{t('process.eyebrow')}</p>
+          <h2>{t('process.title')}</h2>
+          <p>{t('process.description')}</p>
+        </div>
+        <ol>
+          {steps.map((step, index) => (
+            <li key={step}>
+              <span className={styles.stepMarker} aria-hidden="true">
+                {index === steps.length - 1 ? <CheckIcon /> : index + 1}
+              </span>
+              <h3>{t(`process.steps.${step}.title`)}</h3>
+              <p>{t(`process.steps.${step}.text`)}</p>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
+  )
+}

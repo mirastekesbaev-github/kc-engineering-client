@@ -1,0 +1,103 @@
+name: Frontend pipeline
+on:
+  pull_request:
+    branches: [develop, master]
+  push:
+    branches: [develop, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    outputs:
+      site: ${{ steps.site.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Select site
+        id: site
+        run: |
+          if [[ -f package-lock.json ]]; then
+            echo 'kind=react' >> "$GITHUB_OUTPUT"
+          else
+            test -f public/coming-soon.html
+            echo 'kind=holding' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v6
+        if: steps.site.outputs.kind == 'react'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.site.outputs.kind == 'react'
+        run: npm ci
+      - if: steps.site.outputs.kind == 'react'
+        run: npm run lint
+      - if: steps.site.outputs.kind == 'react'
+        run: npm test
+      - if: steps.site.outputs.kind == 'react'
+        run: npm run build
+      - if: steps.site.outputs.kind == 'react'
+        run: npx playwright install --with-deps chromium
+      - if: steps.site.outputs.kind == 'react'
+        run: npm run test:e2e
+      - name: Package holding page
+        if: steps.site.outputs.kind == 'holding'
+        run: |
+          mkdir -p dist/media
+          install -m 644 public/coming-soon.html dist/
+          cp -R public/media/coming-soon dist/media/
+          for path in $(sed -nE "s/.*(\/media\/coming-soon\/[a-z0-9.-]+).*/\1/p" dist/coming-soon.html); do
+            test -s "dist$path"
+          done
+      - name: Archive verified site
+        run: |
+          test ! -e dist/media/team
+          for photo in city cooling facades pipelines power; do
+            test ! -e "dist/media/$photo.jpg"
+          done
+          test -z "$(find dist -type l -print -quit)"
+          tar -C dist -czf site.tar.gz .
+      - uses: actions/upload-artifact@v6
+        with:
+          name: verified-site
+          path: site.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: verify
+    if: >-
+      github.event_name != 'pull_request' &&
+      ((github.ref == 'refs/heads/develop' && needs.verify.outputs.site == 'react') ||
+       (github.ref == 'refs/heads/master' &&
+        (needs.verify.outputs.site == 'holding' || vars.PRODUCTION_REACT_ENABLED == 'true')))
+    runs-on: ubuntu-24.04
+    environment: ${{ github.ref == 'refs/heads/master' && 'production' || 'stage' }}
+    concurrency:
+      group: deploy-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: verified-site
+      - name: Publish verified archive to VPS
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          SITE_KIND: ${{ needs.verify.outputs.site }}
+        run: |
+          : "${DEPLOY_HOST:?}" "${DEPLOY_USER:?}" "${DEPLOY_KEY:?}" "${KNOWN_HOSTS:?}"
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh -T -o BatchMode=yes -o ConnectTimeout=10 -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+            -i "$ssh_dir/key" -l "$DEPLOY_USER" -- "$DEPLOY_HOST" "$SITE_KIND" < site.tar.gz

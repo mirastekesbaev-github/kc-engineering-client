@@ -1,0 +1,16 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-items: center;
+  background: radial-gradient(ellipse at 90% 0%, var(--navy), var(--deep) 70%);
+  color: var(--white);
+  padding: 48px var(--gutter);
+}
+.content { width: min(100%, 760px); margin-inline: auto; }
+.brand { font-size: 1rem; font-weight: 750; }
+.code { margin-block: 28px 10px; color: var(--gold); font-size: 1rem; font-weight: 750; }
+.content h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.12; overflow-wrap: anywhere; }
+.description { color: var(--muted); margin-block: 16px 28px; line-height: 1.55; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.actions button { border: 0; }

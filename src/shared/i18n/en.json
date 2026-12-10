@@ -1,0 +1,378 @@
+{
+  "nav": {
+    "home": "Home",
+    "sectors": "Sectors",
+    "projects": "Our projects",
+    "contacts": "Contacts",
+    "about": "Company",
+    "language": "Site language",
+    "main": "Main navigation",
+    "menu": "Menu"
+  },
+  "region": "Kazakhstan × China",
+  "footer": {
+    "description": "An engineering consortium from Kazakhstan and China: design, equipment supply and turnkey installation of infrastructure projects.",
+    "info": "Information"
+  },
+  "contacts": {
+    "title": "Contacts",
+    "heading": "Get in touch",
+    "description": "We’re here to answer your questions, estimate your project or arrange an engineer’s site visit.",
+    "hours": "Daily 09:00–19:00",
+    "whatsapp": "Message on WhatsApp",
+    "breadcrumb": "Breadcrumb",
+    "office": "Office",
+    "city": "Almaty",
+    "address": "Address to be confirmed",
+    "phone": "Phone",
+    "phoneLabel": "Calls and WhatsApp",
+    "email": "Email",
+    "emailLabel": "General enquiries and requests",
+    "schedule": "Working hours",
+    "weekend": "Open 7 days a week",
+    "map": "Location map",
+    "openMap": "Open in 2GIS",
+    "formEyebrow": "Feedback",
+    "formTitle": "Write to us",
+    "formDescription": "Fill in the form and we will contact you during working hours."
+  },
+  "feedback": {
+    "submit": "Submit request",
+    "modalTitle": "Callback request",
+    "modalDescription": "Leave your contact details and we’ll get in touch.",
+    "callback": "Request a call",
+    "title": "Discuss a project",
+    "description": "Leave your contact details and an engineer will get in touch to clarify the task.",
+    "name": "Name",
+    "phone": "Phone",
+    "message": "Comments",
+    "required": "Please fill in this field",
+    "invalidPhone": "Enter the full phone number",
+    "sentTitle": "Request received",
+    "sentDescription": "We will contact you during business hours.",
+    "close": "Close",
+    "consult": "Get a consultation",
+    "company": "Company",
+    "email": "Email",
+    "invalidEmail": "Enter a valid email",
+    "messagePlaceholder": "Briefly describe your site or task…",
+    "send": "Send message",
+    "consent": "By clicking “Send message”, you agree to the processing of your personal data."
+  },
+  "consultation": {
+    "titleStart": "Start your project",
+    "titleAccent": "today",
+    "description": "Leave a request and an engineer will contact you for a free consultation and a solution tailored to your site.",
+    "points": {
+      "equipment": "Equipment from manufacturers in China and Kazakhstan",
+      "survey": "Engineer site visit and survey",
+      "estimate": "Preliminary project estimate"
+    },
+    "formTitle": "Leave a request"
+  },
+  "products": { "title": "Products" },
+  "projects": { "title": "Our projects" },
+  "upcoming": {
+    "description": "This section is coming soon."
+  },
+  "home": {
+    "title": "Engineering solutions for Kazakhstan’s infrastructure",
+    "description": "Combining Kazakh engineering expertise with Chinese manufacturing capabilities to modernize urban and industrial infrastructure.",
+    "explore": "Explore sector",
+    "sectorsEyebrow": "What we do",
+    "sectorsDescription": "Four engineering sectors, from diagnostics and design to installation and service.",
+    "slider": {
+      "label": "Our sectors in photos",
+      "slide": "Slide {{number}} of {{total}}",
+      "city": "Kazakhstan infrastructure against the city skyline",
+      "pause": "Pause slider",
+      "play": "Play slider"
+    }
+  },
+  "sectors": {
+    "pipelines": {
+      "name": "Pipelines",
+      "description": "Robotic inspection, cleaning and rehabilitation with cured-in-place pipe lining (CIPP).",
+      "title": "Trenchless pipeline rehabilitation"
+    },
+    "power": {
+      "name": "Power networks",
+      "description": "Reconstruction of lines and substations, equipment supply and technical oversight.",
+      "title": "Power network construction and modernization"
+    },
+    "facades": {
+      "name": "Façades",
+      "description": "Façade solutions for buildings and streets using panels manufactured in Almaty.",
+      "title": "Urban façade modernization"
+    },
+    "cooling": {
+      "name": "Climate systems",
+      "description": "From residential split systems to industrial cooling and ventilation.",
+      "title": "Climate systems for buildings and industry"
+    }
+  },
+  "cases": {
+    "eyebrow": "Case studies",
+    "title": "Completed projects",
+    "description": "Examples of the consortium’s work across sectors, from diagnostics and design to installation and handover.",
+    "more": "Read the case",
+    "all": "View all cases",
+    "items": {
+      "pipelines": {
+        "title": "Sewer collector rehabilitation",
+        "text": "Trenchless rehabilitation of a collector section with a CIPP polymer liner without opening the road surface.",
+        "works": ["CCTV inspection", "Robotic cleaning", "CIPP lining", "Acceptance testing"]
+      },
+      "power": {
+        "title": "110 kV substation upgrade",
+        "text": "Replacement of power equipment and relay protection upgrade without disconnecting consumers.",
+        "works": ["Equipment supply", "Installation", "Relay protection", "Technical supervision"]
+      },
+      "facades": {
+        "title": "Residential block facade renewal",
+        "text": "Comprehensive facade renewal with panels made at our own facility in Almaty.",
+        "works": ["Survey", "Facade design", "Panel manufacturing", "Installation"]
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "Process",
+    "title": "Project delivery",
+    "description": "A transparent path from the first request to handover and service.",
+    "steps": {
+      "request": { "title": "Request", "text": "We discuss scope, timeline and budget and assign a lead engineer." },
+      "survey": { "title": "Site survey", "text": "On-site visit, diagnostics, measurements and condition records." },
+      "design": { "title": "Design and estimate", "text": "We select the solution and equipment and prepare a transparent estimate." },
+      "contract": { "title": "Contract and supply", "text": "We fix the schedule and price and supply equipment from China and Kazakhstan." },
+      "installation": { "title": "Installation", "text": "Our crews carry out the works under technical supervision, followed by commissioning." },
+      "handover": { "title": "Handover and service", "text": "Testing, as-built documentation, warranty and maintenance." }
+    }
+  },
+  "about": {
+    "title": "About us",
+    "description": "KCENGINEERING is a Kazakhstan–China engineering consortium. We bring together local engineering expertise and our Chinese partners’ manufacturing capabilities to modernize buildings and utility networks.",
+    "heading": "About",
+    "stats": {
+      "countries": "Partner countries: Kazakhstan and China",
+      "sectors": "Engineering sectors",
+      "stages": "Stages of the full work cycle",
+      "engineer": "Dedicated engineer for every project"
+    },
+    "whoEyebrow": "Who we are",
+    "whoTitle": "Combining Kazakhstan’s engineering expertise with China’s manufacturing",
+    "whoText": [
+      "We work where infrastructure needs modernization: pipelines, power grids, facades and climate systems. Every project starts with a site survey and an honest assessment of what the solution will deliver and what it will cost.",
+      "Partnerships with Chinese manufacturers give us access to modern equipment and technology without unnecessary intermediaries, while our own team in Kazakhstan handles design, installation and compliance with local standards.",
+      "We take on the full cycle of work — from the first request to handover and service — and assign a dedicated engineer to every project."
+    ],
+    "highlights": {
+      "transparency": { "title": "Transparency", "text": "Clear estimates" },
+      "cycle": { "title": "Full cycle", "text": "From survey to service" }
+    },
+    "badgeLabel": "Direct supply",
+    "badgeTitle": "Equipment from China",
+    "teamTitle": "Consortium leadership",
+    "valuesEyebrow": "Our principles",
+    "valuesTitle": "Values we follow",
+    "values": {
+      "professionalism": {
+        "title": "Professionalism",
+        "text": "Engineers experienced in energy, construction and industry. We work to current Kazakhstan standards."
+      },
+      "technology": {
+        "title": "Technology",
+        "text": "We use modern methods: trenchless rehabilitation, robotic diagnostics and energy-efficient equipment."
+      },
+      "reliability": {
+        "title": "Reliability",
+        "text": "We supply equipment from proven manufacturers and stand behind the result after handover."
+      },
+      "honesty": {
+        "title": "Honesty",
+        "text": "Transparent estimates with no hidden fees. We commit to deadlines up front and take responsibility for them."
+      }
+    },
+    "ctaTitleStart": "Trust your infrastructure",
+    "ctaTitleAccent": "to professionals",
+    "ctaDescription": "Tell us about your project — an engineer will advise you, select the equipment and estimate the cost of work for your site.",
+    "ctaContact": "Contact us",
+    "ctaProjects": "View projects",
+    "teamHeading": "Team",
+    "team": {
+      "almat": {
+        "role": "Chief Executive Officer",
+        "name": "Almat Shamenov",
+        "description": "Leads the consortium’s development, with a focus on technology adoption, infrastructure modernization and international partnerships."
+      },
+      "eldar": {
+        "role": "Co-founder",
+        "name": "Eldar Aitkozhaevich Batyrbekov",
+        "description": "Focuses on business development, B2B and B2G sales, marketing and partnerships across Kazakhstan, China and the CIS."
+      },
+      "lan": {
+        "role": "Co-founder · China",
+        "name": "Lan Xiaoyan · 蓝小燕",
+        "description": "Coordinates work with Chinese manufacturers, investors and engineering firms, including wind energy projects."
+      },
+      "denis": {
+        "role": "Co-founder",
+        "name": "Denis Valeryevich Li",
+        "description": "Manages infrastructure and industrial projects, drawing on experience in energy, construction and international partnerships."
+      },
+      "miras": {
+        "role": "IT Director",
+        "name": "Miras Tekesbaev",
+        "description": "Leads the company’s IT operations and oversees the selection, rollout and development of digital tools for its work."
+      },
+      "omarov": {
+        "role": "Chief Engineer",
+        "name": "Baurzhan Omarov",
+        "description": "Holds electrical safety group V. Responsible for engineering solutions and the safe operation of installations up to and above 1,000 V."
+      },
+      "rinit": {
+        "role": "Logistics and Transportation",
+        "name": "Rinit Mukhatanov",
+        "description": "Organises reliable and safe delivery of equipment, materials and cargo across Kazakhstan, China and the CIS."
+      },
+      "dias": {
+        "role": "Procurement and Supply",
+        "name": "Dias Boztayev",
+        "description": "Supplies projects with materials, equipment and services, focusing on quality, reliability and optimal cost."
+      },
+      "leila": {
+        "role": "Marketing and SMM",
+        "name": "Leila Saduova",
+        "description": "Promotes the company’s projects, develops the brand and builds communication with partners in Kazakhstan, China and the CIS."
+      }
+    }
+  },
+  "explainer": {
+    "eyebrow": "About the service",
+    "contextTitle": "Why it matters",
+    "scopeTitle": "What KCENGINEERING does",
+    "pipelines": {
+      "title": "What is trenchless CIPP rehabilitation",
+      "text": [
+        "CIPP (cured-in-place pipe) is a method in which a flexible liner saturated with polymer resin is pulled into a worn pipe. Once cured with steam, hot water or UV light, the liner becomes a new seamless pipe inside the old one.",
+        "The work is done through existing manholes, so there is no need to dig up roads, close streets or restore landscaping afterwards. The smooth, jointless wall improves flow capacity and keeps roots and soil out."
+      ],
+      "context": "Wear of sewer networks in Kazakhstan stands at 54% and of water supply networks at 38%. The national utility modernisation project plans to renew thousands of kilometres of networks by 2029.",
+      "facts": [
+        { "value": "50+ years", "label": "design service life of a rehabilitated pipe" },
+        { "value": "54%", "label": "wear of sewer networks in Kazakhstan" },
+        { "value": "0 m", "label": "of trenches — work is done through manholes" }
+      ],
+      "source": "Sources: NASSCO; Ministry of Industry and Construction of Kazakhstan, 2026.",
+      "scope": ["CCTV inspection and network assessment", "Robotic pipe cleaning", "Lining with a polymer liner", "Acceptance testing"]
+    },
+    "power": {
+      "title": "What power grid modernisation includes",
+      "text": [
+        "A power grid is made up of transmission lines, substations and distribution points that carry energy from power plants to consumers. Modernisation means replacing worn wires, towers, transformers and switchgear, and moving relay protection and metering to modern digital solutions.",
+        "An upgraded grid loses less energy in transmission, fails less often and handles the growing load of new housing and industry."
+      ],
+      "context": "Average wear of Kazakhstan’s power grids was 66% at the end of 2025. The national energy and utility modernisation project aims to bring it down to 45% by 2029.",
+      "facts": [
+        { "value": "66%", "label": "average power grid wear in 2025" },
+        { "value": "45%", "label": "target wear by 2029 under the national project" },
+        { "value": "17,000 km", "label": "of lines overhauled in 2025" }
+      ],
+      "source": "Source: Ministry of Energy of Kazakhstan, 2025–2026.",
+      "scope": ["Equipment supply", "Construction and installation", "Relay protection upgrades", "Technical supervision"]
+    },
+    "facades": {
+      "title": "What facade modernisation delivers",
+      "text": [
+        "A facade is not just the look of a building but also its protection from moisture, cold, noise and temperature swings. Modernisation includes a wall survey, insulation, a support system and cladding with modern materials: composite panels, porcelain stoneware and natural stone.",
+        "A well-built facade extends the life of a building, reduces heat loss and makes the street architecturally consistent."
+      ],
+      "context": "Almaty is running a large facade renewal programme: nearly 300 facades are scheduled for 2025–2026, with priority given to buildings on main streets. The work follows the city design code.",
+      "facts": [
+        { "value": "≈300", "label": "facades in Almaty’s 2025–2026 renewal programme" },
+        { "value": "2023", "label": "year the Almaty design code was adopted" },
+        { "value": "Almaty", "label": "our own facade panel production" }
+      ],
+      "source": "Source: Almaty City Akimat, 2026.",
+      "scope": ["Facade survey", "Design in line with the city code", "Panel production", "Cladding installation"]
+    },
+    "cooling": {
+      "title": "Types of air conditioning systems",
+      "text": [
+        "Split systems are usually enough for apartments and small offices. Buildings with dozens of rooms use multi-zone VRF systems, where one outdoor unit serves many indoor units with individual control. Large facilities and plants use chillers, which cool water or glycol and distribute it through fan coils.",
+        "The choice depends on floor area, heat gains, operating mode and budget. A wrong calculation leads either to wasted electricity or to a lack of capacity in hot weather."
+      ],
+      "context": "According to the International Energy Agency, air conditioners and fans use nearly a fifth of all electricity in buildings worldwide, and cooling demand is growing faster than any other end use. The right system directly lowers operating costs.",
+      "facts": [
+        { "value": "≈20%", "label": "of electricity in buildings goes to cooling" },
+        { "value": "×3", "label": "growth in air conditioner energy use by 2050" },
+        { "value": "3 types", "label": "of systems — split, VRF and chillers — matched to the site" }
+      ],
+      "source": "Source: IEA, The Future of Cooling.",
+      "scope": ["Heat load calculation", "Equipment selection", "Installation and commissioning", "Industrial ventilation and cooling"]
+    }
+  },
+  "estimate": {
+    "title": "Preliminary estimate",
+    "inputs": "Inputs",
+    "results": "Results",
+    "note": "Illustrative estimate. Figures are subject to site assessment and confirmation of the scope of work.",
+    "pipelines": {
+      "pavlodar": "Pavlodar",
+      "ekibastuz": "Ekibastuz",
+      "site": "Site",
+      "length": "Pipeline length",
+      "budget": "Baseline budget",
+      "price": "Indicative price per metre",
+      "cost": "Estimated cost",
+      "difference": "Difference from budget",
+      "reduction": "Cost reduction",
+      "overrun": "Budget overrun",
+      "increase": "Cost increase",
+      "ratio": "Budget / estimated cost"
+    },
+    "power": {
+      "length": "Line length",
+      "contract": "Contract value",
+      "cost": "Indicative project costs",
+      "difference": "Contract less estimated costs",
+      "unitCost": "Cost per kilometre",
+      "note": "The difference shown is the contract value less indicative project costs."
+    },
+    "facades": {
+      "buildings": "Number of buildings",
+      "area": "Façade area per building",
+      "ownRate": "Price of in-house solution",
+      "alternativeRate": "Alternative price",
+      "cost": "Modernization cost",
+      "difference": "Difference from alternative",
+      "alternativeCost": "Alternative cost"
+    },
+    "cooling": {
+      "area": "Floor area",
+      "load": "Cooling load per unit area",
+      "capacity": "Cooling capacity",
+      "btu": "Cooling capacity in BTU/h",
+      "note": "Cooling capacity measures heat removal. Equipment sizing and electrical demand require a separate engineering assessment."
+    }
+  },
+  "units": {
+    "m": "m",
+    "km": "km",
+    "m2": "m²",
+    "load": "W/m²",
+    "kw": "kW",
+    "btu": "BTU/h"
+  },
+  "status": {
+    "home": "Back to home",
+    "notFound": {
+      "title": "Page not found",
+      "description": "Check the address or return to the homepage."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "description": "Try opening this page again."
+    },
+    "retry": "Try again"
+  }
+}
