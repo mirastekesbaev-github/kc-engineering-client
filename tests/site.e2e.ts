@@ -188,7 +188,9 @@ test('changes language from the last item of the mobile menu', async ({ page }) 
 
 test('rotates the home slider every four seconds and lets the user pause it', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.clock.install()
+  const start = Date.UTC(2026, 0, 1)
+  await page.clock.install({ time: start })
+  await page.clock.pauseAt(start + 1000)
   await page.goto('/ru')
   await page.mouse.move(5, 890)
   const slider = page.getByRole('region', { name: 'Наши направления в фотографиях' })
