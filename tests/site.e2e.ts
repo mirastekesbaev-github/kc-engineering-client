@@ -260,3 +260,35 @@ test('animates the callback dialog through opening and closing', async ({ page }
   await expect(dialog).toBeHidden()
   await expect(trigger).toBeFocused()
 })
+
+test('keeps the animated language list open after touch on a short viewport', async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 360, height: 520 } })
+  try {
+    const page = await context.newPage()
+    await page.addInitScript(() => {
+      const scrollHeight = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollHeight')
+      Object.defineProperty(Element.prototype, 'scrollHeight', {
+        ...scrollHeight,
+        get() {
+          if (this.parentElement?.querySelector('button[aria-controls="' + this.id + '"]')) return 0
+          return scrollHeight?.get?.call(this) ?? 0
+        },
+      })
+    })
+    await page.goto('/zh/contacts?from=menu#content')
+    await page.locator('header button[aria-controls]:visible').first().tap()
+    const language = page.locator('header nav button[aria-controls]').last()
+    await language.tap()
+    const panelId = await language.getAttribute('aria-controls')
+    const panel = page.locator(`[id="${panelId}"]`)
+    await expect(language).toHaveAttribute('aria-expanded', 'true')
+    await expect(panel).toHaveCSS('transition-property', /grid-template-rows/)
+    await expect.poll(() => panel.evaluate(element => element.clientHeight)).toBeGreaterThan(100)
+    const options = panel.getByRole('link')
+    await expect(options).toHaveCount(4)
+    await options.filter({ hasText: 'English' }).tap()
+    await expect(page).toHaveURL(/\/en\/contacts\?from=menu#content$/)
+  } finally {
+    await context.close()
+  }
+})

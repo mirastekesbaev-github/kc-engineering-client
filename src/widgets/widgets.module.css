@@ -223,12 +223,20 @@
   .services > div {
     position: static;
     min-width: 0;
-    padding: 4px 0 8px 12px;
+    padding: 0;
+    grid-template-rows: 0fr;
+    transform: none;
     border-radius: 0;
     background: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: none;
+  }
+  .services > div[data-open='true'] { grid-template-rows: 1fr; }
+  .services > div > div { min-height: 0; overflow: hidden; }
+  .services > div > div > a { margin-left: 12px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .services > div { transition: grid-template-rows .2s ease, opacity .18s ease, visibility .2s; }
   }
   .header .phone { justify-items: start; }
 }

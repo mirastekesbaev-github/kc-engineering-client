@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react'
+import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react'
 import { ChevronDownIcon, CloseIcon } from './icons'
 import styles from './ui.module.css'
 
@@ -87,9 +87,6 @@ export function useExitAnimation(open: boolean, ref: RefObject<HTMLElement | nul
   return { visible: open || visible, closing: !open && visible }
 }
 
-const panelOpening = { duration: 200, easing: 'cubic-bezier(.2, .75, .3, 1)' }
-const panelClosing = { duration: 160, easing: 'ease-in' }
-
 export function Dropdown({
   label, ariaLabel, className = '', triggerClassName = '', children,
 }: {
@@ -102,38 +99,7 @@ export function Dropdown({
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
-  const panel = useRef<HTMLDivElement>(null)
   const panelId = useId()
-
-  useLayoutEffect(() => {
-    const element = panel.current
-    if (!element || element.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const running = element.getAnimations()
-    const style = getComputedStyle(element)
-    const current = { height: style.height, paddingTop: style.paddingTop, paddingBottom: style.paddingBottom, opacity: style.opacity }
-    running.forEach(animation => animation.cancel())
-    const timing = open ? panelOpening : { ...panelClosing, fill: 'forwards' as const }
-
-    if (style.position === 'static') {
-      const collapsed = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 }
-      const expanded = { height: `${element.scrollHeight}px`, paddingTop: style.paddingTop, paddingBottom: style.paddingBottom, opacity: 1 }
-      element.style.overflow = 'hidden'
-      element
-        .animate(open ? [running.length > 0 ? current : collapsed, expanded] : [current, collapsed], timing)
-        .addEventListener('finish', () => element.style.removeProperty('overflow'))
-      return
-    }
-
-    const shown = { opacity: 1, transform: 'none' }
-    element.animate(
-      open
-        ? [{ opacity: 0, transform: 'translateY(-6px) scale(.98)' }, shown]
-        : [shown, { opacity: 0, transform: 'translateY(-4px) scale(.985)' }],
-      timing,
-    )
-  }, [open])
-
-  const { visible, closing } = useExitAnimation(open, panel)
 
   useEffect(() => {
     if (!open) return
@@ -167,16 +133,15 @@ export function Dropdown({
         <ChevronDownIcon />
       </button>
       <div
-        ref={panel}
         id={panelId}
         className={styles.dropdownPanel}
-        hidden={!visible}
-        data-closing={closing}
+        data-open={open}
+        inert={!open}
         onClick={event => {
           if ((event.target as Element).closest('a')) setOpen(false)
         }}
       >
-        {children}
+        <div>{children}</div>
       </div>
     </div>
   )

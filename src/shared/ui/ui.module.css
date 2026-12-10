@@ -80,6 +80,15 @@
   background: #eef1f5;
   box-shadow: 0 16px 30px #0f223631;
   transform-origin: top;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px) scale(.985);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s;
+}
+.dropdownPanel[data-open='true'] { opacity: 1; visibility: visible; transform: none; }
+.dropdownPanel > div { display: grid; }
+@media (prefers-reduced-motion: reduce) {
+  .dropdownPanel { transition: none; }
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .dropdownPanel {
@@ -97,7 +106,6 @@
     box-shadow: 0 16px 30px #0f223631;
   }
 }
-.dropdownPanel[hidden] { display: none; }
 .dropdownPanel a {
   padding: 10px 12px;
   border-radius: 8px;
