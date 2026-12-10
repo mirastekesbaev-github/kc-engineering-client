@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  install:
+    name: Install
     runs-on: ubuntu-24.04
     outputs:
       site: ${{ steps.site.outputs.kind }}
@@ -34,18 +35,80 @@ jobs:
           cache: npm
       - if: steps.site.outputs.kind == 'react'
         run: npm ci
-      - if: steps.site.outputs.kind == 'react'
-        run: npm run lint
-      - if: steps.site.outputs.kind == 'react'
-        run: npm test
-      - if: steps.site.outputs.kind == 'react'
-        run: npm run build
-      - if: steps.site.outputs.kind == 'react'
-        run: npx playwright install --with-deps chromium
-      - if: steps.site.outputs.kind == 'react'
-        run: npm run test:e2e
+
+  lint:
+    name: Lint
+    needs: install
+    if: needs.install.outputs.site == 'react'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  typecheck:
+    name: Typecheck
+    needs: install
+    if: needs.install.outputs.site == 'react'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+
+  unit:
+    name: Unit tests
+    needs: install
+    if: needs.install.outputs.site == 'react'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test
+
+  build:
+    name: Build
+    needs: [install, lint, typecheck, unit]
+    if: >-
+      !cancelled() && needs.install.result == 'success' &&
+      (needs.install.outputs.site == 'holding' ||
+       (needs.lint.result == 'success' && needs.typecheck.result == 'success' &&
+        needs.unit.result == 'success'))
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        if: needs.install.outputs.site == 'react'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: needs.install.outputs.site == 'react'
+        run: npm ci
+      - name: Build React
+        if: needs.install.outputs.site == 'react'
+        run: npm exec --no -- vite build
       - name: Package holding page
-        if: steps.site.outputs.kind == 'holding'
+        if: needs.install.outputs.site == 'holding'
         run: |
           mkdir -p dist/media
           install -m 644 public/coming-soon.html dist/
@@ -53,7 +116,7 @@ jobs:
           for path in $(sed -nE "s/.*(\/media\/coming-soon\/[a-z0-9.-]+).*/\1/p" dist/coming-soon.html); do
             test -s "dist$path"
           done
-      - name: Archive verified site
+      - name: Archive site
         run: |
           test ! -e dist/media/team
           for photo in city cooling facades pipelines power; do
@@ -63,18 +126,45 @@ jobs:
           tar -C dist -czf site.tar.gz .
       - uses: actions/upload-artifact@v6
         with:
-          name: verified-site
+          name: site-build
           path: site.tar.gz
           if-no-files-found: error
           retention-days: 7
 
+  e2e:
+    name: E2E
+    needs: [install, build]
+    if: needs.install.outputs.site == 'react'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v7
+        with:
+          name: site-build
+      - name: Extract the build
+        run: |
+          mkdir dist
+          tar -xzf site.tar.gz -C dist
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
   deploy:
-    needs: verify
+    name: Deploy
+    needs: [install, build, e2e]
     if: >-
+      !cancelled() && needs.install.result == 'success' && needs.build.result == 'success' &&
       github.event_name != 'pull_request' &&
-      ((github.ref == 'refs/heads/develop' && needs.verify.outputs.site == 'react') ||
+      (needs.install.outputs.site == 'holding' || needs.e2e.result == 'success') &&
+      ((github.ref == 'refs/heads/develop' && needs.install.outputs.site == 'react') ||
        (github.ref == 'refs/heads/master' &&
-        (needs.verify.outputs.site == 'holding' || vars.PRODUCTION_REACT_ENABLED == 'true')))
+        (needs.install.outputs.site == 'holding' || vars.PRODUCTION_REACT_ENABLED == 'true')))
     runs-on: ubuntu-24.04
     environment: ${{ github.ref == 'refs/heads/master' && 'production' || 'stage' }}
     concurrency:
@@ -83,14 +173,14 @@ jobs:
     steps:
       - uses: actions/download-artifact@v7
         with:
-          name: verified-site
+          name: site-build
       - name: Publish verified archive to VPS
         env:
           DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
           DEPLOY_USER: ${{ vars.DEPLOY_USER }}
           DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
-          SITE_KIND: ${{ needs.verify.outputs.site }}
+          SITE_KIND: ${{ needs.install.outputs.site }}
         run: |
           : "${DEPLOY_HOST:?}" "${DEPLOY_USER:?}" "${DEPLOY_KEY:?}" "${KNOWN_HOSTS:?}"
           umask 077
