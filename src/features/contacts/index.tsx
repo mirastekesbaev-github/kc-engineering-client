@@ -1,9 +1,9 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { contacts, phoneHref, whatsappHref } from '../../shared/site'
 import { Modal, PrimaryButton, SendIcon, TextArea, TextField, WhatsAppIcon } from '../../shared/ui'
 import styles from './contacts.module.css'
-import { editPhone, formatPhone, phoneLength } from './phone-mask'
+import { usePhoneField } from './use-phone-field'
 
 export function PhoneLink({ className = '' }: { className?: string }) {
   const { t } = useTranslation()
@@ -46,7 +46,7 @@ export function FeedbackForm({ onDone, variant = 'modal' }: {
 }) {
   const { t } = useTranslation()
   const [name, setName] = useState('')
-  const [phone, setPhone] = useState('')
+  const phone = usePhoneField()
   const [email, setEmail] = useState('')
   const [validated, setValidated] = useState(false)
   const [sent, setSent] = useState(false)
@@ -54,20 +54,8 @@ export function FeedbackForm({ onDone, variant = 'modal' }: {
 
   const errors = {
     name: name.trim() ? undefined : t('feedback.required'),
-    phone: !phone
-      ? t('feedback.required')
-      : phone.length < phoneLength ? t('feedback.invalidPhone') : undefined,
+    phone: phone.error,
     email: email.trim() && !emailPattern.test(email.trim()) ? t('feedback.invalidEmail') : undefined,
-  }
-
-  function changePhone(event: ChangeEvent<HTMLInputElement>) {
-    const input = event.currentTarget
-    const native = event.nativeEvent as InputEvent
-    const edited = editPhone(phone, input.value, input.selectionStart ?? input.value.length, native.inputType)
-    const formatted = formatPhone(edited.digits)
-    if (input.value !== formatted) input.value = formatted
-    input.setSelectionRange(edited.cursor, edited.cursor)
-    setPhone(edited.digits)
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -105,13 +93,7 @@ export function FeedbackForm({ onDone, variant = 'modal' }: {
       {page && <TextField label={t('feedback.company')} name="company" autoComplete="organization" />}
       <TextField
         label={t('feedback.phone')}
-        name="phone"
-        type="tel"
-        inputMode="tel"
-        autoComplete="tel"
-        placeholder="+7 (___) ___ __ __"
-        value={formatPhone(phone)}
-        onChange={changePhone}
+        {...phone.inputProps}
         error={validated ? errors.phone : undefined}
       />
       {page && (

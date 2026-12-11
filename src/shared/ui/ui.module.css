@@ -4,7 +4,8 @@
   display: inline-flex;
   align-items: center;
   gap: .35em;
-  border-radius: 6px;
+  border: var(--gold-action-border);
+  border-radius: var(--gold-action-radius);
   padding: 8px 13px;
   min-height: 32px;
   background: var(--gold);

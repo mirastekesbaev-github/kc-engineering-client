@@ -1,0 +1,121 @@
+import { useId, useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
+import formStyles from '../features/contacts/contacts.module.css'
+import { usePhoneField } from '../features/contacts/use-phone-field'
+import {
+  ActionButton, ArrowRightIcon, BedIcon, Container, FactoryIcon, LanguagesIcon, Modal,
+  PlaneIcon, PrimaryButton, RouteIcon, TextField,
+} from '../shared/ui'
+import styles from './business-visits.module.css'
+
+const programme = [
+  { key: 'flight', Icon: PlaneIcon },
+  { key: 'transfer', Icon: RouteIcon },
+  { key: 'stay', Icon: BedIcon },
+  { key: 'factory', Icon: FactoryIcon },
+  { key: 'interpreter', Icon: LanguagesIcon },
+] as const
+
+const fields = [
+  { key: 'name', autoComplete: 'given-name', required: true },
+  { key: 'phone', autoComplete: 'tel', required: true },
+  { key: 'organization', autoComplete: 'organization', required: true },
+  { key: 'role', autoComplete: 'organization-title', required: false },
+] as const
+
+function VisitApplicationForm() {
+  const { t } = useTranslation()
+  const [values, setValues] = useState({ organization: '', name: '', role: '' })
+  const [validated, setValidated] = useState(false)
+  const phone = usePhoneField()
+  const required = t('feedback.required')
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setValidated(true)
+    const invalid = fields.find(field =>
+      field.required && (field.key === 'phone' ? phone.error : !values[field.key].trim()),
+    )?.key
+    if (invalid) {
+      const input = event.currentTarget.elements.namedItem(invalid)
+      if (input instanceof HTMLInputElement) input.focus()
+    }
+  }
+
+  return (
+    <form className={formStyles.form} noValidate onSubmit={submit}>
+      <p className={formStyles.description}>{t('home.visit.form.description')}</p>
+      {fields.map(({ key, autoComplete, required: isRequired }) => key === 'phone' ? (
+        <TextField
+          key={key}
+          label={t('home.visit.form.phone')}
+          {...phone.inputProps}
+          required={isRequired}
+          error={validated ? phone.error : undefined}
+        />
+      ) : (
+        <TextField
+          key={key}
+          name={key}
+          label={t(`home.visit.form.${key}`)}
+          autoComplete={autoComplete}
+          required={isRequired}
+          maxLength={120}
+          value={values[key]}
+          onChange={event => setValues({ ...values, [key]: event.currentTarget.value })}
+          error={validated && isRequired && !values[key].trim() ? required : undefined}
+        />
+      ))}
+      <div className={formStyles.formActions}>
+        <PrimaryButton type="submit">{t('home.visit.form.submit')}</PrimaryButton>
+      </div>
+    </form>
+  )
+}
+
+export function BusinessVisits() {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const titleId = useId()
+
+  return (
+    <section id="visits" className={styles.section} aria-labelledby={titleId}>
+      <Container className={styles.layout}>
+        <div className={styles.intro}>
+          <p className={styles.eyebrow}>{t('home.visit.eyebrow')}</p>
+          <h2 id={titleId}>{t('home.visit.title')}</h2>
+          <p className={styles.description}>{t('home.visit.intro')}</p>
+          <div className={styles.expenses}>
+            <strong>{t('home.visit.expenses')}</strong>
+            <p>{t('home.visit.confirm')}</p>
+          </div>
+          <ActionButton onClick={() => setOpen(true)}>
+            {t('home.visit.apply')} <ArrowRightIcon />
+          </ActionButton>
+          <p className={styles.conditions}>{t('home.visit.conditions')}</p>
+        </div>
+
+        <div className={styles.programme}>
+          <h3>{t('home.visit.programmeTitle')}</h3>
+          <ul>
+            {programme.map(({ key, Icon }) => (
+              <li key={key}>
+                <Icon />
+                <span>{t(`home.visit.programme.${key}`)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title={t('home.visit.form.title')}
+        closeLabel={t('feedback.close')}
+      >
+        <VisitApplicationForm />
+      </Modal>
+    </section>
+  )
+}

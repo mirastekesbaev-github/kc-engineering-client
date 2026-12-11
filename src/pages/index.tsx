@@ -4,13 +4,15 @@ import { useTranslation } from 'react-i18next'
 import { Calculator } from '../features/calculators'
 import { FeedbackForm } from '../features/contacts'
 import {
-  brand, contacts, emailHref, mapHref, phoneHref, route, sectors, whatsappHref, type Language, type Sector,
+  brand, contacts, directionMedia, directions, emailHref, mapHref, phoneHref, route, whatsappHref, type Language, type Sector,
 } from '../shared/site'
 import {
   ActionLink, ArrowRightIcon, AwardIcon, Card, CheckIcon, ChevronRightIcon, ClockIcon, Container, GlobeIcon, HomeIcon,
   LayersIcon, LightbulbIcon, MailIcon, MapPinIcon, PhoneIcon, RouteIcon, ScaleIcon, ShieldCheckIcon, UserCheckIcon,
 } from '../shared/ui'
 import { BlueprintBackdrop, Consultation, HeroSlider, Process } from '../widgets'
+import { BusinessVisits } from '../widgets/business-visits'
+import { HomeNews } from './news'
 import styles from './pages.module.css'
 
 function Breadcrumbs({
@@ -38,8 +40,8 @@ function Hero({
   title: string
   description: string
   media: ReactNode
-  target: string
-  action: string
+  target?: string
+  action?: string
   breadcrumbs?: ReactNode
   animated?: boolean
 }) {
@@ -52,7 +54,7 @@ function Hero({
           {breadcrumbs ?? <p className={styles.eyebrow}>{t('region')}</p>}
           <h1>{title}</h1>
           <p className={styles.heroDescription}>{description}</p>
-          <ActionLink href={`#${target}`}>{action} <span aria-hidden="true">↓</span></ActionLink>
+          {target && action && <ActionLink href={`#${target}`}>{action} <span aria-hidden="true">↓</span></ActionLink>}
         </div>
         {media}
       </Container>
@@ -67,9 +69,7 @@ export function HomePage({ language }: { language: Language }) {
       <Hero
         title={t('home.title')}
         description={t('home.description')}
-        media={<HeroSlider />}
-        target="sectors"
-        action={t('nav.sectors')}
+        media={<HeroSlider language={language} />}
         animated
       />
       <section id="sectors" className={`${styles.catalog} ${styles.sectors}`}>
@@ -80,68 +80,45 @@ export function HomePage({ language }: { language: Language }) {
             <p>{t('home.sectorsDescription')}</p>
           </div>
           <div className={styles.grid}>
-            {sectors.map(sector => (
+            {directions.map(sector => (
               <Card key={sector} className={styles.sectorCard}>
                 <Link to={route(language, sector)}>
-                  <img src={`/media/${sector}.jpg`} alt="" width="1536" height="1024" loading="lazy" />
-                  <h3>{t(`sectors.${sector}.name`)}</h3>
-                  <p>{t(`sectors.${sector}.description`)}</p>
-                  <span className={styles.explore}>{t('home.explore')} <span aria-hidden="true">↗</span></span>
+                  <span className={styles.sectorMedia}>
+                    <img src={directionMedia[sector]} alt="" width="1280" height="720" loading="lazy" />
+                  </span>
+                  <h3>{t(`home.directions.${sector}.title`)}</h3>
+                  <p>{t(`home.directions.${sector}.description`, { defaultValue: t(`sectors.${sector}.description`) })}</p>
+                  <span className={styles.explore}>{t('home.explore')} <span aria-hidden="true">→</span></span>
                 </Link>
               </Card>
             ))}
           </div>
         </Container>
       </section>
-      <Cases language={language} />
+      <BusinessVisits />
+      <HomeNews language={language} />
       <Process />
       <Consultation />
     </>
   )
 }
 
-const cases = ['pipelines', 'power', 'facades'] as const
-
-function Cases({ language }: { language: Language }) {
+export function NewDirectionPage({ direction, language }: { direction: 'cables' | 'chemicals'; language: Language }) {
   const { t } = useTranslation()
-  const projects = route(language, 'projects')
+  const title = t(`home.directions.${direction}.title`)
   return (
-    <section className={styles.cases}>
-      <Container>
-        <div className={styles.sectionHeading}>
-          <p className={styles.sectionEyebrow}>{t('cases.eyebrow')}</p>
-          <h2>{t('cases.title')}</h2>
-          <p>{t('cases.description')}</p>
-        </div>
-        <div className={styles.caseGrid}>
-          {cases.map(sector => (
-            <article key={sector} className={styles.caseCard}>
-              <div className={styles.caseMedia}>
-                <img src={`/media/${sector}.jpg`} alt="" width="1536" height="1024" loading="lazy" />
-                <span className={styles.caseTag}>{t(`sectors.${sector}.name`)}</span>
-              </div>
-              <div className={styles.caseBody}>
-                <div className={styles.caseText}>
-                  <h3 id={`case-${sector}`}>{t(`cases.items.${sector}.title`)}</h3>
-                  <p>{t(`cases.items.${sector}.text`)}</p>
-                </div>
-                <ul>
-                  {(t(`cases.items.${sector}.works`, { returnObjects: true }) as string[]).map(work => (
-                    <li key={work}><span aria-hidden="true"><CheckIcon /></span>{work}</li>
-                  ))}
-                </ul>
-                <Link to={projects} className={styles.caseMore} aria-describedby={`case-${sector}`}>
-                  {t('cases.more')}
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <Link to={projects} className={styles.allCases}>
-          {t('cases.all')} <span aria-hidden="true">→</span>
-        </Link>
-      </Container>
-    </section>
+    <Hero
+      title={title}
+      description={t(`home.directions.${direction}.description`)}
+      media={<img className={styles.heroImage} src={directionMedia[direction]} alt="" width="1280" height="720" />}
+      breadcrumbs={(
+        <Breadcrumbs
+          language={language}
+          current={title}
+          parent={{ label: t('nav.sectors'), to: `${route(language)}#sectors` }}
+        />
+      )}
+    />
   )
 }
 
@@ -364,7 +341,7 @@ export function AboutPage({ language }: { language: Language }) {
             <Link to={`${route(language, 'contacts')}#feedback`} className={styles.ctaPrimary}>
               {t('about.ctaContact')}<ArrowRightIcon />
             </Link>
-            <Link to={route(language, 'projects')} className={styles.ctaSecondary}>{t('about.ctaProjects')}</Link>
+            <Link to={route(language, 'news')} className={styles.ctaSecondary}>{t('nav.news')}</Link>
           </div>
         </Container>
       </section>
@@ -433,7 +410,7 @@ export function ContactsPage({ language }: { language: Language }) {
   )
 }
 
-export function UpcomingPage({ page, language }: { page: 'products' | 'projects'; language: Language }) {
+export function UpcomingPage({ page, language }: { page: 'products'; language: Language }) {
   const { t } = useTranslation()
   return (
     <PageHero

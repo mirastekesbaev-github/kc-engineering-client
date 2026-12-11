@@ -2,7 +2,7 @@
   "nav": {
     "home": "首页",
     "sectors": "业务领域",
-    "projects": "我们的项目",
+    "news": "新闻",
     "contacts": "联系我们",
     "about": "公司简介",
     "language": "网站语言",
@@ -39,7 +39,7 @@
   "feedback": {
     "submit": "提交申请",
     "modalTitle": "回电申请",
-    "modalDescription": "请留下您的联系方式，我们会与您联系。",
+    "modalDescription": "请填写您的姓名和电话号码。我们会回电与您沟通需求并解答您的问题。",
     "callback": "预约回电",
     "title": "洽谈项目",
     "description": "留下您的联系方式，工程师将与您联系并了解任务详情。",
@@ -71,22 +71,100 @@
     "formTitle": "提交申请"
   },
   "products": { "title": "产品" },
-  "projects": { "title": "我们的项目" },
+  "news": {
+    "title": "公司新闻",
+    "eyebrow": "活动与合作",
+    "subtitle": "了解与中国企业合作带来的技术与生产机遇。",
+    "all": "全部新闻",
+    "read": "阅读新闻",
+    "items": {
+      "tongsheng": {
+        "title": "KZ–CHINA ENGINEERING 与通盛签署合作协议",
+        "summary": "联合体将与中国技术企业合作，在哈萨克斯坦推广管道非开挖修复。",
+        "body": [
+          "KZ–CHINA ENGINEERING 与通盛环境科技（河北）有限公司签署了合作协议，涵盖供水和排水管网的维修与升级。",
+          "双方计划引进机器人检测、CIPP 和 UV-CIPP 修复技术，并开展本地专业人员培训。",
+          "合作旨在缩短维修时间，提高哈萨克斯坦市政基础设施的可靠性。"
+        ]
+      },
+      "longi": {
+        "title": "与隆基绿能代表举行商务会谈",
+        "summary": "双方探讨了能源领域的合作机会，以及在哈萨克斯坦实现本地化生产的可能性。",
+        "body": [
+          "隆基绿能代表赴哈萨克斯坦进行商务访问。会谈涉及太阳能和风能领域潜在的合作项目。",
+          "双方还探讨了在哈萨克斯坦进行本地化生产和投资的机会。"
+        ]
+      }
+    }
+  },
   "upcoming": {
     "description": "该栏目即将上线。"
   },
   "home": {
+    "directionMore": "了解详情",
+    "visit": {
+      "eyebrow": "商务考察",
+      "title": "参观中国企业",
+      "description": "现场了解现代技术和设备的运行",
+      "more": "考察详情",
+      "intro": "现场了解设备运行情况，并与生产商探讨如何将相关技术应用于您在哈萨克斯坦的项目。",
+      "expenses": "所有事先商定的费用均由中国接待企业承担。",
+      "confirm": "考察行程和费用承担范围将提前确认。",
+      "apply": "申请参观中国企业",
+      "conditions": "公务代表团须遵守适用的反腐败规定和公务出差规则。",
+      "programmeTitle": "考察行程包括",
+      "programme": {
+        "flight": "国际航班",
+        "transfer": "接站及接送",
+        "stay": "住宿和餐饮",
+        "factory": "参观工厂和生产基地",
+        "interpreter": "口译及代表团陪同"
+      },
+      "form": {
+        "title": "申请参加考察项目",
+        "description": "请填写您的名字、电话号码以及企业或政府机构名称。我们将与您联系，讨论考察行程。",
+        "organization": "企业或政府机构",
+        "name": "名字",
+        "role": "职务（选填）",
+        "phone": "电话号码",
+        "submit": "提交申请"
+      }
+    },
+    "directions": {
+      "pipelines": {
+        "title": "管道修复（CIPP）"
+      },
+      "power": {
+        "title": "电网与能源"
+      },
+      "facades": {
+        "title": "幕墙系统与门窗"
+      },
+      "cooling": {
+        "title": "暖通空调系统"
+      },
+      "cables": {
+        "title": "哈萨克斯坦电缆制造",
+        "description": "电缆选型、协调本地生产和供货。"
+      },
+      "chemicals": {
+        "title": "工业与化工解决方案",
+        "description": "为工业企业选配技术方案和材料。"
+      }
+    },
     "title": "面向哈萨克斯坦基础设施的工程解决方案",
     "description": "结合哈萨克斯坦的工程经验与中国的制造能力，推动城市和工业基础设施现代化。",
     "explore": "查看业务详情",
     "sectorsEyebrow": "我们的业务",
-    "sectorsDescription": "四大工程业务领域，涵盖诊断、设计、安装与服务。",
+    "sectorsDescription": "涵盖从诊断和设计到安装与维护的六个工程领域。",
     "slider": {
+      "carousel": "轮播",
+      "item": "幻灯片",
       "label": "业务领域图集",
       "slide": "第 {{number}} 张，共 {{total}} 张",
       "city": "城市背景下的哈萨克斯坦基础设施",
-      "pause": "暂停轮播",
-      "play": "播放轮播"
+      "previous": "上一张",
+      "next": "下一张"
     }
   },
   "sectors": {
@@ -109,30 +187,6 @@
       "name": "暖通空调",
       "description": "从家用分体空调到工业制冷与通风系统。",
       "title": "建筑与工业暖通空调系统"
-    }
-  },
-  "cases": {
-    "eyebrow": "案例",
-    "title": "已完成项目",
-    "description": "联合体各业务领域的项目示例，涵盖诊断、设计、安装与交付。",
-    "more": "查看案例详情",
-    "all": "查看全部案例",
-    "items": {
-      "pipelines": {
-        "title": "污水干管修复",
-        "text": "采用CIPP聚合物内衬对干管段进行非开挖修复，无需破路施工。",
-        "works": ["管道内窥检测", "机器人清淤", "CIPP修复", "验收检测"]
-      },
-      "power": {
-        "title": "110千伏变电站改造",
-        "text": "在不中断用户供电的情况下更换电力设备并升级继电保护。",
-        "works": ["设备供应", "安装施工", "继电保护", "技术监督"]
-      },
-      "facades": {
-        "title": "住宅小区外立面翻新",
-        "text": "采用阿拉木图自有工厂生产的板材进行外立面综合翻新。",
-        "works": ["现场勘察", "立面设计", "板材生产", "安装施工"]
-      }
     }
   },
   "process": {

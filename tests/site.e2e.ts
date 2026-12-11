@@ -8,7 +8,7 @@ const pages = [
   ['/cooling', 'Климатические системы для зданий и промышленности'],
   ['/about', 'О нас'],
   ['/products', 'Товары'],
-  ['/projects', 'Наши проекты'],
+  ['/news', 'Новости компании'],
   ['/contacts', 'Контакты'],
 ] as const
 
@@ -47,7 +47,7 @@ test('opens a sector from the catalog and changes language while keeping the sec
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
   await expect(page).toHaveURL(/\/ru$/)
-  await page.getByRole('link', { name: /Трубопроводы.*Роботизированная/ }).click()
+  await page.locator('#sectors').getByRole('link', { name: /Модернизация трубопроводов.*Роботизированная/ }).click()
   await expect(page).toHaveURL(/\/ru\/pipelines$/)
   const header = page.getByRole('banner')
   for (const [label, code, heading] of [
@@ -62,6 +62,107 @@ test('opens a sector from the catalog and changes language while keeping the sec
     await expect(page.locator('html')).toHaveAttribute('lang', code)
     await expect(page.getByRole('heading', { level: 1 })).toContainText(new RegExp(heading, 'i'))
   }
+})
+
+test('shows seven hero slides and six directions on desktop, tablet and phone', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [width, columns] of [[1440, 3], [834, 2], [390, 1]]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/ru')
+    const carousel = page.locator('[aria-roledescription="карусель"]')
+    const dots = carousel.getByRole('button', { name: /^Слайд \d из 7$/ })
+    await expect(dots).toHaveCount(7)
+    await expect(carousel.getByRole('heading', { name: 'Посетите предприятия Китая' })).toBeVisible()
+    await expect(carousel.getByRole('link', { name: 'Подробнее о визите' })).toHaveAttribute('href', '#visits')
+    for (const index of [0, 5, 6]) {
+      await dots.nth(index).click()
+      const image = carousel.locator('[data-offset="0"] img')
+      await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0)
+      const box = await image.boundingBox()
+      expect(box && box.width / box.height).toBeCloseTo(16 / 9, 2)
+    }
+    const cards = page.locator('#sectors').getByRole('article')
+    await expect(cards).toHaveCount(6)
+    await cards.last().scrollIntoViewIfNeeded()
+    await expect.poll(() => cards.locator('img').evaluateAll(
+      images => images.every(image => (image as HTMLImageElement).naturalWidth > 0),
+    )).toBe(true)
+    const firstRow = await cards.evaluateAll(nodes => nodes.filter(node =>
+      node.getBoundingClientRect().top === nodes[0].getBoundingClientRect().top,
+    ).length)
+    expect(firstRow).toBe(columns)
+    await carousel.getByRole('link', { name: 'Подробнее' }).click()
+    await expect(page).toHaveURL('/ru/chemicals')
+    await expect(page.getByRole('heading', { level: 1, name: 'Промышленность и химические решения' })).toBeVisible()
+    await page.getByRole('main').getByRole('link', { name: 'Направления' }).click()
+    await page.locator('#sectors').getByRole('link', { name: /Производство кабелей/ }).click()
+    await expect(page).toHaveURL('/ru/cables')
+  }
+})
+
+test('opens company news from the homepage and redirects the old projects URL', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/ru')
+  const news = page.getByRole('region', { name: 'Новости компании' })
+  await news.scrollIntoViewIfNeeded()
+  await expect(news.getByRole('article')).toHaveCount(2)
+  await expect.poll(() => news.locator('img').evaluateAll(
+    images => images.every(image => (image as HTMLImageElement).naturalWidth > 0),
+  )).toBe(true)
+  await news.getByRole('link', { name: /соглашение о сотрудничестве/ }).click()
+  await expect(page).toHaveURL('/ru/news/tongsheng')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Tongsheng')
+  const header = page.getByRole('banner')
+  await header.getByRole('button', { name: /Язык сайта/ }).click()
+  await header.getByRole('link', { name: 'English', exact: true }).click()
+  await expect(page).toHaveURL('/en/news/tongsheng')
+  await page.goto('/ru/projects')
+  await expect(page).toHaveURL('/ru/news')
+  await page.getByRole('link', { name: /Деловая встреча с представителем LONGi/ }).click()
+  await expect(page).toHaveURL('/ru/news/longi')
+})
+
+test('opens and validates the visit application without leaving the page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/ru')
+  await page.getByRole('link', { name: 'Подробнее о визите' }).click()
+  const visits = page.locator('#visits')
+  await expect(visits.getByRole('heading', { name: 'Посетите предприятия Китая' })).toBeInViewport()
+  await expect(visits.getByRole('listitem')).toHaveCount(5)
+  await expect(visits.getByText(/Все согласованные расходы/)).toBeVisible()
+  await visits.getByRole('button', { name: 'Подать заявку на посещение предприятий Китая' }).click()
+  const form = page.getByRole('dialog', { name: 'Заявка на программу' })
+  expect(await form.locator('input').evaluateAll(inputs => inputs.map(input => input.getAttribute('name'))))
+    .toEqual(['name', 'phone', 'organization', 'role'])
+  const company = form.getByLabel('Компания или госучреждение')
+  const name = form.getByLabel('Имя')
+  const button = form.getByRole('button', { name: 'Оставить заявку' })
+  await button.click()
+  await expect(name).toBeFocused()
+  await expect(company).toHaveAttribute('aria-invalid', 'true')
+  await company.fill('Инженерная компания')
+  await name.fill('Иван')
+  const role = form.getByLabel('Должность (необязательно)')
+  await expect(role).not.toHaveAttribute('required')
+  const phone = form.getByLabel('Номер телефона')
+  await phone.fill('123')
+  await button.click()
+  await expect(phone).toBeFocused()
+  await expect(phone).toHaveAttribute('aria-invalid', 'true')
+  await expect(form.getByText('Введите номер телефона полностью')).toBeVisible()
+  await phone.fill('+7 701 123 45 67')
+  const originalUrl = page.url()
+  const outgoing: string[] = []
+  page.on('request', request => {
+    if (request.isNavigationRequest() || request.method() === 'POST') outgoing.push(request.url())
+  })
+  await button.click()
+  await expect(page).toHaveURL(originalUrl)
+  await expect(form).toBeVisible()
+  await expect(phone).toHaveValue('+7 (701) 123 45 67')
+  await expect(phone).not.toHaveAttribute('aria-invalid', 'true')
+  await expect(role).not.toHaveAttribute('aria-invalid', 'true')
+  expect(outgoing).toEqual([])
 })
 
 test('calculates both pipeline projects on mobile and synchronizes controls', async ({ page }) => {
@@ -101,7 +202,7 @@ test('validates and submits the feedback form', async ({ page }) => {
   await page.getByRole('banner').getByRole('button', { name: 'Заказать звонок' }).click()
   const dialog = page.getByRole('dialog', { name: 'Заявка на звонок' })
   await expect(dialog).toBeVisible()
-  await expect(dialog.getByText('Оставьте контакты, и мы с вами свяжемся.')).toBeVisible()
+  await expect(dialog.getByText('Укажите имя и номер телефона. Мы перезвоним, чтобы обсудить вашу задачу и ответить на вопросы.')).toBeVisible()
   await expect(dialog.getByLabel('Комментарии')).toBeVisible()
   await dialog.getByRole('button', { name: 'Отправить заявку' }).click()
   await expect(dialog.getByText('Заполните это поле')).toHaveCount(2)
@@ -186,32 +287,27 @@ test('changes language from the last item of the mobile menu', async ({ page }) 
   await expect(header.getByRole('link', { name: 'Contacts' })).toBeHidden()
 })
 
-test('rotates the home slider every four seconds and lets the user pause it', async ({ page }) => {
+test('keeps the visit slide visible until a visitor switches slides', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   const start = Date.UTC(2026, 0, 1)
   await page.clock.install({ time: start })
   await page.clock.pauseAt(start + 1000)
   await page.goto('/ru')
-  await page.mouse.move(5, 890)
   const slider = page.getByRole('region', { name: 'Наши направления в фотографиях' })
   const current = slider.locator('button[aria-current="true"]')
-  await expect(current).toHaveAccessibleName('Слайд 1 из 5')
-  await page.clock.runFor(3900)
-  await expect(current).toHaveAccessibleName('Слайд 1 из 5')
-  await page.clock.runFor(200)
-  await expect(current).toHaveAccessibleName('Слайд 2 из 5')
-  await slider.getByRole('button', { name: 'Слайд 5 из 5' }).click()
-  await page.mouse.move(5, 890)
-  await page.clock.runFor(4100)
-  await expect(current).toHaveAccessibleName('Слайд 1 из 5')
-  await slider.getByRole('button', { name: 'Остановить слайдер' }).click()
-  await page.mouse.move(5, 890)
-  await page.clock.runFor(10_000)
-  await expect(current).toHaveAccessibleName('Слайд 1 из 5')
-  await slider.getByRole('button', { name: 'Запустить слайдер' }).click()
-  await page.mouse.move(5, 890)
-  await page.clock.runFor(4100)
-  await expect(current).toHaveAccessibleName('Слайд 2 из 5')
+  await expect(current).toHaveAccessibleName('Слайд 1 из 7')
+  await page.clock.runFor(12_000)
+  await expect(current).toHaveAccessibleName('Слайд 1 из 7')
+  await slider.getByRole('button', { name: 'Следующий слайд' }).click()
+  await expect(current).toHaveAccessibleName('Слайд 2 из 7')
+  await page.clock.runFor(12_000)
+  await expect(current).toHaveAccessibleName('Слайд 2 из 7')
+  await slider.getByRole('button', { name: 'Предыдущий слайд' }).click()
+  await expect(current).toHaveAccessibleName('Слайд 1 из 7')
+  await slider.getByRole('button', { name: 'Предыдущий слайд' }).click()
+  await expect(current).toHaveAccessibleName('Слайд 7 из 7')
+  await slider.getByRole('button', { name: 'Следующий слайд' }).click()
+  await expect(current).toHaveAccessibleName('Слайд 1 из 7')
 })
 
 for (const width of [390, 834, 1440]) {

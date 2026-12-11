@@ -2,7 +2,7 @@
   "nav": {
     "home": "Home",
     "sectors": "Sectors",
-    "projects": "Our projects",
+    "news": "News",
     "contacts": "Contacts",
     "about": "Company",
     "language": "Site language",
@@ -39,7 +39,7 @@
   "feedback": {
     "submit": "Submit request",
     "modalTitle": "Callback request",
-    "modalDescription": "Leave your contact details and we’ll get in touch.",
+    "modalDescription": "Enter your name and phone number. We’ll call you to discuss what you need and answer your questions.",
     "callback": "Request a call",
     "title": "Discuss a project",
     "description": "Leave your contact details and an engineer will get in touch to clarify the task.",
@@ -71,22 +71,100 @@
     "formTitle": "Leave a request"
   },
   "products": { "title": "Products" },
-  "projects": { "title": "Our projects" },
+  "news": {
+    "title": "Company news",
+    "eyebrow": "Events and partnerships",
+    "subtitle": "Explore the technologies and manufacturing opportunities that come from working with Chinese companies.",
+    "all": "All news",
+    "read": "Read article",
+    "items": {
+      "tongsheng": {
+        "title": "KZ–CHINA ENGINEERING and Tongsheng sign a cooperation agreement",
+        "summary": "The consortium and the Chinese technology company will work to develop trenchless pipeline rehabilitation in Kazakhstan.",
+        "body": [
+          "The agreement was signed with Tongsheng Environmental Technology (Hebei) Co., Ltd. (通盛环境科技（河北）有限公司). It covers the repair and modernisation of water supply and wastewater networks.",
+          "The parties plan to introduce robotic inspections, CIPP and UV-CIPP rehabilitation, and training for local specialists.",
+          "The cooperation aims to shorten repair times and improve the reliability of Kazakhstan’s municipal infrastructure."
+        ]
+      },
+      "longi": {
+        "title": "Business meeting with a LONGi representative",
+        "summary": "The parties discussed opportunities in energy and local manufacturing in Kazakhstan.",
+        "body": [
+          "A representative of LONGi Green Energy made a business visit to Kazakhstan. The meeting covered potential joint projects in solar and wind energy.",
+          "The parties also discussed local manufacturing and investment opportunities in Kazakhstan."
+        ]
+      }
+    }
+  },
   "upcoming": {
     "description": "This section is coming soon."
   },
   "home": {
+    "directionMore": "Learn more",
+    "visit": {
+      "eyebrow": "Business visits",
+      "title": "Visit industrial sites in China",
+      "description": "See modern technology and equipment in operation",
+      "more": "Visit details",
+      "intro": "See equipment in operation and discuss how the manufacturers’ technology could be used at your site in Kazakhstan.",
+      "expenses": "The host company in China covers all agreed costs.",
+      "confirm": "We agree on the programme and covered expenses in advance.",
+      "apply": "Apply to visit industrial sites in China",
+      "conditions": "Official delegations must follow applicable anti-corruption and business travel rules.",
+      "programmeTitle": "What the visit programme includes",
+      "programme": {
+        "flight": "International flights",
+        "transfer": "Meet and greet and transfers",
+        "stay": "Accommodation and meals",
+        "factory": "Factory and production site visits",
+        "interpreter": "Interpreter and delegation support"
+      },
+      "form": {
+        "title": "Apply for the visit programme",
+        "description": "Enter your name, phone number and the name of your company or public institution. We’ll contact you to discuss the visit programme.",
+        "organization": "Company or public institution",
+        "name": "First name",
+        "role": "Job title (optional)",
+        "phone": "Phone number",
+        "submit": "Submit application"
+      }
+    },
+    "directions": {
+      "pipelines": {
+        "title": "Pipeline rehabilitation (CIPP)"
+      },
+      "power": {
+        "title": "Power grids and energy"
+      },
+      "facades": {
+        "title": "Facade systems and windows"
+      },
+      "cooling": {
+        "title": "Climate systems (air conditioning)"
+      },
+      "cables": {
+        "title": "Cable manufacturing in Kazakhstan",
+        "description": "Cable selection, local production coordination and supply."
+      },
+      "chemicals": {
+        "title": "Industrial and chemical solutions",
+        "description": "Technology and materials selection for industrial facilities."
+      }
+    },
     "title": "Engineering solutions for Kazakhstan’s infrastructure",
     "description": "Combining Kazakh engineering expertise with Chinese manufacturing capabilities to modernize urban and industrial infrastructure.",
     "explore": "Explore sector",
     "sectorsEyebrow": "What we do",
-    "sectorsDescription": "Four engineering sectors, from diagnostics and design to installation and service.",
+    "sectorsDescription": "Six engineering areas, from diagnostics and design to installation and service.",
     "slider": {
+      "carousel": "carousel",
+      "item": "slide",
       "label": "Our sectors in photos",
       "slide": "Slide {{number}} of {{total}}",
       "city": "Kazakhstan infrastructure against the city skyline",
-      "pause": "Pause slider",
-      "play": "Play slider"
+      "previous": "Previous slide",
+      "next": "Next slide"
     }
   },
   "sectors": {
@@ -109,30 +187,6 @@
       "name": "Climate systems",
       "description": "From residential split systems to industrial cooling and ventilation.",
       "title": "Climate systems for buildings and industry"
-    }
-  },
-  "cases": {
-    "eyebrow": "Case studies",
-    "title": "Completed projects",
-    "description": "Examples of the consortium’s work across sectors, from diagnostics and design to installation and handover.",
-    "more": "Read the case",
-    "all": "View all cases",
-    "items": {
-      "pipelines": {
-        "title": "Sewer collector rehabilitation",
-        "text": "Trenchless rehabilitation of a collector section with a CIPP polymer liner without opening the road surface.",
-        "works": ["CCTV inspection", "Robotic cleaning", "CIPP lining", "Acceptance testing"]
-      },
-      "power": {
-        "title": "110 kV substation upgrade",
-        "text": "Replacement of power equipment and relay protection upgrade without disconnecting consumers.",
-        "works": ["Equipment supply", "Installation", "Relay protection", "Technical supervision"]
-      },
-      "facades": {
-        "title": "Residential block facade renewal",
-        "text": "Comprehensive facade renewal with panels made at our own facility in Almaty.",
-        "works": ["Survey", "Facade design", "Panel manufacturing", "Installation"]
-      }
     }
   },
   "process": {

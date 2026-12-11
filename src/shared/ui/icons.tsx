@@ -97,6 +97,22 @@ export function ArrowRightIcon() {
   return <StrokeIcon><path d="M5 12h14M12 5l7 7-7 7" /></StrokeIcon>
 }
 
+export function PlaneIcon() {
+  return <StrokeIcon><path d="M17 21v-8l4 1.5V12l-4-3V5a2 2 0 0 0-4 0v4l-4 3v2.5l4-1.5v8l2-1z" /><path d="M3 6h4M5 4v4" /></StrokeIcon>
+}
+
+export function BedIcon() {
+  return <StrokeIcon><path d="M3 18v-7m18 7v-6a2 2 0 0 0-2-2H9v6m-6 0h18" /><circle cx="6" cy="12" r="2" /></StrokeIcon>
+}
+
+export function FactoryIcon() {
+  return <StrokeIcon><path d="M3 21V10l6 3v-3l6 3V6h4l2 15H3zM7 17h1m3 0h1m3 0h1" /></StrokeIcon>
+}
+
+export function LanguagesIcon() {
+  return <StrokeIcon><path d="M3 5h12M9 3v2m4 0c-1 5-4 8-9 10m2-7c1 3 3 5 6 7m2 6 4-9 4 9m-7-2h6" /></StrokeIcon>
+}
+
 export function LayersIcon() {
   return <StrokeIcon><path d="m12 2 10 5-10 5L2 7Z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></StrokeIcon>
 }
