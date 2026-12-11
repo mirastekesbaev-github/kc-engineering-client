@@ -518,6 +518,14 @@
   .heroImage { aspect-ratio: 1.62; }
   .heroDescription { margin-block: 14px 16px; }
   .contactGrid { grid-template-columns: 1fr; }
+  .contactGrid .contactCard {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 18px;
+  }
+  .contactCard > .contactIcon { width: 36px; height: 36px; margin-bottom: 0; font-size: 1.125rem; }
+  .contactGrid .contactCard > h2 { grid-column: 2; align-self: center; margin-bottom: 0; }
+  .contactGrid .contactCard > :not(.contactIcon, h2) { grid-column: 1 / -1; }
   .stats { padding-block: 20px; }
   .statGrid { gap: 18px 16px; }
   .statGrid li {
