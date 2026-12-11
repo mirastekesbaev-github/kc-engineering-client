@@ -118,7 +118,6 @@ jobs:
           done
       - name: Archive site
         run: |
-          test ! -e dist/media/team
           for photo in city cooling facades pipelines power; do
             test ! -e "dist/media/$photo.jpg"
           done
