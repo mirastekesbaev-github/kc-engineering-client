@@ -4,9 +4,9 @@
 }
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(36px, 7vw, 110px);
+  gap: clamp(32px, 5vw, 72px);
 }
 .eyebrow {
   margin-bottom: 12px;
@@ -18,6 +18,7 @@
 }
 .intro h2 {
   max-width: 18ch;
+  color: var(--navy);
   font-size: clamp(1.85rem, 3.45vw, 3.375rem);
   line-height: 1.08;
   text-wrap: balance;
@@ -31,37 +32,156 @@
 }
 .expenses {
   max-width: 55ch;
-  margin-block: 24px;
-  padding-inline-start: 16px;
+  margin-block: 24px 28px;
+  padding: 16px 18px;
+  border-radius: 12px;
   border-inline-start: 3px solid var(--blue);
+  background: var(--light);
 }
 .expenses strong {
   display: block;
-  color: var(--blue);
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  color: var(--navy);
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
   line-height: 1.35;
 }
-.expenses p, .conditions { color: var(--secondary); }
-.expenses p { margin-top: 6px; font-size: .875rem; }
-.intro button { min-height: 44px; text-align: start; }
+.expenses p { margin-top: 6px; color: var(--secondary); font-size: .8125rem; line-height: 1.45; }
+.intro button { min-height: 48px; padding-inline: 24px; }
 .intro button svg { flex: none; }
-.conditions { max-width: 60ch; margin-top: 12px; font-size: .8125rem; line-height: 1.45; }
+
+.programme {
+  padding: clamp(18px, 2.4vw, 28px);
+  border-radius: var(--radius);
+  background: radial-gradient(90% 70% at 100% 0%, #0a66c259, transparent 70%), var(--navy);
+  color: white;
+  box-shadow: 0 18px 40px #0d223633;
+}
+.programme img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 60%;
+  border-radius: 12px;
+}
 .programme h3 {
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  line-height: 1.2;
+  margin-top: 22px;
+  color: var(--gold);
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
-.programme ul { margin: 14px 0 0; padding: 0; list-style: none; }
+.programme ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.programme ol::before {
+  content: '';
+  position: absolute;
+  top: 21px;
+  inset-inline: 10%;
+  border-top: 2px dashed #f5b30199;
+}
 .programme li {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 58px;
-  padding-block: 10px;
-  border-bottom: 1px solid var(--line);
-  font-size: clamp(.9375rem, 1.1vw, 1.0625rem);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  font-size: .8125rem;
   font-weight: 600;
+  line-height: 1.3;
 }
-.programme li svg { flex: none; width: 24px; height: 24px; color: var(--blue); }
-@media (max-width: 700px) {
-  .layout { grid-template-columns: 1fr; gap: 36px; }
+.routeIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff33;
+  border-radius: 50%;
+  background: #12304d;
+  color: #4da3ff;
+}
+.routeIcon svg { width: 22px; height: 22px; }
+
+.plants, .steps { margin-top: clamp(48px, 6vw, 80px); }
+.plants h3, .steps h3 { color: var(--navy); font-size: clamp(1.375rem, 2.4vw, 2rem); line-height: 1.2; }
+.plants > p { max-width: 60ch; margin-top: 10px; color: var(--secondary); line-height: 1.5; }
+.plants ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.plants a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 8px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--navy);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.plants a img {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 4px);
+}
+.plants li { min-width: 0; }
+.plants a span { min-width: 0; padding-inline-start: 6px; overflow-wrap: break-word; }
+.plants a svg { width: 16px; height: 16px; margin-inline-end: 6px; color: var(--blue); }
+.plants a:hover { border-color: #0a66c266; box-shadow: 0 10px 28px #0d22361a; transform: translateY(-2px); }
+
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li { position: relative; display: grid; align-content: start; gap: 8px; padding-top: 20px; border-top: 2px solid var(--line); }
+.steps li::before { content: ''; position: absolute; top: -2px; left: 0; width: 48px; height: 2px; background: var(--blue); }
+.stepNumber { color: var(--blue); font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.steps strong { color: var(--navy); font-size: 1.0625rem; }
+.steps p { color: var(--secondary); font-size: .9375rem; line-height: 1.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .plants a { transition: none; }
+  .plants a:hover { transform: none; }
+}
+@media (max-width: 1100px) {
+  .plants ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+  .steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+}
+@media (max-width: 575px) {
+  .programme ol { grid-template-columns: 1fr; gap: 12px; }
+  .programme ol::before { top: 22px; bottom: 22px; inset-inline: 21px auto; border-top: 0; border-inline-start: 2px dashed #f5b30199; }
+  .programme li { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 14px; text-align: start; font-size: .9375rem; }
+  .plants ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .plants a { grid-template-columns: 1fr; font-size: .8125rem; }
+  .plants a svg { display: none; }
+  .steps ol { grid-template-columns: 1fr; }
+  .intro button { width: 100%; justify-content: center; }
 }

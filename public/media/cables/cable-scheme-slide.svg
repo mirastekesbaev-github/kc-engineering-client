@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -180 1280 1040" width="1280" height="1040">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef4"/>
+      <stop offset="1" stop-color="#e2e8ef"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce3eb"/>
+      <stop offset="1" stop-color="#cfd8e2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd25a"/>
+      <stop offset="1" stop-color="#e0a000"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4da3ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#0a66c2" stop-opacity=".2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f5b301" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#f5b301" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".6" cy=".4" r=".6">
+      <stop offset="0" stop-color="#0a66c2" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#0a66c2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#8796a8" stroke-opacity=".3"/>
+    </pattern>
+    <g id="drum">
+      <circle r="64" fill="#ffffff" stroke="#55677a" stroke-width="4"/>
+      <circle r="22" fill="#ffffff" stroke="#7c93ab" stroke-width="3"/>
+      <circle r="6" fill="#55677a"/>
+    </g>
+  </defs>
+
+  <!-- sky and ground -->
+  <rect y="-180" width="1280" height="780" fill="url(#sky)"/>
+  <rect y="600" width="1280" height="260" fill="url(#soil)"/>
+  <rect y="-180" width="1280" height="1040" fill="url(#grid)"/>
+  <rect y="-180" width="1280" height="1040" fill="url(#halo)"/>
+  <g fill="none" stroke="#7c93ab" stroke-opacity=".22" stroke-width="2">
+    <path d="M0 700c180 16 340-10 520 4s320 14 480-2 200-8 280 0"/>
+    <path d="M0 760c200-10 380 14 560 0s360-12 520 4 160 4 200 0"/>
+  </g>
+
+  <!-- factory hall outline -->
+  <path d="M100 596V300l120-60v60l120-60v60l120-60v60l120-60v60h140V596" fill="#ffffff" fill-opacity=".55" stroke="#7c93ab" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="url(#gold)" opacity=".85">
+    <rect x="150" y="322" width="40" height="18" rx="3"/>
+    <rect x="270" y="322" width="40" height="18" rx="3"/>
+    <rect x="390" y="322" width="40" height="18" rx="3"/>
+    <rect x="510" y="322" width="40" height="18" rx="3"/>
+  </g>
+  <path d="M640 300V200h50V300" fill="#ffffff" stroke="#7c93ab" stroke-width="3"/>
+  <path d="M640 200h50" stroke="#55677a" stroke-width="5"/>
+  <path d="M650 230h30M650 262h30" stroke="#8fa3b8" stroke-width="3"/>
+
+  <!-- production line -->
+  <!-- copper pay-off drum -->
+  <g transform="translate(190 520)">
+    <circle r="64" fill="url(#gold)" stroke="#55677a" stroke-width="4"/>
+    <circle r="48" fill="none" stroke="#e0a000" stroke-width="2"/>
+    <circle r="36" fill="none" stroke="#ffd25a" stroke-width="2"/>
+    <circle r="22" fill="#ffffff" stroke="#7c93ab" stroke-width="3"/>
+    <circle r="6" fill="#55677a"/>
+  </g>
+  <path d="M150 596l40-14 40 14" fill="none" stroke="#55677a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- bare copper conductor -->
+  <path d="M190 456C260 456 290 480 330 480" fill="none" stroke="#e0a000" stroke-width="6" stroke-linecap="round"/>
+  <!-- extruder -->
+  <rect x="330" y="450" width="170" height="70" rx="8" fill="#ffffff" stroke="#55677a" stroke-width="3"/>
+  <path d="M400 450V410h-26l-14-30h80l-14 30h-26" fill="#ffffff" stroke="#55677a" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#0a66c2">
+    <circle cx="384" cy="398" r="4"/><circle cx="400" cy="398" r="4"/><circle cx="416" cy="398" r="4"/>
+  </g>
+  <rect x="350" y="470" width="44" height="30" rx="4" fill="#0a66c2"/>
+  <path d="M356 490l8-8 8 6 12-12" fill="none" stroke="#ffd25a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M410 476h70M410 494h50" stroke="#8fa3b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M350 520v76M480 520v76" stroke="#55677a" stroke-width="5"/>
+  <!-- cooling trough -->
+  <rect x="520" y="470" width="220" height="40" rx="6" fill="url(#water)" stroke="#7c93ab" stroke-width="3"/>
+  <g fill="none" stroke="#4da3ff" stroke-width="2" stroke-linecap="round" opacity=".8">
+    <path d="M540 496c10-6 20 6 30 0s20 6 30 0M640 496c10-6 20 6 30 0s20 6 30 0"/>
+  </g>
+  <path d="M540 510v86M720 510v86" stroke="#55677a" stroke-width="5"/>
+  <!-- insulated cable -->
+  <path d="M500 480H860" stroke="#0a4f96" stroke-width="10" stroke-linecap="round"/>
+  <path d="M500 480H860" stroke="#4da3ff" stroke-width="3" stroke-opacity=".6" stroke-linecap="round"/>
+  <!-- capstan -->
+  <g transform="translate(800 480)">
+    <circle r="26" fill="#ffffff" stroke="#55677a" stroke-width="3"/>
+    <circle r="6" fill="#55677a"/>
+  </g>
+  <path d="M800 506v90" stroke="#55677a" stroke-width="5"/>
+  <!-- finished cable take-up drum -->
+  <path d="M826 480C880 480 900 470 930 460" fill="none" stroke="#0a4f96" stroke-width="10" stroke-linecap="round"/>
+  <g transform="translate(980 520)">
+    <circle r="72" fill="#ffffff" stroke="#55677a" stroke-width="4"/>
+    <circle r="58" fill="#0a4f96"/>
+    <circle r="46" fill="none" stroke="#4da3ff" stroke-width="2" stroke-opacity=".7"/>
+    <circle r="34" fill="none" stroke="#4da3ff" stroke-width="2" stroke-opacity=".7"/>
+    <circle r="22" fill="#ffffff" stroke="#7c93ab" stroke-width="3"/>
+    <circle r="6" fill="#55677a"/>
+  </g>
+  <path d="M930 596l50-14 50 14" fill="none" stroke="#55677a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- finished drums -->
+  <use href="#drum" x="1150" y="540" transform="matrix(.8 0 0 .8 230 108)"/>
+  <circle cx="1150" cy="540" r="40" fill="#0a4f96" transform="matrix(.8 0 0 .8 230 108)"/>
+  <circle cx="1150" cy="540" r="16" fill="#ffffff" stroke="#7c93ab" stroke-width="3" transform="matrix(.8 0 0 .8 230 108)"/>
+
+  <!-- cable cross-section callout -->
+  <path d="M980 448L1010 330" stroke="#7c93ab" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="1040" cy="230" r="150" fill="url(#glow)"/>
+  <g transform="translate(1040 230)">
+    <circle r="100" fill="#ffffff" stroke="#55677a" stroke-width="4"/>
+    <circle r="92" fill="#0d2236"/>
+    <circle r="80" fill="none" stroke="#7c93ab" stroke-width="6" stroke-dasharray="10 6"/>
+    <circle r="72" fill="#dbe4ee"/>
+    <g>
+      <circle cx="0" cy="-34" r="30" fill="#4da3ff"/>
+      <circle cx="0" cy="-34" r="20" fill="url(#gold)"/>
+      <circle cx="-30" cy="18" r="30" fill="#ffffff" stroke="#8fa3b8" stroke-width="2"/>
+      <circle cx="-30" cy="18" r="20" fill="url(#gold)"/>
+      <circle cx="30" cy="18" r="30" fill="#7c93ab"/>
+      <circle cx="30" cy="18" r="20" fill="url(#gold)"/>
+    </g>
+    <g fill="#ffd25a" fill-opacity=".9">
+      <circle cx="-6" cy="-40" r="4"/><circle cx="6" cy="-30" r="4"/>
+      <circle cx="-36" cy="12" r="4"/><circle cx="-24" cy="22" r="4"/>
+      <circle cx="24" cy="12" r="4"/><circle cx="36" cy="22" r="4"/>
+    </g>
+  </g>
+
+  <!-- ground line -->
+  <rect y="596" width="1280" height="8" fill="#bccad8"/>
+  <path d="M0 596H1280" stroke="#8fa3b8" stroke-width="2"/>
+</svg>

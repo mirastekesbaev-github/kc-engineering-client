@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import formStyles from '../features/contacts/contacts.module.css'
 import { usePhoneField } from '../features/contacts/use-phone-field'
@@ -6,6 +7,7 @@ import {
   ActionButton, ArrowRightIcon, BedIcon, Container, FactoryIcon, LanguagesIcon, Modal,
   PlaneIcon, PrimaryButton, RouteIcon, TextField,
 } from '../shared/ui'
+import { directionMedia, directions, route, sectors, type Direction, type Language } from '../shared/site'
 import styles from './business-visits.module.css'
 
 const programme = [
@@ -73,38 +75,76 @@ function VisitApplicationForm() {
   )
 }
 
-export function BusinessVisits() {
+function directionName(t: (key: string) => string, direction: Direction) {
+  return (sectors as readonly string[]).includes(direction)
+    ? t(`sectors.${direction}.name`)
+    : t(`home.directions.${direction}.name`)
+}
+
+export function BusinessVisits({ language }: { language: Language }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const titleId = useId()
 
   return (
     <section id="visits" className={styles.section} aria-labelledby={titleId}>
-      <Container className={styles.layout}>
-        <div className={styles.intro}>
-          <p className={styles.eyebrow}>{t('home.visit.eyebrow')}</p>
-          <h2 id={titleId}>{t('home.visit.title')}</h2>
-          <p className={styles.description}>{t('home.visit.intro')}</p>
-          <div className={styles.expenses}>
-            <strong>{t('home.visit.expenses')}</strong>
-            <p>{t('home.visit.confirm')}</p>
+      <Container>
+        <div className={styles.layout}>
+          <div className={styles.intro}>
+            <p className={styles.eyebrow}>{t('home.visit.eyebrow')}</p>
+            <h2 id={titleId}>{t('home.visit.title')}</h2>
+            <p className={styles.description}>{t('home.visit.intro')}</p>
+            <div className={styles.expenses}>
+              <strong>{t('home.visit.expenses')}</strong>
+              <p>{t('home.visit.confirm')}</p>
+              <p>{t('home.visit.conditions')}</p>
+            </div>
+            <ActionButton onClick={() => setOpen(true)}>
+              {t('home.visit.applyShort')} <ArrowRightIcon />
+            </ActionButton>
           </div>
-          <ActionButton onClick={() => setOpen(true)}>
-            {t('home.visit.apply')} <ArrowRightIcon />
-          </ActionButton>
-          <p className={styles.conditions}>{t('home.visit.conditions')}</p>
+
+          <div className={styles.programme}>
+            <img src="/media/home/visit-scheme.svg" alt="" width="1280" height="800" loading="lazy" />
+            <h3>{t('home.visit.programmeTitle')}</h3>
+            <ol>
+              {programme.map(({ key, Icon }) => (
+                <li key={key}>
+                  <span className={styles.routeIcon} aria-hidden="true"><Icon /></span>
+                  <span>{t(`home.visit.programme.${key}`)}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
 
-        <div className={styles.programme}>
-          <h3>{t('home.visit.programmeTitle')}</h3>
+        <div className={styles.plants}>
+          <h3>{t('home.visit.plantsTitle')}</h3>
+          <p>{t('home.visit.plantsText')}</p>
           <ul>
-            {programme.map(({ key, Icon }) => (
-              <li key={key}>
-                <Icon />
-                <span>{t(`home.visit.programme.${key}`)}</span>
+            {directions.map(direction => (
+              <li key={direction}>
+                <Link to={route(language, direction)}>
+                  <img src={directionMedia[direction]} alt="" width="1280" height="800" loading="lazy" />
+                  <span>{directionName(t, direction)}</span>
+                  <ArrowRightIcon />
+                </Link>
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className={styles.steps}>
+          <h3>{t('home.visit.stepsTitle')}</h3>
+          <ol>
+            {(t('home.visit.steps', { returnObjects: true }) as { title: string; text: string }[]).map((step, index) => (
+              <li key={step.title}>
+                <span className={styles.stepNumber} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <strong>{step.title}</strong>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </Container>
 

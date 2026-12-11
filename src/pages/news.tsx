@@ -5,7 +5,7 @@ import { newsArticleRoute, newsStories, route, type Language, type NewsStory } f
 import { ArrowRightIcon, Container } from '../shared/ui'
 import styles from './news.module.css'
 
-const logos = {
+export const newsLogos = {
   tongsheng: '/media/news/tongsheng.png',
   longi: '/media/news/longi.svg',
 } satisfies Record<NewsStory, string>
@@ -19,7 +19,7 @@ function NewsGrid({ language, heading: Heading }: { language: Language; heading:
         <article key={story} className={styles.card}>
           <Link to={newsArticleRoute(language, story)} className={styles.cardLink}>
             <div className={styles.logoPanel}>
-              <img className={story === 'tongsheng' ? styles.emblem : undefined} src={logos[story]} alt="" loading="lazy" />
+              <img className={story === 'tongsheng' ? styles.emblem : undefined} src={newsLogos[story]} alt="" loading="lazy" />
             </div>
             <div className={styles.cardText}>
               <Heading>{t(`news.items.${story}.title`)}</Heading>
@@ -44,11 +44,13 @@ export function HomeNews({ language }: { language: Language }) {
           <p className={styles.eyebrow}>{t('news.eyebrow')}</p>
           <h2 id={titleId}>{t('news.title')}</h2>
           <p className={styles.subtitle}>{t('news.subtitle')}</p>
-          <Link className={`${styles.more} ${styles.archive}`} to={route(language, 'news')}>
+        </div>
+        <NewsGrid language={language} heading="h3" />
+        <div className={styles.archiveRow}>
+          <Link className={styles.archive} to={route(language, 'news')}>
             {t('news.all')} <ArrowRightIcon />
           </Link>
         </div>
-        <NewsGrid language={language} heading="h3" />
       </Container>
     </section>
   )
@@ -61,7 +63,6 @@ export function NewsPage({ language, story }: { language: Language; story?: News
     return (
       <section className={styles.page}>
         <Container>
-          <h1 className={styles.pageTitle}>{t('news.title')}</h1>
           <NewsGrid language={language} heading="h2" />
         </Container>
       </section>
@@ -74,12 +75,7 @@ export function NewsPage({ language, story }: { language: Language; story?: News
     <section className={styles.page}>
       <Container>
         <article className={styles.story}>
-          <Link className={styles.back} to={route(language, 'news')}>
-            <ArrowRightIcon /> {t('news.all')}
-          </Link>
-          <img className={`${styles.storyLogo} ${story === 'tongsheng' ? styles.emblem : ''}`} src={logos[story]} alt="" />
-          <h1>{t(`${key}.title`)}</h1>
-          <p className={styles.lead}>{t(`${key}.summary`)}</p>
+          <img className={`${styles.storyLogo} ${story === 'tongsheng' ? styles.emblem : ''}`} src={newsLogos[story]} alt="" />
           {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </article>
       </Container>

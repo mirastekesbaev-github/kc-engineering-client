@@ -108,13 +108,15 @@
 }
 .partnerLink:hover { text-decoration: underline; }
 
-.assessment { padding-block: clamp(44px, 5vw, 80px); background: var(--light); }
+.assessment { padding-block: 0 clamp(44px, 5vw, 80px); background: var(--light); }
+.stages + .assessment, .partner + .assessment { padding-top: clamp(44px, 5vw, 80px); }
 .assessmentLayout {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(32px, 5vw, 72px);
+  gap: 24px;
 }
+.assessmentIntro { padding-right: clamp(0px, 3vw, 40px); }
 .assessmentIntro > p:not(.eyebrow) { margin-top: 16px; color: var(--secondary); line-height: 1.6; }
 .assessmentIntro h3 { margin-top: 28px; color: var(--navy); font-size: 1.125rem; }
 .needs { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
@@ -141,11 +143,9 @@
 .wide { grid-column: 1 / -1; }
 .note { margin-top: -14px; color: var(--secondary); font-size: .75rem; line-height: 1.45; text-align: center; }
 
-@media (max-width: 1200px) {
+@media (max-width: 1000px) {
   .assessmentLayout { grid-template-columns: 1fr; }
   .assessmentIntro { max-width: 720px; }
-}
-@media (max-width: 1000px) {
   .technologyGrid { grid-template-columns: 1fr; }
   .stageList { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
 }
@@ -153,3 +153,7 @@
   .stageList, .form { grid-template-columns: 1fr; }
   .partnerCard { grid-template-columns: 1fr; justify-items: start; }
 }
+
+.heroImage { display: block; width: 100%; height: auto; aspect-ratio: 1.59; object-fit: cover; border-radius: var(--radius); }
+@media (max-width: 1000px) { .heroImage { aspect-ratio: 2.35; } }
+@media (max-width: 575px) { .heroImage { aspect-ratio: 1.62; } }

@@ -5,8 +5,7 @@ import { I18nextProvider } from 'react-i18next'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import '@fontsource-variable/inter'
-import { AboutPage, ContactsPage, HomePage, NewDirectionPage, StatusPage, SectorPage, UpcomingPage } from '../pages'
-import { NewsPage } from '../pages/news'
+import { AboutPage, ContactsPage, HomePage, NewDirectionPage, NewsSectionPage, StatusPage, SectorPage, UpcomingPage } from '../pages'
 import { i18n } from '../shared/i18n'
 import { brand, directions, newsStories, pages, pathLanguage, route, sectors, type Language, type NewsStory, type Section, type Sector } from '../shared/site'
 import { Footer, Header } from '../widgets'
@@ -68,7 +67,7 @@ function Site({ language, section, sector, story }: { language: Language; sectio
         {section === 'home' && <HomePage language={language} />}
         {section === 'about' && <AboutPage language={language} />}
         {section === 'contacts' && <ContactsPage language={language} />}
-        {section === 'news' && <NewsPage language={language} story={story} />}
+        {section === 'news' && <NewsSectionPage language={language} story={story} />}
         {section === 'products' && <UpcomingPage page={section} language={language} />}
       </main>
       <Footer language={language} />

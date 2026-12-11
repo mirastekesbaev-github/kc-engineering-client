@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react'
-import { ChevronDownIcon, CloseIcon } from './icons'
+import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
+import { CheckIcon, ChevronDownIcon, CloseIcon } from './icons'
 import styles from './ui.module.css'
 
 export * from './icons'
@@ -233,18 +233,109 @@ export function TextField({ label, error, ...props }: { label: string; error?: s
 }
 
 export function SelectField({
-  label, options, ...props
-}: { label: string; options: readonly { value: string; label: string }[] } & ComponentPropsWithoutRef<'select'>) {
+  label, name, options, defaultValue, className = '',
+}: {
+  label: string
+  name: string
+  options: readonly { value: string; label: string }[]
+  defaultValue?: string
+  className?: string
+}) {
+  const [value, setValue] = useState(defaultValue ?? options[0]?.value ?? '')
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState(0)
+  const root = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const list = useRef<HTMLUListElement>(null)
+  const id = useId()
+  const labelId = `${id}-label`
+  const listId = `${id}-list`
+  const selected = Math.max(options.findIndex(option => option.value === value), 0)
+
+  useEffect(() => {
+    if (!open) return
+    const closeOutside = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', closeOutside)
+    return () => document.removeEventListener('pointerdown', closeOutside)
+  }, [open])
+
+  useEffect(() => {
+    if (open) list.current?.children[active]?.scrollIntoView({ block: 'nearest' })
+  }, [open, active])
+
+  function show() {
+    setActive(selected)
+    setOpen(true)
+  }
+
+  function choose(index: number) {
+    setValue(options[index].value)
+    setOpen(false)
+    trigger.current?.focus()
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    const last = options.length - 1
+    const moves: Record<string, number> = {
+      ArrowDown: Math.min(active + 1, last), ArrowUp: Math.max(active - 1, 0), Home: 0, End: last,
+    }
+    if (event.key in moves) {
+      event.preventDefault()
+      if (open) setActive(moves[event.key])
+      else show()
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      if (open) choose(active)
+      else show()
+    } else if (event.key === 'Escape' && open) {
+      event.preventDefault()
+      event.stopPropagation()
+      setOpen(false)
+    } else if (event.key === 'Tab') {
+      setOpen(false)
+    }
+  }
+
   return (
-    <label className={styles.field}>
-      {label}
-      <span className={styles.selectWrap}>
-        <select className={`${styles.control} ${styles.select}`} {...props}>
-          {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-        </select>
+    <div ref={root} className={`${styles.field} ${className}`}>
+      <span id={labelId} onClick={() => trigger.current?.focus()}>{label}</span>
+      <input type="hidden" name={name} value={value} />
+      <button
+        ref={trigger}
+        type="button"
+        role="combobox"
+        className={`${styles.control} ${styles.selectTrigger}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-labelledby={labelId}
+        aria-activedescendant={open ? `${id}-${active}` : undefined}
+        onClick={() => (open ? setOpen(false) : show())}
+        onKeyDown={onKeyDown}
+      >
+        <span>{options[selected]?.label}</span>
         <ChevronDownIcon />
-      </span>
-    </label>
+      </button>
+      <ul ref={list} id={listId} role="listbox" aria-labelledby={labelId} className={styles.selectList} data-open={open}>
+        {options.map((option, index) => (
+          <li
+            key={option.value}
+            id={`${id}-${index}`}
+            role="option"
+            aria-selected={index === selected}
+            data-active={open && index === active}
+            onPointerEnter={() => setActive(index)}
+            onPointerDown={event => event.preventDefault()}
+            onClick={() => choose(index)}
+          >
+            {option.label}
+            {index === selected && <CheckIcon />}
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 

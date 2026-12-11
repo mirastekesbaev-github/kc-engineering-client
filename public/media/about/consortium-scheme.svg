@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" width="1280" height="960">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef4"/>
+      <stop offset="1" stop-color="#e2e8ef"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce3eb"/>
+      <stop offset="1" stop-color="#cfd8e2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd25a"/>
+      <stop offset="1" stop-color="#e0a000"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#0a66c2" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#0a66c2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#8796a8" stroke-opacity=".3"/>
+    </pattern>
+    <g id="person">
+      <circle cx="0" cy="-58" r="11" fill="#ffffff" stroke="#55677a" stroke-width="3"/>
+      <path d="M-15 0V-30a15 15 0 0 1 30 0V0z" fill="#ffffff" stroke="#55677a" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect y="720" width="1280" height="240" fill="url(#soil)"/>
+  <rect width="1280" height="960" fill="url(#grid)"/>
+  <g fill="none" stroke="#7c93ab" stroke-opacity=".22" stroke-width="2">
+    <path d="M0 820c180 16 340-10 520 4s320 14 480-2 200-8 280 0"/>
+    <path d="M0 890c200-10 380 14 560 0s360-12 520 4 160 4 200 0"/>
+  </g>
+
+  <!-- Kazakhstan: mountains, office, engineers -->
+  <path d="M0 720V500l90-80 60 50 100-120 80 90 60-40 90 110 50 210z" fill="#ffffff" fill-opacity=".55" stroke="#7c93ab" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M220 395l30-45 30 45-14-7-16 15-14-15z" fill="#ffffff" stroke="#7c93ab" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round"/>
+  <g stroke="#55677a" stroke-width="3" stroke-linejoin="round">
+    <rect x="120" y="560" width="200" height="160" rx="6" fill="#ffffff"/>
+    <path d="M110 560h220l-20-30H130z" fill="#e9eef4"/>
+    <g fill="#d8e6f5">
+      <rect x="140" y="580" width="40" height="30" rx="3"/><rect x="200" y="580" width="40" height="30" rx="3"/><rect x="260" y="580" width="40" height="30" rx="3"/>
+      <rect x="140" y="628" width="40" height="30" rx="3"/><rect x="260" y="628" width="40" height="30" rx="3"/>
+    </g>
+    <rect x="200" y="640" width="40" height="80" rx="3" fill="#e9eef4"/>
+  </g>
+  <!-- blueprint board -->
+  <g transform="translate(360 600)" stroke="#55677a" stroke-width="3" stroke-linejoin="round">
+    <path d="M10 120l20-120M110 120L90 0" fill="none"/>
+    <rect x="0" y="-10" width="120" height="84" rx="4" fill="#ffffff"/>
+    <g fill="none" stroke="#0a66c2" stroke-width="2.5">
+      <path d="M16 54h36V22h52"/>
+      <circle cx="78" cy="50" r="12"/>
+      <path d="M16 10h24"/>
+    </g>
+  </g>
+  <use href="#person" x="520" y="720"/>
+  <path d="M506 662a14 10 0 0 1 28 0z" fill="url(#gold)" stroke="#55677a" stroke-width="3" stroke-linejoin="round"/>
+  <use href="#person" x="570" y="720"/>
+  <path d="M556 662a14 10 0 0 1 28 0z" fill="url(#gold)" stroke="#55677a" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- China: factory, crane, containers -->
+  <g stroke="#55677a" stroke-width="3" stroke-linejoin="round">
+    <rect x="900" y="340" width="34" height="200" fill="#ffffff"/>
+    <rect x="960" y="380" width="30" height="160" fill="#ffffff"/>
+    <path d="M900 362h34M960 400h30" stroke="#ee1c25" stroke-opacity=".6"/>
+    <path d="M840 720V540l90-50v50l90-50v50l90-50v50l90-50v270z" fill="#ffffff"/>
+    <g fill="#d8e6f5">
+      <rect x="870" y="590" width="60" height="40" rx="3"/><rect x="960" y="590" width="60" height="40" rx="3"/><rect x="1050" y="590" width="60" height="40" rx="3"/><rect x="1140" y="590" width="40" height="40" rx="3"/>
+    </g>
+    <rect x="960" y="650" width="70" height="70" rx="3" fill="#e9eef4"/>
+  </g>
+  <g fill="none" stroke="#7c93ab" stroke-opacity=".5" stroke-width="3" stroke-linecap="round">
+    <path d="M917 330c-10-30 20-40 10-70M975 370c-10-26 18-34 8-60"/>
+  </g>
+  <g stroke="#55677a" stroke-width="3" stroke-linejoin="round" fill="#ffffff">
+    <rect x="690" y="672" width="84" height="48" rx="3"/>
+    <rect x="690" y="624" width="84" height="48" rx="3" fill="#e9eef4"/>
+    <rect x="774" y="672" width="56" height="48" rx="3" fill="#e9eef4"/>
+  </g>
+  <g stroke="#55677a" stroke-opacity=".5" stroke-width="2">
+    <path d="M706 680v32M722 680v32M738 680v32M754 680v32M706 632v32M722 632v32M738 632v32M754 632v32"/>
+  </g>
+
+  <!-- route between countries -->
+  <path d="M250 330C430 150 830 150 1010 300" fill="none" stroke="#0a66c2" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <circle cx="250" cy="330" r="12" fill="#ffffff" stroke="#0a66c2" stroke-width="4"/>
+  <circle cx="1010" cy="300" r="12" fill="#ffffff" stroke="#0a66c2" stroke-width="4"/>
+  <g transform="translate(630 200)">
+    <circle r="110" fill="url(#glow)"/>
+    <circle r="56" fill="#ffffff" stroke="#0a66c2" stroke-width="4"/>
+    <g fill="none" stroke="#0a66c2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-30 4l14-14h12l10 8 10-8h12l14 14"/>
+      <path d="M-16-10l-10 22M16-10l10 22M-12 18l10 8 8-6 8 6"/>
+    </g>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-weight="700" font-size="22" fill="#55677a">
+    <text x="250" y="292" text-anchor="middle">KZ</text>
+    <text x="1010" y="262" text-anchor="middle">CN</text>
+  </g>
+</svg>

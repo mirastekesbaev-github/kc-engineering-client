@@ -18,7 +18,7 @@
     "title": "Contacts",
     "heading": "Get in touch",
     "description": "We’re here to answer your questions, estimate your project or arrange an engineer’s site visit.",
-    "hours": "Daily 09:00–19:00",
+    "hours": "Mon–Fri 9:00–18:00, Sat–Sun closed",
     "whatsapp": "Message on WhatsApp",
     "breadcrumb": "Breadcrumb",
     "office": "Office",
@@ -29,7 +29,8 @@
     "email": "Email",
     "emailLabel": "General enquiries and requests",
     "schedule": "Working hours",
-    "weekend": "Open 7 days a week",
+    "weekdays": "Mon–Fri 9:00–18:00",
+    "weekend": "Saturday and Sunday closed",
     "map": "Location map",
     "openMap": "Open in 2GIS",
     "formEyebrow": "Feedback",
@@ -60,17 +61,20 @@
     "consent": "By clicking “Send message”, you agree to the processing of your personal data."
   },
   "consultation": {
+    "eyebrow": "Consultation",
     "titleStart": "Start your project",
     "titleAccent": "today",
-    "description": "Leave a request and an engineer will contact you for a free consultation and a solution tailored to your site.",
+    "description": "Leave a request and we will contact you for a free consultation and a solution tailored to your site.",
     "points": {
       "equipment": "Equipment from manufacturers in China and Kazakhstan",
-      "survey": "Engineer site visit and survey",
+      "survey": "Site visit and survey",
       "estimate": "Preliminary project estimate"
     },
     "formTitle": "Leave a request"
   },
-  "products": { "title": "Products" },
+  "products": {
+    "title": "Products"
+  },
   "news": {
     "title": "Company news",
     "eyebrow": "Events and partnerships",
@@ -79,7 +83,7 @@
     "read": "Read article",
     "items": {
       "tongsheng": {
-        "title": "KZ–CHINA ENGINEERING and Tongsheng sign a cooperation agreement",
+        "title": "KCENGINEERING and Tongsheng sign a cooperation agreement",
         "summary": "The consortium and the Chinese technology company will work to develop trenchless pipeline rehabilitation in Kazakhstan.",
         "body": [
           "The agreement was signed with Tongsheng Environmental Technology (Hebei) Co., Ltd. (通盛环境科技（河北）有限公司). It covers the repair and modernisation of water supply and wastewater networks.",
@@ -112,6 +116,29 @@
       "confirm": "We agree on the programme and covered expenses in advance.",
       "apply": "Apply to visit industrial sites in China",
       "conditions": "Official delegations must follow applicable anti-corruption and business travel rules.",
+      "applyShort": "Apply",
+      "routeTitle": "Visit route",
+      "plantsTitle": "Which plants you can visit",
+      "plantsText": "We choose plants to match your task — across the directions we work in.",
+      "stepsTitle": "How the visit works",
+      "steps": [
+        {
+          "title": "Application",
+          "text": "You apply and tell us which technologies interest you."
+        },
+        {
+          "title": "Programme",
+          "text": "We choose plants and agree on dates, delegation and expenses."
+        },
+        {
+          "title": "Visit",
+          "text": "Flight, meetings at the plants and talks with an interpreter."
+        },
+        {
+          "title": "Results",
+          "text": "We discuss how to apply what you saw at your facility and prepare an offer."
+        }
+      ],
       "programmeTitle": "What the visit programme includes",
       "programme": {
         "flight": "International flights",
@@ -144,10 +171,12 @@
         "title": "Climate systems (air conditioning)"
       },
       "cables": {
+        "name": "Cables",
         "title": "Cable manufacturing in Kazakhstan",
         "description": "Cable selection, local production coordination and supply."
       },
       "chemicals": {
+        "name": "Industry and chemicals",
         "title": "Industrial and chemical solutions",
         "description": "Technology and materials selection for industrial facilities."
       }
@@ -194,12 +223,30 @@
     "title": "Project delivery",
     "description": "A transparent path from the first request to handover and service.",
     "steps": {
-      "request": { "title": "Request", "text": "We discuss scope, timeline and budget and assign a lead engineer." },
-      "survey": { "title": "Site survey", "text": "On-site visit, diagnostics, measurements and condition records." },
-      "design": { "title": "Design and estimate", "text": "We select the solution and equipment and prepare a transparent estimate." },
-      "contract": { "title": "Contract and supply", "text": "We fix the schedule and price and supply equipment from China and Kazakhstan." },
-      "installation": { "title": "Installation", "text": "Our crews carry out the works under technical supervision, followed by commissioning." },
-      "handover": { "title": "Handover and service", "text": "Testing, as-built documentation, warranty and maintenance." }
+      "request": {
+        "title": "Request",
+        "text": "We discuss scope, timeline and budget."
+      },
+      "survey": {
+        "title": "Site survey",
+        "text": "On-site visit, diagnostics, measurements and condition records."
+      },
+      "design": {
+        "title": "Design and estimate",
+        "text": "We select the solution and equipment and prepare a transparent estimate."
+      },
+      "contract": {
+        "title": "Contract and supply",
+        "text": "We fix the schedule and price and supply equipment from China and Kazakhstan."
+      },
+      "installation": {
+        "title": "Installation",
+        "text": "Our crews carry out the works under technical supervision, followed by commissioning."
+      },
+      "handover": {
+        "title": "Handover and service",
+        "text": "Testing, as-built documentation, warranty and maintenance."
+      }
     }
   },
   "about": {
@@ -208,20 +255,26 @@
     "heading": "About",
     "stats": {
       "countries": "Partner countries: Kazakhstan and China",
-      "sectors": "Engineering sectors",
+      "sectors": "Engineering directions",
       "stages": "Stages of the full work cycle",
-      "engineer": "Dedicated engineer for every project"
+      "contract": "Contract for the full cycle of work"
     },
     "whoEyebrow": "Who we are",
     "whoTitle": "Combining Kazakhstan’s engineering expertise with China’s manufacturing",
     "whoText": [
-      "We work where infrastructure needs modernization: pipelines, power grids, facades and climate systems. Every project starts with a site survey and an honest assessment of what the solution will deliver and what it will cost.",
-      "Partnerships with Chinese manufacturers give us access to modern equipment and technology without unnecessary intermediaries, while our own team in Kazakhstan handles design, installation and compliance with local standards.",
-      "We take on the full cycle of work — from the first request to handover and service — and assign a dedicated engineer to every project."
+      "We work where infrastructure needs modernisation: pipelines, power grids, facades, climate systems, cable products and industrial plants. Every project starts with a site survey and an honest assessment of what a solution will deliver and what it will cost.",
+      "Partnership with Chinese manufacturers gives access to modern equipment and technology without unnecessary intermediaries, while our team in Kazakhstan handles design, installation and compliance with local standards.",
+      "We take on the full cycle of work, from the first request to handover and service, and stay in touch at every stage."
     ],
     "highlights": {
-      "transparency": { "title": "Transparency", "text": "Clear estimates" },
-      "cycle": { "title": "Full cycle", "text": "From survey to service" }
+      "transparency": {
+        "title": "Transparency",
+        "text": "Clear estimates"
+      },
+      "cycle": {
+        "title": "Full cycle",
+        "text": "From survey to service"
+      }
     },
     "badgeLabel": "Direct supply",
     "badgeTitle": "Equipment from China",
@@ -248,7 +301,7 @@
     },
     "ctaTitleStart": "Trust your infrastructure",
     "ctaTitleAccent": "to professionals",
-    "ctaDescription": "Tell us about your project — an engineer will advise you, select the equipment and estimate the cost of work for your site.",
+    "ctaDescription": "Tell us about your task and we will advise, select equipment and estimate the cost of work for your site.",
     "ctaContact": "Contact us",
     "ctaProjects": "View projects",
     "teamHeading": "Team",
@@ -298,6 +351,43 @@
         "name": "Leila Saduova",
         "description": "Promotes the company’s projects, develops the brand and builds communication with partners in Kazakhstan, China and the CIS."
       }
+    },
+    "consortiumEyebrow": "How we are organised",
+    "consortiumTitle": "Two countries, one team",
+    "consortiumText": "Each side of the consortium is responsible for its part of the work, while the client gets one contract and one point of contact.",
+    "kz": {
+      "title": "Kazakhstan",
+      "items": [
+        "Site survey and diagnostics",
+        "Design and approvals",
+        "Installation and commissioning",
+        "Local standards and service"
+      ]
+    },
+    "cn": {
+      "title": "China",
+      "items": [
+        "Manufacturing of equipment and materials",
+        "Modern technology and solutions",
+        "Quality control at the plant",
+        "Logistics and delivery to Kazakhstan"
+      ]
+    },
+    "directionsEyebrow": "Directions",
+    "directionsTitle": "What we do",
+    "partnersEyebrow": "Partners",
+    "partnersTitle": "Who we work with",
+    "partnersText": "We cooperate with technology and manufacturing companies in China.",
+    "ctaDirections": "Directions",
+    "badges": {
+      "quality": {
+        "label": "Quality control",
+        "title": "Inspection at the plant"
+      },
+      "install": {
+        "label": "Installation in Kazakhstan",
+        "title": "Our own team on site"
+      }
     }
   },
   "explainer": {
@@ -312,12 +402,26 @@
       ],
       "context": "Wear of sewer networks in Kazakhstan stands at 54% and of water supply networks at 38%. The national utility modernisation project plans to renew thousands of kilometres of networks by 2029.",
       "facts": [
-        { "value": "50+ years", "label": "design service life of a rehabilitated pipe" },
-        { "value": "54%", "label": "wear of sewer networks in Kazakhstan" },
-        { "value": "0 m", "label": "of trenches — work is done through manholes" }
+        {
+          "value": "50+ years",
+          "label": "design service life of a rehabilitated pipe"
+        },
+        {
+          "value": "54%",
+          "label": "wear of sewer networks in Kazakhstan"
+        },
+        {
+          "value": "0 m",
+          "label": "of trenches — work is done through manholes"
+        }
       ],
       "source": "Sources: NASSCO; Ministry of Industry and Construction of Kazakhstan, 2026.",
-      "scope": ["CCTV inspection and network assessment", "Robotic pipe cleaning", "Lining with a polymer liner", "Acceptance testing"]
+      "scope": [
+        "CCTV inspection and network assessment",
+        "Robotic pipe cleaning",
+        "Lining with a polymer liner",
+        "Acceptance testing"
+      ]
     },
     "power": {
       "title": "What power grid modernisation includes",
@@ -327,12 +431,26 @@
       ],
       "context": "Average wear of Kazakhstan’s power grids was 66% at the end of 2025. The national energy and utility modernisation project aims to bring it down to 45% by 2029.",
       "facts": [
-        { "value": "66%", "label": "average power grid wear in 2025" },
-        { "value": "45%", "label": "target wear by 2029 under the national project" },
-        { "value": "17,000 km", "label": "of lines overhauled in 2025" }
+        {
+          "value": "66%",
+          "label": "average power grid wear in 2025"
+        },
+        {
+          "value": "45%",
+          "label": "target wear by 2029 under the national project"
+        },
+        {
+          "value": "17,000 km",
+          "label": "of lines overhauled in 2025"
+        }
       ],
       "source": "Source: Ministry of Energy of Kazakhstan, 2025–2026.",
-      "scope": ["Equipment supply", "Construction and installation", "Relay protection upgrades", "Technical supervision"]
+      "scope": [
+        "Equipment supply",
+        "Construction and installation",
+        "Relay protection upgrades",
+        "Technical supervision"
+      ]
     },
     "facades": {
       "title": "What facade modernisation delivers",
@@ -342,12 +460,26 @@
       ],
       "context": "Almaty is running a large facade renewal programme: nearly 300 facades are scheduled for 2025–2026, with priority given to buildings on main streets. The work follows the city design code.",
       "facts": [
-        { "value": "≈300", "label": "facades in Almaty’s 2025–2026 renewal programme" },
-        { "value": "2023", "label": "year the Almaty design code was adopted" },
-        { "value": "Almaty", "label": "our own facade panel production" }
+        {
+          "value": "≈300",
+          "label": "facades in Almaty’s 2025–2026 renewal programme"
+        },
+        {
+          "value": "2023",
+          "label": "year the Almaty design code was adopted"
+        },
+        {
+          "value": "Almaty",
+          "label": "our own facade panel production"
+        }
       ],
       "source": "Source: Almaty City Akimat, 2026.",
-      "scope": ["Facade survey", "Design in line with the city code", "Panel production", "Cladding installation"]
+      "scope": [
+        "Facade survey",
+        "Design in line with the city code",
+        "Panel production",
+        "Cladding installation"
+      ]
     },
     "cooling": {
       "title": "Types of air conditioning systems",
@@ -357,12 +489,26 @@
       ],
       "context": "According to the International Energy Agency, air conditioners and fans use nearly a fifth of all electricity in buildings worldwide, and cooling demand is growing faster than any other end use. The right system directly lowers operating costs.",
       "facts": [
-        { "value": "≈20%", "label": "of electricity in buildings goes to cooling" },
-        { "value": "×3", "label": "growth in air conditioner energy use by 2050" },
-        { "value": "3 types", "label": "of systems — split, VRF and chillers — matched to the site" }
+        {
+          "value": "≈20%",
+          "label": "of electricity in buildings goes to cooling"
+        },
+        {
+          "value": "×3",
+          "label": "growth in air conditioner energy use by 2050"
+        },
+        {
+          "value": "3 types",
+          "label": "of systems — split, VRF and chillers — matched to the site"
+        }
       ],
       "source": "Source: IEA, The Future of Cooling.",
-      "scope": ["Heat load calculation", "Equipment selection", "Installation and commissioning", "Industrial ventilation and cooling"]
+      "scope": [
+        "Heat load calculation",
+        "Equipment selection",
+        "Installation and commissioning",
+        "Industrial ventilation and cooling"
+      ]
     }
   },
   "pipeline": {
@@ -415,7 +561,7 @@
     "partner": {
       "eyebrow": "Technology partner",
       "title": "Tongsheng Environmental Technology (Hebei)",
-      "text": "KZ–CHINA ENGINEERING has signed a cooperation agreement with Tongsheng. The companies plan to introduce robotic inspection, CIPP and UV-CIPP for water supply and sewer networks in Kazakhstan.",
+      "text": "KCENGINEERING has signed a cooperation agreement with Tongsheng. The companies plan to introduce robotic inspection, CIPP and UV-CIPP for water supply and sewer networks in Kazakhstan.",
       "link": "Read article"
     },
     "assessment": {
@@ -458,6 +604,460 @@
         "commentPlaceholder": "City, pipe condition, preferred timing",
         "submit": "Request an assessment",
         "note": "The assessment is preliminary and is not a commercial offer. The exact cost is determined after reviewing the documentation and surveying the site."
+      }
+    }
+  },
+  "power": {
+    "action": "Request an assessment",
+    "technologies": {
+      "eyebrow": "What we do",
+      "title": "Full-cycle power network works",
+      "description": "We handle surveys, design, equipment supply and construction, so one contractor is responsible for the whole facility.",
+      "fitLabel": "Best for",
+      "items": {
+        "design": {
+          "title": "Survey and design",
+          "text": "We survey existing lines and substations, assess wear and load, and prepare the design documentation.",
+          "fit": "Rebuilding worn networks, connecting new consumers"
+        },
+        "supply": {
+          "title": "Equipment supply",
+          "text": "We select and supply transformers, package substations, switchgear, cable and wire from proven manufacturers in Kazakhstan and China.",
+          "fit": "Replacing outdated equipment, new substations"
+        },
+        "build": {
+          "title": "Construction and commissioning",
+          "text": "We build overhead and cable lines, install substations, run the tests and hand the facility over for operation.",
+          "fit": "Turnkey lines and substations"
+        }
+      }
+    },
+    "stages": {
+      "eyebrow": "How we work",
+      "title": "Four project stages",
+      "items": [
+        {
+          "title": "Network survey",
+          "text": "Site visit, condition assessment of lines and equipment, collection of source data and grid connection conditions."
+        },
+        {
+          "title": "Design and estimate",
+          "text": "Design decisions, equipment selection, cost estimate and approval with the client."
+        },
+        {
+          "title": "Supply and installation",
+          "text": "Equipment delivery and construction and installation works on lines and substations."
+        },
+        {
+          "title": "Testing and handover",
+          "text": "Commissioning, required tests, as-built documentation and putting the facility into operation."
+        }
+      ]
+    },
+    "assessment": {
+      "eyebrow": "Facility assessment",
+      "title": "Request a preliminary assessment",
+      "description": "Tell us about the facility. An engineer will review the data, contact you and outline the scope of work and what is needed to price it.",
+      "needTitle": "Useful for the assessment",
+      "need": [
+        "Facility type",
+        "Voltage class",
+        "Line length or substation capacity",
+        "Project budget, if you already have one",
+        "Single-line diagram, connection conditions or photos"
+      ],
+      "hint": "If some data is missing, choose “Not sure” or leave the field blank — we will clarify it during the consultation.",
+      "form": {
+        "title": "Assessment request",
+        "name": "Name",
+        "phone": "Phone number",
+        "organization": "Company or public institution",
+        "object": "Facility type",
+        "objectOptions": {
+          "unknown": "Not sure — need advice",
+          "substation": "Substation",
+          "overhead": "Overhead line",
+          "cable": "Cable line",
+          "distribution": "Distribution network",
+          "other": "Other"
+        },
+        "voltage": "Voltage class",
+        "voltageOptions": {
+          "unknown": "Not sure — need advice",
+          "low": "0.4 kV",
+          "medium": "6–10 kV",
+          "high": "35 kV",
+          "extra": "110 kV and above"
+        },
+        "length": "Line length, km (optional)",
+        "lengthPlaceholder": "For example, 12",
+        "comment": "Comment (optional)",
+        "commentPlaceholder": "City, network condition, desired timeline",
+        "submit": "Request an assessment",
+        "note": "The assessment is preliminary and is not a commercial offer. The exact cost is determined after reviewing the documentation and surveying the facility."
+      }
+    }
+  },
+  "facade": {
+    "action": "Request an assessment",
+    "technologies": {
+      "eyebrow": "What we do",
+      "title": "Turnkey façades — from survey to cladding",
+      "description": "We survey the building, design to the city design code, manufacture panels in Almaty and install the façade with our own crews.",
+      "fitLabel": "Best for",
+      "items": {
+        "survey": {
+          "title": "Survey and design",
+          "text": "We inspect the walls and old finishes, take measurements and prepare a design and visualisation to the city design code.",
+          "fit": "Rebuilding houses on main streets, city approvals"
+        },
+        "panels": {
+          "title": "Panel manufacturing",
+          "text": "We make composite façade panels at our own plant in Almaty to the project sizes and colours.",
+          "fit": "Ventilated façades, a consistent street look"
+        },
+        "install": {
+          "title": "Insulation and installation",
+          "text": "We insulate the walls and install the subframe and cladding — composite, porcelain stoneware or natural stone.",
+          "fit": "Cutting heat loss, renewing residential and public buildings"
+        }
+      }
+    },
+    "stages": {
+      "eyebrow": "How we work",
+      "title": "Four project stages",
+      "items": [
+        {
+          "title": "Façade survey",
+          "text": "Site visit, condition assessment of walls and finishes, measurements."
+        },
+        {
+          "title": "Design and approval",
+          "text": "Design to the city code, materials selection, estimate and approval."
+        },
+        {
+          "title": "Panel manufacturing",
+          "text": "Panels made in Almaty to the project sizes and colours."
+        },
+        {
+          "title": "Installation and handover",
+          "text": "Insulation, subframe, cladding and as-built documentation."
+        }
+      ]
+    },
+    "assessment": {
+      "eyebrow": "Facility assessment",
+      "title": "Request a preliminary assessment",
+      "description": "Tell us about the building. An engineer will review the data, contact you and suggest a suitable solution and what is needed to price it.",
+      "needTitle": "Useful for the assessment",
+      "need": [
+        "Building type",
+        "Façade area or number of floors",
+        "Preferred cladding material",
+        "Project budget, if you already have one",
+        "Façade photos or design documents"
+      ],
+      "hint": "If some data is missing, choose “Not sure” or leave the field blank — we will clarify it during the consultation.",
+      "form": {
+        "title": "Assessment request",
+        "name": "Name",
+        "phone": "Phone number",
+        "organization": "Company, condominium or public institution",
+        "building": "Building type",
+        "buildingOptions": {
+          "unknown": "Not sure — need advice",
+          "residential": "Residential building",
+          "public": "Public building",
+          "commercial": "Retail or office centre",
+          "industrial": "Industrial building",
+          "other": "Other"
+        },
+        "material": "Cladding material",
+        "materialOptions": {
+          "unknown": "Not sure — need advice",
+          "composite": "Composite panels",
+          "porcelain": "Porcelain stoneware",
+          "stone": "Natural stone",
+          "plaster": "Render façade"
+        },
+        "length": "Façade area, m² (optional)",
+        "lengthPlaceholder": "For example, 1200",
+        "comment": "Comment (optional)",
+        "commentPlaceholder": "Address, floors, desired timeline",
+        "submit": "Request an assessment",
+        "note": "The assessment is preliminary and is not a commercial offer. The exact cost is determined after reviewing the documentation and surveying the facility."
+      }
+    }
+  },
+  "cooling": {
+    "action": "Request an assessment",
+    "technologies": {
+      "eyebrow": "What we do",
+      "title": "Turnkey climate — from load calculation to service",
+      "description": "We calculate the load, select a system for the facility and budget, supply the equipment, install it and service it.",
+      "fitLabel": "Best for",
+      "items": {
+        "split": {
+          "title": "Split and multi-split systems",
+          "text": "Selection and installation of wall, cassette and ducted units for flats, offices and small premises.",
+          "fit": "Flats, offices and shops up to a few hundred m²"
+        },
+        "vrf": {
+          "title": "VRF systems",
+          "text": "One outdoor unit serves dozens of indoor units with separate temperature control in every room.",
+          "fit": "Business centres, hotels, schools and hospitals"
+        },
+        "chiller": {
+          "title": "Chillers and ventilation",
+          "text": "Chillers cool water or glycol and distribute it through fan coils; supply and exhaust ventilation refreshes the air.",
+          "fit": "Plants, malls, warehouses and large buildings"
+        }
+      }
+    },
+    "stages": {
+      "eyebrow": "How we work",
+      "title": "Four project stages",
+      "items": [
+        {
+          "title": "Survey and calculation",
+          "text": "Site visit and calculation of heat gains and required capacity."
+        },
+        {
+          "title": "Selection and design",
+          "text": "System and equipment selection, routing, estimate and approval."
+        },
+        {
+          "title": "Supply and installation",
+          "text": "Equipment delivery and installation of units, piping and ductwork."
+        },
+        {
+          "title": "Commissioning and service",
+          "text": "Start-up, tuning, staff training and maintenance."
+        }
+      ]
+    },
+    "assessment": {
+      "eyebrow": "Facility assessment",
+      "title": "Request a preliminary assessment",
+      "description": "Tell us about the facility. An engineer will review the data, contact you and suggest a suitable system and what is needed to price it.",
+      "needTitle": "Useful for the assessment",
+      "need": [
+        "Facility type",
+        "Area and number of rooms",
+        "Which system you need or already have",
+        "Project budget, if you already have one",
+        "Floor plan or photos of the premises"
+      ],
+      "hint": "If some data is missing, choose “Not sure” or leave the field blank — we will clarify it during the consultation.",
+      "form": {
+        "title": "Assessment request",
+        "name": "Name",
+        "phone": "Phone number",
+        "organization": "Company or public institution",
+        "building": "Facility type",
+        "buildingOptions": {
+          "unknown": "Not sure — need advice",
+          "apartment": "Flat or house",
+          "office": "Office or business centre",
+          "retail": "Retail space or mall",
+          "industrial": "Plant or warehouse",
+          "public": "School, hospital, public institution"
+        },
+        "system": "System type",
+        "systemOptions": {
+          "unknown": "Not sure — need advice",
+          "split": "Split or multi-split system",
+          "vrf": "VRF system",
+          "chiller": "Chiller and fan coils",
+          "ventilation": "Ventilation"
+        },
+        "length": "Facility area, m² (optional)",
+        "lengthPlaceholder": "For example, 800",
+        "comment": "Comment (optional)",
+        "commentPlaceholder": "City, floors, desired timeline",
+        "submit": "Request an assessment",
+        "note": "The assessment is preliminary and is not a commercial offer. The exact cost is determined after reviewing the documentation and surveying the facility."
+      }
+    }
+  },
+  "cables": {
+    "action": "Request an assessment",
+    "technologies": {
+      "eyebrow": "What we do",
+      "title": "Cable for Kazakhstan projects — from selection to manufacturing",
+      "description": "We select cable products for the project, supply them and help set up cable production in Kazakhstan together with Chinese manufacturers.",
+      "fitLabel": "Best for",
+      "items": {
+        "selection": {
+          "title": "Project-based selection",
+          "text": "We select types and cross-sections of power and control cables and wires to match the design documents and laying conditions.",
+          "fit": "New facilities, network upgrades, cable replacement"
+        },
+        "production": {
+          "title": "Local manufacturing",
+          "text": "With Chinese partners we help launch cable production in Kazakhstan: lines, technology, raw materials and staff training.",
+          "fit": "Companies and investors that need their own production"
+        },
+        "supply": {
+          "title": "Supply and logistics",
+          "text": "We arrange certified cable batches, delivery to site and document support.",
+          "fit": "Contractors, grid companies and industrial plants"
+        }
+      }
+    },
+    "stages": {
+      "eyebrow": "How we work",
+      "title": "Four project stages",
+      "items": [
+        {
+          "title": "Needs analysis",
+          "text": "We review the project, volumes and cable requirements."
+        },
+        {
+          "title": "Selection and offer",
+          "text": "Choice of cable types, manufacturers, lead times and price."
+        },
+        {
+          "title": "Production or supply",
+          "text": "A batch is produced or a line is launched, with quality control."
+        },
+        {
+          "title": "Delivery and documents",
+          "text": "Logistics to site, certificates and shipping documents."
+        }
+      ]
+    },
+    "assessment": {
+      "eyebrow": "Request assessment",
+      "title": "Request a preliminary assessment",
+      "description": "Tell us what cable you need. A specialist will review the request, contact you and suggest supply or production options.",
+      "needTitle": "Useful for the assessment",
+      "need": [
+        "Cable type and grade, if known",
+        "Cross-section and voltage",
+        "Volume in kilometres",
+        "Delivery time and place",
+        "Cable schedule or specification"
+      ],
+      "hint": "If some data is missing, choose “Not sure” or leave the field blank — we will clarify it during the consultation.",
+      "form": {
+        "title": "Assessment request",
+        "name": "Name",
+        "phone": "Phone number",
+        "organization": "Company or public institution",
+        "cable": "Cable type",
+        "cableOptions": {
+          "unknown": "Not sure — need advice",
+          "power": "Power cable",
+          "control": "Control cable",
+          "overhead": "Overhead wire and ABC",
+          "telecom": "Telecom cable",
+          "other": "Other"
+        },
+        "request": "What you need",
+        "requestOptions": {
+          "unknown": "Not sure — need advice",
+          "supply": "Cable supply",
+          "selection": "Project-based selection",
+          "production": "Setting up production"
+        },
+        "length": "Volume, km (optional)",
+        "lengthPlaceholder": "For example, 50",
+        "comment": "Comment (optional)",
+        "commentPlaceholder": "Grade, cross-section, timing, delivery place",
+        "submit": "Request an assessment",
+        "note": "The assessment is preliminary and is not a commercial offer. The exact cost is determined after reviewing the specification."
+      }
+    }
+  },
+  "chemicals": {
+    "action": "Request an assessment",
+    "technologies": {
+      "eyebrow": "What we do",
+      "title": "Technology and materials for industrial plants",
+      "description": "We select process solutions, equipment and chemical materials for production needs and help implement them together with Chinese partners.",
+      "fitLabel": "Best for",
+      "items": {
+        "audit": {
+          "title": "Process audit",
+          "text": "We study the process, raw materials and equipment to find bottlenecks and upgrade options.",
+          "fit": "Higher output, lower costs and losses"
+        },
+        "materials": {
+          "title": "Chemical materials",
+          "text": "We select and supply reagents, additives, coatings and protective compounds for the operating conditions.",
+          "fit": "Water treatment, corrosion protection, production processes"
+        },
+        "equipment": {
+          "title": "Equipment and implementation",
+          "text": "We supply process equipment and help with installation, commissioning and staff training.",
+          "fit": "New lines and upgrades of existing shops"
+        }
+      }
+    },
+    "stages": {
+      "eyebrow": "How we work",
+      "title": "Four project stages",
+      "items": [
+        {
+          "title": "Task analysis",
+          "text": "We study the plant’s process, requirements and source data."
+        },
+        {
+          "title": "Solution selection",
+          "text": "Technology, materials, equipment, timing and cost."
+        },
+        {
+          "title": "Trials and supply",
+          "text": "Trial batches or a pilot, then supply in the required volume."
+        },
+        {
+          "title": "Implementation and support",
+          "text": "Commissioning, staff training and technical support."
+        }
+      ]
+    },
+    "assessment": {
+      "eyebrow": "Request assessment",
+      "title": "Request a preliminary assessment",
+      "description": "Tell us about your plant’s task. A specialist will review the request, contact you and suggest suitable solutions.",
+      "needTitle": "Useful for the assessment",
+      "need": [
+        "Industry and type of production",
+        "The task or problem to solve",
+        "Materials and equipment in use",
+        "Volumes and timing",
+        "Technical requirements or specification"
+      ],
+      "hint": "If some data is missing, choose “Not sure” or leave the field blank — we will clarify it during the consultation.",
+      "form": {
+        "title": "Assessment request",
+        "name": "Name",
+        "phone": "Phone number",
+        "organization": "Company or public institution",
+        "industry": "Industry",
+        "industryOptions": {
+          "unknown": "Not sure — need advice",
+          "mining": "Mining and metallurgy",
+          "energy": "Energy",
+          "oil": "Oil, gas and chemicals",
+          "food": "Food industry",
+          "utilities": "Utilities",
+          "other": "Other"
+        },
+        "request": "What you need",
+        "requestOptions": {
+          "unknown": "Not sure — need advice",
+          "audit": "Process audit",
+          "materials": "Chemical materials",
+          "equipment": "Equipment and implementation"
+        },
+        "length": "Annual volume, t (optional)",
+        "lengthPlaceholder": "For example, 200",
+        "comment": "Comment (optional)",
+        "commentPlaceholder": "Task, conditions, desired timeline",
+        "submit": "Request an assessment",
+        "note": "The assessment is preliminary and is not a commercial offer. The exact cost is determined after reviewing the task and technical requirements."
       }
     }
   },

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef4"/>
+      <stop offset="1" stop-color="#e2e8ef"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce3eb"/>
+      <stop offset="1" stop-color="#cfd8e2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd25a"/>
+      <stop offset="1" stop-color="#e0a000"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d8fa1"/>
+      <stop offset="1" stop-color="#55677a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f5b301" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#f5b301" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".6" cy=".45" r=".6">
+      <stop offset="0" stop-color="#0a66c2" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#0a66c2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#8796a8" stroke-opacity=".3"/>
+    </pattern>
+    <g id="person">
+      <circle cx="0" cy="-58" r="11" fill="#ffffff" stroke="#55677a" stroke-width="3"/>
+      <path d="M-15 0V-30a15 15 0 0 1 30 0V0z" fill="#ffffff" stroke="#55677a" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <!-- sky and ground -->
+  <rect width="1280" height="600" fill="url(#sky)"/>
+  <rect y="600" width="1280" height="200" fill="url(#soil)"/>
+  <rect width="1280" height="800" fill="url(#grid)"/>
+  <rect width="1280" height="800" fill="url(#halo)"/>
+  <g fill="none" stroke="#7c93ab" stroke-opacity=".22" stroke-width="2">
+    <path d="M0 700c180 16 340-10 520 4s320 14 480-2 200-8 280 0"/>
+    <path d="M0 760c200-10 380 14 560 0s360-12 520 4 160 4 200 0"/>
+  </g>
+
+  <!-- Kazakhstan side: mountains and city -->
+  <path d="M0 600V420l70-60 50 40 80-100 70 80 50-30 80 90 60 160z" fill="#ffffff" fill-opacity=".55" stroke="#7c93ab" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M170 340l30-40 30 40-14-6-16 14-14-14z" fill="#ffffff" stroke="#7c93ab" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="none" stroke="#7c93ab" stroke-opacity=".5" stroke-width="2">
+    <path d="M60 600V500h54v100M124 600V460h40v140M174 600V520h70v80M254 600V480h46v120"/>
+    <path d="M72 520h30M72 544h30M134 482h20M134 508h20M134 534h20M188 540h42M188 564h42M264 502h26M264 528h26"/>
+    <path d="M144 460V430M144 430l-6 10h12z"/>
+  </g>
+
+  <!-- flight route -->
+  <path d="M250 430C420 270 820 250 1010 330" fill="none" stroke="#e0a000" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <circle cx="250" cy="430" r="10" fill="#ffffff" stroke="#e0a000" stroke-width="4"/>
+  <circle cx="1010" cy="330" r="10" fill="#ffffff" stroke="#e0a000" stroke-width="4"/>
+  <g transform="translate(625 290) rotate(2)">
+    <circle r="70" fill="url(#glow)"/>
+    <path d="M-62 0c0-8 8-12 18-12h76c18 0 30 6 30 12s-12 12-30 12h-76c-10 0-18-4-18-12z" fill="#ffffff" stroke="#55677a" stroke-width="3"/>
+    <path d="M-6-10l-26-34h16l40 34M-6 10l-26 34h16l40-34" fill="#ffffff" stroke="#55677a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-54-10l-14-22h12l20 20" fill="#ffffff" stroke="#55677a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M44-4h12" stroke="#0a66c2" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-30-2h50" stroke="url(#gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>
+  </g>
+
+  <!-- China side: factory -->
+  <g stroke="#7c93ab" stroke-width="3" stroke-linejoin="round">
+    <path d="M760 600V420l80-50v50l80-50v50l80-50v50l80-50V600z" fill="#ffffff"/>
+    <path d="M1160 600V340h60V600" fill="#ffffff"/>
+  </g>
+  <path d="M1160 340h60" stroke="#55677a" stroke-width="5"/>
+  <path d="M1170 380h40M1170 420h40" stroke="#8fa3b8" stroke-width="3"/>
+  <g fill="#ffffff" stroke="#7c93ab" stroke-opacity=".35" stroke-width="3" stroke-linecap="round">
+    <path d="M1190 320c-20-18 10-30-6-52M1210 300c-14-16 8-26-4-44" fill="none"/>
+  </g>
+  <g fill="url(#gold)">
+    <rect x="790" y="440" width="34" height="24" rx="3"/>
+    <rect x="870" y="440" width="34" height="24" rx="3"/>
+    <rect x="950" y="440" width="34" height="24" rx="3"/>
+    <rect x="1030" y="440" width="34" height="24" rx="3"/>
+  </g>
+  <circle cx="920" cy="480" r="120" fill="url(#glow)" opacity=".5"/>
+  <rect x="1000" y="500" width="70" height="100" rx="4" fill="#cbd6e1" stroke="#7c93ab" stroke-width="3"/>
+  <path d="M1035 500v100" stroke="#7c93ab" stroke-width="2"/>
+
+  <!-- equipment demo in front of the factory -->
+  <g stroke="#55677a" stroke-width="3" stroke-linejoin="round">
+    <rect x="790" y="540" width="150" height="60" rx="8" fill="#ffffff"/>
+    <path d="M830 540V500l40-30 30 20" fill="none" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <circle cx="830" cy="500" r="8" fill="#0a66c2"/>
+  <circle cx="870" cy="470" r="8" fill="#0a66c2"/>
+  <path d="M900 490l12 10-14 8" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="810" y="556" width="40" height="26" rx="4" fill="#0a66c2"/>
+  <path d="M816 574l8-8 8 6 10-12" fill="none" stroke="#ffd25a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M870 562h50M870 578h34" stroke="#8fa3b8" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- delegation with interpreter -->
+  <use href="#person" x="560" y="600"/>
+  <use href="#person" x="600" y="600"/>
+  <use href="#person" x="640" y="600"/>
+  <g>
+    <circle cx="700" cy="542" r="11" fill="url(#gold)" stroke="#55677a" stroke-width="3"/>
+    <path d="M685 600V570a15 15 0 0 1 30 0V600z" fill="url(#gold)" stroke="#55677a" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <use href="#person" x="750" y="600"/>
+  <g stroke="#7c93ab" stroke-width="3" stroke-linejoin="round">
+    <path d="M590 470h60a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-30l-14 14v-14h-16a10 10 0 0 1-10-10v-26a10 10 0 0 1 10-10z" fill="#ffffff"/>
+    <path d="M710 440h60a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-16v14l-14-14h-30a10 10 0 0 1-10-10v-26a10 10 0 0 1 10-10z" fill="#ffffff"/>
+  </g>
+  <text x="620" y="500" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#0a66c2" text-anchor="middle">Сәлем</text>
+  <text x="740" y="470" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#e0a000" text-anchor="middle">你好</text>
+
+  <!-- ground line -->
+  <rect y="596" width="1280" height="8" fill="#bccad8"/>
+  <path d="M0 596H1280" stroke="#8fa3b8" stroke-width="2"/>
+</svg>

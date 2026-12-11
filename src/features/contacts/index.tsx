@@ -108,7 +108,7 @@ export function FeedbackForm({ onDone, variant = 'modal' }: {
           error={validated ? errors.email : undefined}
         />
       )}
-      {variant === 'compact' && <PrimaryButton type="submit">{t('feedback.consult')}<SendIcon /></PrimaryButton>}
+      {variant === 'compact' && <PrimaryButton type="submit">{t('consultation.formTitle')}</PrimaryButton>}
       {variant === 'modal' && (
         <>
           <TextArea label={t('feedback.message')} name="message" rows={3} />

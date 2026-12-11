@@ -1,15 +1,22 @@
 import { useId, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import { FeedbackButton, PhoneLink, WhatsAppLink } from '../features/contacts'
 import { LanguageMenu, LanguageOptions } from '../features/language'
 import {
-  brand, contacts, emailHref, languageLabels, languageNames, phoneHref, route, sectors, type Language, type Section,
+  brand, contacts, emailHref, languageLabels, languageNames, phoneHref, route, directions, sectors, type Direction, type Language, type Section,
 } from '../shared/site'
 import {
   CheckIcon, CloseIcon, Container, Dropdown, MailIcon, MapPinIcon, MenuIcon, PhoneIcon, useExitAnimation,
 } from '../shared/ui'
 import styles from './widgets.module.css'
+
+export function directionName(t: TFunction, direction: Direction) {
+  return (sectors as readonly string[]).includes(direction)
+    ? t(`sectors.${direction}.name`)
+    : t(`home.directions.${direction}.name`)
+}
 
 export { BlueprintBackdrop } from './blueprint-backdrop'
 export { Consultation } from './consultation'
@@ -49,8 +56,8 @@ export function Header({ language, section }: NavigationProps) {
           <nav className={styles.mainNav} aria-label={t('nav.main')}>
             <NavLink to={home} end>{t('nav.home')}</NavLink>
             <Dropdown label={t('nav.sectors')} className={styles.services}>
-              {sectors.map(sector => (
-                <NavLink key={sector} to={route(language, sector)}>{t(`sectors.${sector}.name`)}</NavLink>
+              {directions.map(direction => (
+                <NavLink key={direction} to={route(language, direction)}>{directionName(t, direction)}</NavLink>
               ))}
             </Dropdown>
             <NavLink to={route(language, 'news')}>{t('nav.news')}</NavLink>
@@ -109,8 +116,8 @@ export function Footer({ language }: { language: Language }) {
           <nav className={styles.footerNav} aria-label={t('nav.sectors')}>
             <strong>{t('nav.sectors')}</strong>
             <ul>
-              {sectors.map(sector => (
-                <li key={sector}><NavLink to={route(language, sector)}>{t(`sectors.${sector}.name`)}</NavLink></li>
+              {directions.map(direction => (
+                <li key={direction}><NavLink to={route(language, direction)}>{directionName(t, direction)}</NavLink></li>
               ))}
             </ul>
           </nav>

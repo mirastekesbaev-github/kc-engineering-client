@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef4"/>
+      <stop offset="1" stop-color="#e2e8ef"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce3eb"/>
+      <stop offset="1" stop-color="#cfd8e2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd25a"/>
+      <stop offset="1" stop-color="#e0a000"/>
+    </linearGradient>
+    <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4da3ff"/>
+      <stop offset="1" stop-color="#0a4f96"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f5b301" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#f5b301" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".55" cy=".4" r=".6">
+      <stop offset="0" stop-color="#0a66c2" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#0a66c2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#8796a8" stroke-opacity=".3"/>
+    </pattern>
+  </defs>
+
+  <!-- sky and ground -->
+  <rect width="1280" height="600" fill="url(#sky)"/>
+  <rect y="600" width="1280" height="200" fill="url(#soil)"/>
+  <rect width="1280" height="800" fill="url(#grid)"/>
+  <rect width="1280" height="800" fill="url(#halo)"/>
+  <g fill="none" stroke="#7c93ab" stroke-opacity=".22" stroke-width="2">
+    <path d="M0 700c180 16 340-10 520 4s320 14 480-2 200-8 280 0"/>
+    <path d="M0 760c200-10 380 14 560 0s360-12 520 4 160 4 200 0"/>
+  </g>
+
+  <!-- pipe rack -->
+  <path d="M90 330H880" stroke="#7c93ab" stroke-width="5"/>
+  <path d="M90 346H880" stroke="#e0a000" stroke-width="5"/>
+  <path d="M90 362H880" stroke="#0a66c2" stroke-width="5"/>
+  <g stroke="#55677a" stroke-width="5">
+    <path d="M410 320V596M800 320V596"/>
+    <path d="M396 320h28M786 320h28"/>
+  </g>
+
+  <!-- storage tanks -->
+  <g>
+    <path d="M110 596V410a60 30 0 0 1 120 0V596z" fill="#ffffff" stroke="#55677a" stroke-width="3"/>
+    <rect x="152" y="430" width="36" height="140" rx="6" fill="#eef2f6" stroke="#8fa3b8" stroke-width="2"/>
+    <rect x="156" y="490" width="28" height="76" rx="4" fill="url(#liquid)"/>
+    <path d="M170 380V330" stroke="#7c93ab" stroke-width="5"/>
+    <path d="M250 596V430a60 30 0 0 1 120 0V596z" fill="#ffffff" stroke="#55677a" stroke-width="3"/>
+    <rect x="292" y="450" width="36" height="120" rx="6" fill="#eef2f6" stroke="#8fa3b8" stroke-width="2"/>
+    <rect x="296" y="476" width="28" height="90" rx="4" fill="url(#gold)"/>
+    <path d="M310 400V346" stroke="#e0a000" stroke-width="5"/>
+  </g>
+
+  <!-- reactor with agitator -->
+  <path d="M470 596V560" stroke="#55677a" stroke-width="5"/>
+  <path d="M590 596V560" stroke="#55677a" stroke-width="5"/>
+  <path d="M460 440a70 34 0 0 1 140 0V530a70 34 0 0 1-140 0z" fill="#ffffff" stroke="#55677a" stroke-width="3"/>
+  <path d="M470 492h120v38a60 24 0 0 1-120 0z" fill="url(#liquid)" opacity=".85"/>
+  <path d="M530 380V540" stroke="#55677a" stroke-width="4"/>
+  <path d="M506 540h48M512 524h36" stroke="#55677a" stroke-width="5" stroke-linecap="round"/>
+  <rect x="510" y="366" width="40" height="22" rx="4" fill="#0a66c2"/>
+  <path d="M480 406V362M580 406V346" stroke="#7c93ab" stroke-width="5"/>
+  <g fill="#ffd25a">
+    <circle cx="500" cy="510" r="4"/><circle cx="560" cy="504" r="3"/><circle cx="545" cy="520" r="4"/><circle cx="515" cy="526" r="3"/>
+  </g>
+
+  <!-- distillation column -->
+  <rect x="640" y="190" width="70" height="406" rx="34" fill="#ffffff" stroke="#55677a" stroke-width="3"/>
+  <g stroke="#8fa3b8" stroke-width="3">
+    <path d="M652 240h46M652 280h46M652 320h46M652 360h46M652 400h46M652 440h46M652 480h46M652 520h46"/>
+  </g>
+  <path d="M620 300h110M620 460h110" stroke="#7c93ab" stroke-width="4"/>
+  <path d="M624 300v-28M726 300v-28M624 460v-28M726 460v-28" stroke="#7c93ab" stroke-width="2"/>
+  <path d="M675 190V150h80v30" fill="none" stroke="#e0a000" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="675" cy="210" r="60" fill="url(#glow)" opacity=".7"/>
+  <path d="M710 560h90" stroke="#0a66c2" stroke-width="5"/>
+
+  <!-- materials: bags on pallet -->
+  <g stroke="#7c93ab" stroke-width="3" stroke-linejoin="round">
+    <rect x="900" y="580" width="250" height="16" fill="#cbd6e1"/>
+    <rect x="910" y="528" width="72" height="52" rx="10" fill="#ffffff"/>
+    <rect x="990" y="528" width="72" height="52" rx="10" fill="#ffffff"/>
+    <rect x="1070" y="528" width="72" height="52" rx="10" fill="#ffffff"/>
+    <rect x="950" y="478" width="72" height="52" rx="10" fill="#ffffff"/>
+    <rect x="1030" y="478" width="72" height="52" rx="10" fill="#ffffff"/>
+  </g>
+  <g fill="#0a66c2">
+    <rect x="930" y="546" width="32" height="16" rx="3"/>
+    <rect x="1010" y="546" width="32" height="16" rx="3"/>
+    <rect x="1090" y="546" width="32" height="16" rx="3"/>
+  </g>
+  <g fill="url(#gold)">
+    <rect x="970" y="496" width="32" height="16" rx="3"/>
+    <rect x="1050" y="496" width="32" height="16" rx="3"/>
+  </g>
+  <!-- drums -->
+  <g stroke="#55677a" stroke-width="3">
+    <rect x="1170" y="520" width="50" height="76" rx="6" fill="url(#liquid)"/>
+    <path d="M1170 546h50M1170 572h50" stroke="#ffffff" stroke-opacity=".6"/>
+  </g>
+
+  <!-- lab callout: flask and molecule -->
+  <circle cx="1040" cy="250" r="150" fill="url(#glow)"/>
+  <circle cx="1040" cy="250" r="100" fill="#ffffff" stroke="#55677a" stroke-width="4"/>
+  <path d="M1010 196h28M1016 196v40l-34 62a12 12 0 0 0 10 18h68a12 12 0 0 0 10-18l-34-62v-40" fill="none" stroke="#55677a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M994 280h76l14 26a8 8 0 0 1-7 12h-90a8 8 0 0 1-7-12z" fill="url(#liquid)"/>
+  <g fill="#ffd25a">
+    <circle cx="1020" cy="296" r="4"/><circle cx="1046" cy="288" r="3"/><circle cx="1060" cy="302" r="4"/>
+  </g>
+  <g transform="translate(-28 18)">
+  <g stroke="#7c93ab" stroke-width="3">
+    <path d="M1078 210l22-14M1100 196l20 12M1100 196V176"/>
+  </g>
+  <circle cx="1078" cy="210" r="9" fill="#0a66c2"/>
+  <circle cx="1100" cy="196" r="11" fill="url(#gold)" stroke="#55677a" stroke-width="2"/>
+  <circle cx="1120" cy="208" r="8" fill="#ffffff" stroke="#55677a" stroke-width="2"/>
+  <circle cx="1100" cy="174" r="8" fill="#ffffff" stroke="#55677a" stroke-width="2"/>
+  </g>
+  <path d="M1040 350V470" stroke="#7c93ab" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- ground line -->
+  <rect y="596" width="1280" height="8" fill="#bccad8"/>
+  <path d="M0 596H1280" stroke="#8fa3b8" stroke-width="2"/>
+</svg>

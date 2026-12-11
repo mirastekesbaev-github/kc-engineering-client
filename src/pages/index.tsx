@@ -1,19 +1,21 @@
-import { useId, type ReactNode } from 'react'
+import { Fragment, useId, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Calculator } from '../features/calculators'
 import { FeedbackForm } from '../features/contacts'
 import {
-  brand, contacts, directionMedia, directions, emailHref, mapHref, phoneHref, route, whatsappHref, type Language, type Sector,
+  brand, contacts, directionMedia, directions, emailHref, mapHref, newsArticleRoute, newsStories, phoneHref, route, whatsappHref,
+  type Language, type NewsStory, type Sector,
 } from '../shared/site'
 import {
   ActionLink, ArrowRightIcon, AwardIcon, Card, CheckIcon, ChevronRightIcon, ClockIcon, Container, GlobeIcon, HomeIcon,
-  LayersIcon, LightbulbIcon, MailIcon, MapPinIcon, PhoneIcon, RouteIcon, ScaleIcon, ShieldCheckIcon, UserCheckIcon,
+  FactoryIcon, LayersIcon, LightbulbIcon, MailIcon, MapPinIcon, PhoneIcon, RouteIcon, ScaleIcon, ShieldCheckIcon,
+  UserCheckIcon,
 } from '../shared/ui'
-import { BlueprintBackdrop, Consultation, HeroSlider, Process } from '../widgets'
+import { BlueprintBackdrop, Consultation, HeroSlider, Process, directionName } from '../widgets'
 import { BusinessVisits } from '../widgets/business-visits'
-import { HomeNews } from './news'
-import { PipelineSections } from './pipelines'
+import { HomeNews, NewsPage, newsLogos } from './news'
+import { DirectionHeroImage, DirectionSections, directionPages } from './direction'
 import styles from './pages.module.css'
 
 function Breadcrumbs({
@@ -81,22 +83,26 @@ export function HomePage({ language }: { language: Language }) {
             <p>{t('home.sectorsDescription')}</p>
           </div>
           <div className={styles.grid}>
-            {directions.map(sector => (
+            {directions.map((sector, index) => (
               <Card key={sector} className={styles.sectorCard}>
                 <Link to={route(language, sector)}>
                   <span className={styles.sectorMedia}>
                     <img src={directionMedia[sector]} alt="" width="1280" height="720" loading="lazy" />
+                    <span className={styles.sectorIndex} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   </span>
                   <h3>{t(`home.directions.${sector}.title`)}</h3>
                   <p>{t(`home.directions.${sector}.description`, { defaultValue: t(`sectors.${sector}.description`) })}</p>
-                  <span className={styles.explore}>{t('home.explore')} <span aria-hidden="true">→</span></span>
+                  <span className={styles.explore}>
+                    {t('home.explore')}
+                    <span className={styles.exploreArrow} aria-hidden="true"><ArrowRightIcon /></span>
+                  </span>
                 </Link>
               </Card>
             ))}
           </div>
         </Container>
       </section>
-      <BusinessVisits />
+      <BusinessVisits language={language} />
       <HomeNews language={language} />
       <Process />
       <Consultation />
@@ -107,33 +113,39 @@ export function HomePage({ language }: { language: Language }) {
 export function NewDirectionPage({ direction, language }: { direction: 'cables' | 'chemicals'; language: Language }) {
   const { t } = useTranslation()
   const title = t(`home.directions.${direction}.title`)
+  const page = directionPages[direction]
   return (
-    <Hero
-      title={title}
-      description={t(`home.directions.${direction}.description`)}
-      media={<img className={styles.heroImage} src={directionMedia[direction]} alt="" width="1280" height="720" />}
-      breadcrumbs={(
-        <Breadcrumbs
-          language={language}
-          current={title}
-          parent={{ label: t('nav.sectors'), to: `${route(language)}#sectors` }}
-        />
-      )}
-    />
+    <>
+      <Hero
+        title={title}
+        description={t(`home.directions.${direction}.description`)}
+        media={page ? <DirectionHeroImage page={page} /> : <img className={styles.heroImage} src={directionMedia[direction]} alt="" width="1280" height="720" />}
+        target={page ? 'assessment' : undefined}
+        action={page ? t(`${page.prefix}.action`) : undefined}
+        breadcrumbs={(
+          <Breadcrumbs
+            language={language}
+            current={title}
+            parent={{ label: t('nav.sectors'), to: `${route(language)}#sectors` }}
+          />
+        )}
+      />
+      {page && <DirectionSections direction={direction} page={page} language={language} />}
+    </>
   )
 }
 
 export function SectorPage({ sector, language }: { sector: Sector; language: Language }) {
   const { t } = useTranslation()
-  const pipelines = sector === 'pipelines'
+  const page = directionPages[sector]
   return (
     <>
       <Hero
         title={t(`sectors.${sector}.title`)}
         description={t(`sectors.${sector}.description`)}
-        media={<img className={styles.heroImage} src={directionMedia[sector]} alt="" width="1280" height="720" fetchPriority="high" />}
-        target="estimate"
-        action={t(pipelines ? 'pipeline.action' : 'estimate.title')}
+        media={page ? <DirectionHeroImage page={page} /> : <img className={styles.heroImage} src={directionMedia[sector]} alt="" width="1280" height="720" fetchPriority="high" />}
+        target={page ? 'assessment' : 'estimate'}
+        action={t(page ? `${page.prefix}.action` : 'estimate.title')}
         breadcrumbs={(
           <Breadcrumbs
             language={language}
@@ -142,9 +154,9 @@ export function SectorPage({ sector, language }: { sector: Sector; language: Lan
           />
         )}
       />
-      <SectorExplainer sector={sector} showScope={!pipelines} />
-      {pipelines ? <PipelineSections language={language} /> : <Calculator sector={sector} language={language} />}
-      <Consultation />
+      <SectorExplainer sector={sector} showScope={!page} />
+      {page ? <DirectionSections direction={sector} page={page} language={language} /> : <Calculator sector={sector} language={language} />}
+      {!page && <Consultation />}
     </>
   )
 }
@@ -191,10 +203,11 @@ function SectorExplainer({ sector, showScope = true }: { sector: Sector; showSco
 }
 
 function PageHero({
-  language, current, title, description,
+  language, current, title, description, parent,
 }: {
   language: Language
   current: string
+  parent?: { label: string; to: string }
   title: ReactNode
   description: string
 }) {
@@ -202,7 +215,7 @@ function PageHero({
     <section className={styles.hero}>
       <BlueprintBackdrop />
       <Container className={styles.pageHero}>
-        <Breadcrumbs language={language} current={current} />
+        <Breadcrumbs language={language} current={current} parent={parent} />
         <h1>{title}</h1>
         <p className={styles.heroDescription}>{description}</p>
       </Container>
@@ -212,12 +225,17 @@ function PageHero({
 
 const stats = [
   { key: 'countries', value: '2', icon: <GlobeIcon /> },
-  { key: 'sectors', value: '4', icon: <LayersIcon /> },
+  { key: 'sectors', value: String(directions.length), icon: <LayersIcon /> },
   { key: 'stages', value: '6', icon: <RouteIcon /> },
-  { key: 'engineer', value: '1', icon: <UserCheckIcon /> },
+  { key: 'contract', value: '1', icon: <ShieldCheckIcon /> },
 ] as const
 
 const highlights = ['transparency', 'cycle'] as const
+
+const sides = [
+  { key: 'kz', Icon: UserCheckIcon },
+  { key: 'cn', Icon: FactoryIcon },
+] as const
 
 const values = [
   { key: 'professionalism', icon: <AwardIcon /> },
@@ -227,20 +245,6 @@ const values = [
 ] as const
 
 const team = ['almat', 'eldar', 'lan', 'denis', 'miras', 'omarov', 'rinit', 'dias', 'leila'] as const
-
-const backdrops: Partial<Record<typeof team[number], string>> = {
-  omarov: styles.powerBackdrop,
-  rinit: styles.logisticsBackdrop,
-  dias: styles.supplyBackdrop,
-  leila: styles.marketingBackdrop,
-}
-
-const originals: Partial<Record<typeof team[number], string>> = {
-  eldar: styles.framedPortrait,
-  lan: styles.framedPortrait,
-  denis: styles.framedPortrait,
-  miras: styles.mirasPortrait,
-}
 
 export function AboutPage({ language }: { language: Language }) {
   const { t } = useTranslation()
@@ -288,12 +292,83 @@ export function AboutPage({ language }: { language: Language }) {
             </ul>
           </div>
           <figure className={styles.whoMedia}>
-            <img src="/media/city.jpg" alt="" width="1536" height="1024" loading="lazy" />
-            <figcaption className={styles.whoBadge}>
-              <span aria-hidden="true"><ShieldCheckIcon /></span>
-              <span>{t('about.badgeLabel')}<strong>{t('about.badgeTitle')}</strong></span>
+            <img src="/media/about/consortium-scheme.svg" alt="" width="1280" height="960" loading="lazy" />
+            <figcaption className={styles.whoBadges}>
+              <span className={styles.whoBadge}>
+                <span aria-hidden="true"><ShieldCheckIcon /></span>
+                <span>{t('about.badgeLabel')}<strong>{t('about.badgeTitle')}</strong></span>
+              </span>
+              <span className={styles.whoBadge}>
+                <span aria-hidden="true"><AwardIcon /></span>
+                <span>{t('about.badges.quality.label')}<strong>{t('about.badges.quality.title')}</strong></span>
+              </span>
+              <span className={styles.whoBadge}>
+                <span aria-hidden="true"><UserCheckIcon /></span>
+                <span>{t('about.badges.install.label')}<strong>{t('about.badges.install.title')}</strong></span>
+              </span>
             </figcaption>
           </figure>
+        </Container>
+      </section>
+      <section className={styles.consortium}>
+        <Container>
+          <div className={styles.sectionHeading}>
+            <p className={styles.sectionEyebrow}>{t('about.consortiumEyebrow')}</p>
+            <h2>{t('about.consortiumTitle')}</h2>
+            <p>{t('about.consortiumText')}</p>
+          </div>
+          <div className={styles.sides}>
+            {sides.map(({ key, Icon }, index) => (
+              <Fragment key={key}>
+                {index > 0 && <span className={styles.bridge} aria-hidden="true"><RouteIcon /></span>}
+                <Card className={`${styles.side} ${styles[key]}`}>
+                  <span className={styles.sideIcon} aria-hidden="true"><Icon /></span>
+                  <h3>{t(`about.${key}.title`)}</h3>
+                  <ul>
+                    {(t(`about.${key}.items`, { returnObjects: true }) as string[]).map(item => (
+                      <li key={item}><CheckIcon aria-hidden="true" />{item}</li>
+                    ))}
+                  </ul>
+                </Card>
+              </Fragment>
+            ))}
+          </div>
+        </Container>
+      </section>
+      <section id="directions" className={styles.aboutDirections}>
+        <Container>
+          <div className={styles.sectionHeading}>
+            <p className={styles.sectionEyebrow}>{t('about.directionsEyebrow')}</p>
+            <h2>{t('about.directionsTitle')}</h2>
+          </div>
+          <ul className={styles.directionGrid}>
+            {directions.map(direction => (
+              <li key={direction}>
+                <Link to={route(language, direction)}>
+                  <img src={directionMedia[direction]} alt="" width="1280" height="800" loading="lazy" />
+                  <span>{directionName(t, direction)}<ArrowRightIcon /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+      <section className={styles.partners}>
+        <Container className={styles.partnersLayout}>
+          <div>
+            <p className={styles.sectionEyebrow}>{t('about.partnersEyebrow')}</p>
+            <h2>{t('about.partnersTitle')}</h2>
+            <p>{t('about.partnersText')}</p>
+          </div>
+          <ul>
+            {newsStories.map(story => (
+              <li key={story}>
+                <Link to={newsArticleRoute(language, story)} aria-label={t(`news.items.${story}.title`)}>
+                  <img src={newsLogos[story]} alt="" loading="lazy" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
       <section className={`${styles.catalog} ${styles.teamSection}`}>
@@ -305,15 +380,7 @@ export function AboutPage({ language }: { language: Language }) {
           <div className={styles.team}>
             {team.map(person => (
               <Card key={person} className={styles.person}>
-                <span className={`${styles.portrait} ${backdrops[person] ?? styles.leaderBackdrop}`}>
-                  <img
-                    className={originals[person]}
-                    src={`/media/team/${person}.${originals[person] ? 'jpg' : 'png'}`}
-                    alt=""
-                    width="184"
-                    height="184"
-                  />
-                </span>
+                <img className={styles.photo} src={`/media/team/${person}.jpg`} alt="" width="184" height="184" loading="lazy" />
                 <p className={styles.role}>{t(`about.team.${person}.role`)}</p>
                 <h3>{t(`about.team.${person}.name`)}</h3>
                 <p>{t(`about.team.${person}.description`)}</p>
@@ -328,15 +395,17 @@ export function AboutPage({ language }: { language: Language }) {
             <p className={styles.sectionEyebrow}>{t('about.valuesEyebrow')}</p>
             <h2>{t('about.valuesTitle')}</h2>
           </div>
-          <div className={styles.valueGrid}>
+          <ul className={styles.valueList}>
             {values.map(value => (
-              <Card key={value.key} className={styles.valueCard}>
+              <li key={value.key}>
                 <span className={styles.contactIcon} aria-hidden="true">{value.icon}</span>
-                <h3>{t(`about.values.${value.key}.title`)}</h3>
-                <p>{t(`about.values.${value.key}.text`)}</p>
-              </Card>
+                <div>
+                  <h3>{t(`about.values.${value.key}.title`)}</h3>
+                  <p>{t(`about.values.${value.key}.text`)}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
       <section className={styles.cta}>
@@ -347,10 +416,30 @@ export function AboutPage({ language }: { language: Language }) {
             <Link to={`${route(language, 'contacts')}#feedback`} className={styles.ctaPrimary}>
               {t('about.ctaContact')}<ArrowRightIcon />
             </Link>
-            <Link to={route(language, 'news')} className={styles.ctaSecondary}>{t('nav.news')}</Link>
+            <a href="#directions" className={styles.ctaSecondary}>{t('about.ctaDirections')}</a>
           </div>
         </Container>
       </section>
+    </>
+  )
+}
+
+export function NewsSectionPage({ language, story }: { language: Language; story?: NewsStory }) {
+  const { t } = useTranslation()
+  return (
+    <>
+      {story ? (
+        <PageHero
+          language={language}
+          parent={{ label: t('nav.news'), to: route(language, 'news') }}
+          current={t(`news.items.${story}.title`)}
+          title={t(`news.items.${story}.title`)}
+          description={t(`news.items.${story}.summary`)}
+        />
+      ) : (
+        <PageHero language={language} current={t('nav.news')} title={t('news.title')} description={t('news.subtitle')} />
+      )}
+      <NewsPage language={language} story={story} />
     </>
   )
 }
@@ -390,8 +479,8 @@ export function ContactsPage({ language }: { language: Language }) {
           <Card className={styles.contactCard}>
             <span className={styles.contactIcon} aria-hidden="true"><ClockIcon /></span>
             <h2>{t('contacts.schedule')}</h2>
-            <p>{t('contacts.hours')}</p>
-            <strong>{t('contacts.weekend')}</strong>
+            <strong>{t('contacts.weekdays')}</strong>
+            <p>{t('contacts.weekend')}</p>
           </Card>
         </Container>
       </section>

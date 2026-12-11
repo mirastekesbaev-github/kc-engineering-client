@@ -16,12 +16,12 @@ export type Sector = typeof sectors[number]
 export const directions = [...sectors, 'cables', 'chemicals'] as const
 export type Direction = typeof directions[number]
 export const directionMedia: Record<Direction, string> = {
-  pipelines: '/media/home/pipelines.jpg',
-  power: '/media/home/power.jpg',
-  facades: '/media/home/facades.jpg',
-  cooling: '/media/home/cooling.webp',
-  cables: '/media/home/cables.jpg',
-  chemicals: '/media/home/chemicals.png',
+  pipelines: '/media/pipelines/cipp-scheme.svg',
+  power: '/media/power/grid-scheme.svg',
+  facades: '/media/facades/facade-scheme.svg',
+  cooling: '/media/cooling/climate-scheme.svg',
+  cables: '/media/cables/cable-scheme.svg',
+  chemicals: '/media/chemicals/industry-scheme.svg',
 }
 export const pages = ['products', 'news', 'contacts', 'about'] as const
 export const newsStories = ['tongsheng', 'longi'] as const

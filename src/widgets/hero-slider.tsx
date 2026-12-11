@@ -47,9 +47,6 @@ export function HeroSlider({ language }: { language: Language }) {
           const offset = ((index - active + slides.length + 3) % slides.length) - 3
           const visit = slide === 'visit'
           const title = t(visit ? 'home.visit.title' : 'home.directions.' + slide + '.title')
-          const subtitle = visit ? t('home.visit.description') : t('home.directions.' + slide + '.description', {
-            defaultValue: t('sectors.' + slide + '.description'),
-          })
           return (
             <div
               key={slide}
@@ -62,7 +59,7 @@ export function HeroSlider({ language }: { language: Language }) {
               onClick={() => offset !== 0 && show(index)}
             >
               <img
-                src={visit ? '/media/home/manufacturies.jpg' : directionMedia[slide]}
+                src={(visit ? '/media/home/visit-scheme.svg' : directionMedia[slide]).replace(/\.svg$/, '-slide.svg')}
                 alt=""
                 width="1280"
                 height="720"
@@ -76,7 +73,6 @@ export function HeroSlider({ language }: { language: Language }) {
                     <h2>{title}</h2>
                   </div>
                   <div className={styles.details}>
-                    <p>{subtitle}</p>
                     {visit ? (
                       <a className={styles.cta} href="#visits">
                         {t('home.visit.more')}

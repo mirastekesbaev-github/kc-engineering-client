@@ -1,34 +1,36 @@
-import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FeedbackForm } from '../features/contacts'
-import { CheckIcon, Container } from '../shared/ui'
+import { Container, FactoryIcon, ScaleIcon, UserCheckIcon } from '../shared/ui'
 import styles from './consultation.module.css'
 
-const points = ['equipment', 'survey', 'estimate'] as const
+const points = [
+  { key: 'equipment', Icon: FactoryIcon },
+  { key: 'survey', Icon: UserCheckIcon },
+  { key: 'estimate', Icon: ScaleIcon },
+] as const
 
 export function Consultation() {
   const { t } = useTranslation()
-  const formTitle = useId()
   return (
     <section className={styles.consultation}>
       <Container className={styles.layout}>
         <div className={styles.intro}>
+          <p className={styles.eyebrow}>{t('consultation.eyebrow')}</p>
           <h2>
             {t('consultation.titleStart')}
             <span>{t('consultation.titleAccent')}</span>
           </h2>
           <p>{t('consultation.description')}</p>
           <ul>
-            {points.map(point => (
-              <li key={point}>
-                <span className={styles.check} aria-hidden="true"><CheckIcon /></span>
-                {t(`consultation.points.${point}`)}
+            {points.map(({ key, Icon }) => (
+              <li key={key}>
+                <span className={styles.pointIcon} aria-hidden="true"><Icon /></span>
+                {t(`consultation.points.${key}`)}
               </li>
             ))}
           </ul>
         </div>
-        <div className={styles.card} role="region" aria-labelledby={formTitle}>
-          <h3 id={formTitle}>{t('consultation.formTitle')}</h3>
+        <div className={styles.card} role="region" aria-label={t('consultation.formTitle')}>
           <FeedbackForm variant="compact" />
         </div>
       </Container>

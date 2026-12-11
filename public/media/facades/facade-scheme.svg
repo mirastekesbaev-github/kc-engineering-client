@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef4"/>
+      <stop offset="1" stop-color="#e2e8ef"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce3eb"/>
+      <stop offset="1" stop-color="#cfd8e2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd25a"/>
+      <stop offset="1" stop-color="#e0a000"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f7fd0"/>
+      <stop offset="1" stop-color="#0a4f96"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f5b301" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#f5b301" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".6" cy=".45" r=".6">
+      <stop offset="0" stop-color="#0a66c2" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#0a66c2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#8796a8" stroke-opacity=".3"/>
+    </pattern>
+    <pattern id="panels" x="652" y="140" width="62" height="76" patternUnits="userSpaceOnUse">
+      <rect width="62" height="76" fill="#ffffff"/>
+      <rect x="31" width="31" height="76" fill="#dbe8f5"/>
+      <path d="M0 0H62M0 0V76" stroke="#8fa3b8" stroke-width="2"/>
+    </pattern>
+    <pattern id="insulation" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="14" height="14" fill="#ffd25a"/>
+      <path d="M0 0V14" stroke="#e0a000" stroke-width="5"/>
+    </pattern>
+  </defs>
+
+  <!-- sky and ground -->
+  <rect width="1280" height="600" fill="url(#sky)"/>
+  <rect y="600" width="1280" height="200" fill="url(#soil)"/>
+  <rect width="1280" height="800" fill="url(#grid)"/>
+  <rect width="1280" height="800" fill="url(#halo)"/>
+  <g fill="none" stroke="#7c93ab" stroke-opacity=".22" stroke-width="2">
+    <path d="M0 700c180 16 340-10 520 4s320 14 480-2 200-8 280 0"/>
+    <path d="M0 760c200-10 380 14 560 0s360-12 520 4 160 4 200 0"/>
+  </g>
+
+  <!-- neighbouring buildings -->
+  <g fill="none" stroke="#7c93ab" stroke-opacity=".4" stroke-width="2">
+    <path d="M1000 600V300h120v300M1130 600V380h90v220"/>
+    <path d="M1020 330h80M1020 370h80M1020 410h80M1020 450h80M1020 490h80M1020 530h80M1146 410h58M1146 450h58M1146 490h58M1146 530h58"/>
+  </g>
+
+  <!-- building: old half -->
+  <rect x="380" y="140" width="256" height="460" fill="#e4e9ef" stroke="#7c93ab" stroke-width="3"/>
+  <g fill="#c9d3de" stroke="#8fa3b8" stroke-width="2">
+    <rect x="404" y="170" width="44" height="48"/><rect x="470" y="170" width="44" height="48"/><rect x="536" y="170" width="44" height="48"/>
+    <rect x="404" y="246" width="44" height="48"/><rect x="470" y="246" width="44" height="48"/><rect x="536" y="246" width="44" height="48"/>
+    <rect x="404" y="322" width="44" height="48"/><rect x="470" y="322" width="44" height="48"/><rect x="536" y="322" width="44" height="48"/>
+    <rect x="404" y="398" width="44" height="48"/><rect x="470" y="398" width="44" height="48"/><rect x="536" y="398" width="44" height="48"/>
+    <rect x="404" y="474" width="44" height="48"/><rect x="470" y="474" width="44" height="48"/><rect x="536" y="474" width="44" height="48"/>
+  </g>
+  <g fill="none" stroke="#7c93ab" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M598 230l-10 16 8 10-12 18"/>
+    <path d="M430 380l12 10-6 14 10 8"/>
+    <path d="M520 540l-8 14 10 8"/>
+  </g>
+  <g fill="#bccad8" opacity=".8">
+    <path d="M596 300h22v18h-22z"/>
+    <path d="M396 452h16v14h-16z"/>
+  </g>
+  <rect x="480" y="550" width="56" height="50" fill="#c9d3de" stroke="#8fa3b8" stroke-width="2"/>
+
+  <!-- insulation and subframe -->
+  <rect x="636" y="140" width="16" height="460" fill="url(#insulation)"/>
+  <path d="M636 140V600" stroke="#7c93ab" stroke-width="3"/>
+
+  <!-- building: new composite facade -->
+  <rect x="652" y="140" width="248" height="460" fill="url(#panels)" stroke="#7c93ab" stroke-width="3"/>
+  <g fill="url(#glass)">
+    <rect x="672" y="170" width="44" height="48" rx="2"/><rect x="738" y="170" width="44" height="48" rx="2"/><rect x="804" y="170" width="44" height="48" rx="2"/>
+    <rect x="672" y="398" width="44" height="48" rx="2"/><rect x="738" y="398" width="44" height="48" rx="2"/><rect x="804" y="398" width="44" height="48" rx="2"/>
+    <rect x="672" y="474" width="44" height="48" rx="2"/><rect x="738" y="474" width="44" height="48" rx="2"/><rect x="804" y="474" width="44" height="48" rx="2"/>
+    <rect x="804" y="246" width="44" height="48" rx="2"/><rect x="804" y="322" width="44" height="48" rx="2"/>
+  </g>
+  <g fill="#ffffff" fill-opacity=".35">
+    <path d="M676 174h12l-12 14z"/><path d="M742 174h12l-12 14z"/><path d="M808 174h12l-12 14z"/>
+    <path d="M676 402h12l-12 14z"/><path d="M742 402h12l-12 14z"/><path d="M808 402h12l-12 14z"/>
+  </g>
+  <!-- unfinished bay: bare subframe -->
+  <rect x="660" y="236" width="132" height="146" fill="#eef2f6"/>
+  <path d="M672 236V382M714 236V382M756 236V382M792 236V382" stroke="#8fa3b8" stroke-width="3"/>
+  <path d="M660 270H792M660 340H792" stroke="#8fa3b8" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M900 140V600M652 600H900" stroke="#7c93ab" stroke-width="3"/>
+  <path d="M370 140H910" stroke="#55677a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M652 598H900" stroke="url(#gold)" stroke-width="5"/>
+  <rect x="740" y="550" width="60" height="50" fill="url(#glass)"/>
+  <circle cx="740" cy="300" r="110" fill="url(#glow)" opacity=".6"/>
+
+  <!-- gondola with installer -->
+  <path d="M706 140V300M790 140V300" stroke="#55677a" stroke-width="3"/>
+  <path d="M696 140h20M780 140h20" stroke="#55677a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="694" y="300" width="108" height="14" rx="3" fill="#55677a"/>
+  <path d="M694 300V276H802V300" fill="none" stroke="#7c93ab" stroke-width="3"/>
+  <circle cx="740" cy="256" r="10" fill="#ffffff" stroke="#55677a" stroke-width="3"/>
+  <path d="M730 252a10 10 0 0 1 20 0z" fill="url(#gold)"/>
+  <path d="M726 300V284a14 14 0 0 1 28 0V300z" fill="#ffffff" stroke="#55677a" stroke-width="3"/>
+  <rect x="756" y="236" width="34" height="56" fill="#ffffff" stroke="#0a66c2" stroke-width="3" transform="rotate(-6 773 264)"/>
+  <rect x="773" y="236" width="17" height="56" fill="#dbe8f5" transform="rotate(-6 773 264)"/>
+
+  <!-- truck with panels from Almaty -->
+  <g stroke="#7c93ab" stroke-width="3" stroke-linejoin="round">
+    <rect x="90" y="500" width="190" height="80" rx="6" fill="#ffffff"/>
+    <path d="M280 530h40l28 26v24h-68z" fill="#ffffff"/>
+  </g>
+  <rect x="294" y="536" width="26" height="18" rx="2" fill="url(#glass)"/>
+  <g stroke="#8fa3b8" stroke-width="2">
+    <rect x="108" y="444" width="150" height="16" fill="#ffffff"/>
+    <rect x="108" y="460" width="150" height="16" fill="#dbe8f5"/>
+    <rect x="108" y="476" width="150" height="16" fill="#ffffff"/>
+    <rect x="108" y="492" width="150" height="8" fill="#dbe8f5"/>
+  </g>
+  <path d="M104 444V500M262 444V500" stroke="#e0a000" stroke-width="4" stroke-linecap="round"/>
+  <rect x="112" y="522" width="60" height="26" rx="4" fill="#0a66c2"/>
+  <text x="142" y="540" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">ALA</text>
+  <g fill="#ffffff" stroke="#55677a" stroke-width="5">
+    <circle cx="140" cy="586" r="14"/>
+    <circle cx="230" cy="586" r="14"/>
+    <circle cx="318" cy="586" r="14"/>
+  </g>
+
+  <!-- trees -->
+  <g stroke="#7c93ab" stroke-width="3">
+    <path d="M940 600V540M970 600V556" />
+    <circle cx="940" cy="520" r="26" fill="#ffffff" fill-opacity=".7"/>
+    <circle cx="970" cy="540" r="18" fill="#ffffff" fill-opacity=".7"/>
+  </g>
+
+  <!-- ground line -->
+  <rect y="596" width="1280" height="8" fill="#bccad8"/>
+  <path d="M0 596H1280" stroke="#8fa3b8" stroke-width="2"/>
+</svg>

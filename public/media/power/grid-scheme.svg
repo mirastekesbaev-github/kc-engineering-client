@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef4"/>
+      <stop offset="1" stop-color="#e2e8ef"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce3eb"/>
+      <stop offset="1" stop-color="#cfd8e2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd25a"/>
+      <stop offset="1" stop-color="#e0a000"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d8fa1"/>
+      <stop offset="1" stop-color="#55677a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f5b301" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#f5b301" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".55" cy=".4" r=".6">
+      <stop offset="0" stop-color="#0a66c2" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#0a66c2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#8796a8" stroke-opacity=".3"/>
+    </pattern>
+    <g id="tower">
+      <path d="M-62 0L-16-340H16L62 0" fill="none" stroke="url(#steel)" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M0-372L-16-340M0-372L16-340" stroke="#55677a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-56-40L49-80M56-40L-49-80M-49-80L42-130M49-80L-42-130M-42-130L34-185M42-130L-34-185M-34-185L26-240M34-185L-26-240M-26-240L19-300M26-240L-19-300" stroke="#7c93ab" stroke-width="3"/>
+      <path d="M-56-40H56M-49-80H49M-42-130H42M-34-185H34M-26-240H26" stroke="#7c93ab" stroke-opacity=".7" stroke-width="3"/>
+      <path d="M-100-320H100M-122-250H122" stroke="#55677a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-100-320l20 14M100-320l-20 14M-122-250l24 14M122-250l-24 14" stroke="#7c93ab" stroke-width="3"/>
+      <g stroke="#8fa3b8" stroke-width="5" stroke-linecap="round">
+        <path d="M-96-320v22M96-320v22M-118-250v22M118-250v22"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- sky and ground -->
+  <rect width="1280" height="560" fill="url(#sky)"/>
+  <rect y="560" width="1280" height="240" fill="url(#soil)"/>
+  <rect width="1280" height="800" fill="url(#grid)"/>
+  <rect width="1280" height="800" fill="url(#halo)"/>
+  <g fill="none" stroke="#7c93ab" stroke-opacity=".22" stroke-width="2">
+    <path d="M0 720c180 16 340-10 520 4s320 14 480-2 200-8 280 0"/>
+    <path d="M0 770c200-10 380 14 560 0s360-12 520 4 160 4 200 0"/>
+  </g>
+
+  <!-- distant city -->
+  <g fill="none" stroke="#7c93ab" stroke-opacity=".4" stroke-width="2">
+    <path d="M360 560V470h60v90M430 560V430h46v130M630 560V480h70v80M710 560V440h44v120"/>
+    <path d="M374 490h32M374 514h32M442 452h22M442 478h22M442 504h22M644 500h42M644 524h42M720 462h24M720 488h24"/>
+  </g>
+
+  <!-- ground line -->
+  <rect y="556" width="1280" height="8" fill="#bccad8"/>
+  <path d="M0 556H1280" stroke="#8fa3b8" stroke-width="2"/>
+
+  <!-- overhead lines -->
+  <g fill="none" stroke="#55677a" stroke-width="3">
+    <path d="M236 344Q330 330 430 262"/>
+    <path d="M193 344Q300 380 408 332"/>
+    <path d="M630 262Q750 330 870 262"/>
+    <path d="M652 332Q750 400 848 332"/>
+    <path d="M1070 262Q1080 330 1080 430"/>
+    <path d="M1092 332Q1085 380 1080 450"/>
+  </g>
+  <g fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 22">
+    <path d="M236 344Q330 330 430 262"/>
+    <path d="M630 262Q750 330 870 262"/>
+    <path d="M1070 262Q1080 330 1080 430"/>
+  </g>
+
+  <!-- towers -->
+  <use href="#tower" x="530" y="752" transform="matrix(1 0 0 1 0 -192)"/>
+  <use href="#tower" x="970" y="752" transform="matrix(1 0 0 1 0 -192)"/>
+
+  <!-- substation -->
+  <path d="M60 560V520M330 560V520M60 528H330" stroke="#8fa3b8" stroke-width="3"/>
+  <path d="M60 540H330" stroke="#8fa3b8" stroke-width="2" stroke-dasharray="6 8"/>
+  <g stroke="#55677a" stroke-width="7" stroke-linecap="round">
+    <path d="M110 560V312M276 560V312M104 318H282"/>
+  </g>
+  <g stroke="#8fa3b8" stroke-width="5" stroke-linecap="round">
+    <path d="M150 318v26M193 318v26M236 318v26"/>
+  </g>
+  <rect x="120" y="440" width="146" height="112" rx="8" fill="#ffffff" stroke="#7c93ab" stroke-width="3"/>
+  <g stroke="#8fa3b8" stroke-width="4">
+    <path d="M138 456v80M152 456v80M166 456v80M220 456v80M234 456v80M248 456v80"/>
+  </g>
+  <rect x="178" y="470" width="30" height="40" rx="4" fill="#0a66c2"/>
+  <path d="M196 476l-9 15h8l-4 14 11-18h-8l4-11z" fill="#ffd25a"/>
+  <g fill="url(#gold)">
+    <rect x="140" y="410" width="12" height="30" rx="4"/>
+    <rect x="187" y="410" width="12" height="30" rx="4"/>
+    <rect x="234" y="410" width="12" height="30" rx="4"/>
+  </g>
+  <path d="M146 410V350M193 410V350M240 410V350" stroke="#55677a" stroke-width="3"/>
+  <circle cx="193" cy="380" r="70" fill="url(#glow)"/>
+
+  <!-- consumers -->
+  <g stroke="#7c93ab" stroke-width="3" fill="#ffffff">
+    <path d="M1100 560V470l50-40 50 40v90z"/>
+    <path d="M1196 560V500h70v60"/>
+  </g>
+  <g fill="url(#gold)">
+    <rect x="1118" y="488" width="20" height="20" rx="3"/>
+    <rect x="1162" y="488" width="20" height="20" rx="3"/>
+    <rect x="1118" y="524" width="20" height="20" rx="3"/>
+    <rect x="1212" y="516" width="16" height="16" rx="3"/>
+    <rect x="1238" y="516" width="16" height="16" rx="3"/>
+  </g>
+  <circle cx="1160" cy="510" r="90" fill="url(#glow)" opacity=".6"/>
+  <path d="M1080 424V560M1068 430h24M1068 450h24M1080 450Q1092 470 1112 476" fill="none" stroke="#55677a" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- package substation for the cable line -->
+  <rect x="770" y="500" width="96" height="60" rx="6" fill="#ffffff" stroke="#7c93ab" stroke-width="3"/>
+  <path d="M786 516h64M786 530h64M786 544h64" stroke="#8fa3b8" stroke-width="3"/>
+  <path d="M818 504l-8 13h7l-3 11 10-15h-7l3-9z" fill="#e0a000"/>
+
+  <!-- underground cable line -->
+  <path d="M90 600H880" stroke="#bccad8" stroke-width="2" stroke-dasharray="8 10"/>
+  <path d="M90 690H880" stroke="#bccad8" stroke-width="2" stroke-dasharray="8 10"/>
+  <rect x="90" y="600" width="790" height="90" fill="#ffffff" fill-opacity=".35"/>
+  <path d="M193 552V645H818V560" fill="none" stroke="#55677a" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M193 552V645H818V560" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#ffffff" stroke="#7c93ab" stroke-width="3">
+    <rect x="420" y="630" width="40" height="30" rx="6"/>
+    <rect x="680" y="630" width="40" height="30" rx="6"/>
+  </g>
+  <g fill="#e0a000">
+    <circle cx="300" cy="645" r="5"/>
+    <circle cx="560" cy="645" r="5"/>
+    <circle cx="760" cy="645" r="5"/>
+  </g>
+</svg>

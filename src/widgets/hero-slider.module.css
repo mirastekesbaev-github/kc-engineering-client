@@ -2,7 +2,7 @@
 .stage {
   --slide-width: 88;
   position: relative;
-  aspect-ratio: 1600 / calc(9 * var(--slide-width));
+  aspect-ratio: 1600 / calc(13 * var(--slide-width));
   touch-action: pan-y;
   user-select: none;
 }
@@ -37,6 +37,23 @@
   padding: clamp(14px, 2.1vw, 30px);
   background: rgb(6 14 24 / .59);
   color: white;
+}
+.slide:has(> img[src$='.svg']) .overlay {
+  background: none;
+  color: var(--navy);
+  text-shadow: 0 1px 0 #ffffffb3;
+}
+.slide:has(> img[src$='.svg']) .kicker { color: var(--blue); }
+.slide:has(> img[src$='.svg']) .details p {
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ffffffd9;
+  box-shadow: 0 4px 14px #0d22361a;
+  color: var(--navy);
+  font-weight: 600;
+}
+.slide:has(> img[src$='.svg']) .overlay h2 { color: var(--navy);
 }
 .kicker {
   margin-bottom: 6px;
