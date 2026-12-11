@@ -2,7 +2,6 @@ node_modules/
 dist/
 playwright-report/
 test-results/
-public/media/team/
 /.idea/
 *.tsbuildinfo
 /deploy/stage-auth/
