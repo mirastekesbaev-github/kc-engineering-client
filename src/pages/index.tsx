@@ -13,6 +13,7 @@ import {
 import { BlueprintBackdrop, Consultation, HeroSlider, Process } from '../widgets'
 import { BusinessVisits } from '../widgets/business-visits'
 import { HomeNews } from './news'
+import { PipelineSections } from './pipelines'
 import styles from './pages.module.css'
 
 function Breadcrumbs({
@@ -124,14 +125,15 @@ export function NewDirectionPage({ direction, language }: { direction: 'cables' 
 
 export function SectorPage({ sector, language }: { sector: Sector; language: Language }) {
   const { t } = useTranslation()
+  const pipelines = sector === 'pipelines'
   return (
     <>
       <Hero
         title={t(`sectors.${sector}.title`)}
         description={t(`sectors.${sector}.description`)}
-        media={<img className={styles.heroImage} src={`/media/${sector}.jpg`} alt="" width="1536" height="1024" fetchPriority="high" />}
+        media={<img className={styles.heroImage} src={directionMedia[sector]} alt="" width="1280" height="720" fetchPriority="high" />}
         target="estimate"
-        action={t('estimate.title')}
+        action={t(pipelines ? 'pipeline.action' : 'estimate.title')}
         breadcrumbs={(
           <Breadcrumbs
             language={language}
@@ -140,14 +142,14 @@ export function SectorPage({ sector, language }: { sector: Sector; language: Lan
           />
         )}
       />
-      <SectorExplainer sector={sector} />
-      <Calculator sector={sector} language={language} />
+      <SectorExplainer sector={sector} showScope={!pipelines} />
+      {pipelines ? <PipelineSections language={language} /> : <Calculator sector={sector} language={language} />}
       <Consultation />
     </>
   )
 }
 
-function SectorExplainer({ sector }: { sector: Sector }) {
+function SectorExplainer({ sector, showScope = true }: { sector: Sector; showScope?: boolean }) {
   const { t } = useTranslation()
   const facts = t(`explainer.${sector}.facts`, { returnObjects: true }) as { value: string; label: string }[]
   return (
@@ -159,12 +161,16 @@ function SectorExplainer({ sector }: { sector: Sector }) {
           {(t(`explainer.${sector}.text`, { returnObjects: true }) as string[]).map(paragraph => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <h3 className={styles.scopeTitle}>{t('explainer.scopeTitle')}</h3>
-          <ul className={styles.scope}>
-            {(t(`explainer.${sector}.scope`, { returnObjects: true }) as string[]).map(item => (
-              <li key={item}><span aria-hidden="true"><CheckIcon /></span>{item}</li>
-            ))}
-          </ul>
+          {showScope && (
+            <>
+              <h3 className={styles.scopeTitle}>{t('explainer.scopeTitle')}</h3>
+              <ul className={styles.scope}>
+                {(t(`explainer.${sector}.scope`, { returnObjects: true }) as string[]).map(item => (
+                  <li key={item}><span aria-hidden="true"><CheckIcon /></span>{item}</li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
         <aside className={styles.insight}>
           <h3>{t('explainer.contextTitle')}</h3>

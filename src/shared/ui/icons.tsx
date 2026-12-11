@@ -169,6 +169,32 @@ export function ScaleIcon() {
   )
 }
 
+export function CameraIcon() {
+  return (
+    <StrokeIcon>
+      <path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11" />
+      <rect x="2" y="6" width="14" height="12" rx="2" />
+    </StrokeIcon>
+  )
+}
+
+export function FlameIcon() {
+  return (
+    <StrokeIcon>
+      <path d="M12 3c.5 3 2.5 4.5 4 6.5A6 6 0 1 1 6 12c0-1.7.8-3 2-4 0 1.5.7 2.6 2 3 0-3 1-5.6 2-8Z" />
+    </StrokeIcon>
+  )
+}
+
+export function SunIcon() {
+  return (
+    <StrokeIcon>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </StrokeIcon>
+  )
+}
+
 export function WhatsAppIcon() {
   return (
     <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true">

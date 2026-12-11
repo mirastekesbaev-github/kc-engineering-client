@@ -233,4 +233,15 @@
 .control[aria-invalid='true'] { border-color: #b42318; }
 .control[aria-invalid='true']:focus-visible { box-shadow: 0 0 0 3px #b4231821; }
 textarea.control { min-height: 96px; resize: vertical; }
+.selectWrap { position: relative; display: block; }
+.select { appearance: none; padding-inline-end: 40px; cursor: pointer; }
+.selectWrap > svg {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: var(--secondary);
+  font-size: 1.125rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
 .error { position: absolute; top: calc(100% + 4px); left: 0; color: #b42318; font-size: .75rem; font-weight: 600; line-height: 16px; }

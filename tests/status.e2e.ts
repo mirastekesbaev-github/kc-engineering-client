@@ -17,7 +17,7 @@ test('keeps the requested URL and offers a localized way home on an unknown page
 
 test('recovers from a render error when retry reloads the original page', async ({ page }) => {
   await page.addInitScript(() => {
-    if (location.pathname !== '/en/pipelines' || sessionStorage.getItem('render-error-tested')) return
+    if (location.pathname !== '/en/power' || sessionStorage.getItem('render-error-tested')) return
 
     Intl.NumberFormat = new Proxy(Intl.NumberFormat, {
       construct(target, args: ConstructorParameters<typeof Intl.NumberFormat>) {
@@ -30,10 +30,10 @@ test('recovers from a render error when retry reloads the original page', async 
     })
   })
 
-  await page.goto('/en/pipelines')
+  await page.goto('/en/power')
   await expect(page.getByRole('heading', { name: 'Something went wrong' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/en')
   await page.getByRole('button', { name: 'Try again' }).click()
-  await expect(page).toHaveURL(/\/en\/pipelines$/)
-  await expect(page.getByRole('heading', { name: 'Trenchless pipeline rehabilitation' })).toBeVisible()
+  await expect(page).toHaveURL(/\/en\/power$/)
+  await expect(page.getByRole('heading', { name: 'Power network construction and modernization' })).toBeVisible()
 })

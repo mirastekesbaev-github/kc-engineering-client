@@ -365,6 +365,102 @@
       "scope": ["Heat load calculation", "Equipment selection", "Installation and commissioning", "Industrial ventilation and cooling"]
     }
   },
+  "pipeline": {
+    "action": "Request an assessment",
+    "technologies": {
+      "eyebrow": "Technologies",
+      "title": "Technologies we use",
+      "description": "The technology is chosen after inspection, based on the pipe’s diameter, material and condition and on site conditions.",
+      "fitLabel": "When it fits",
+      "items": {
+        "diagnostics": {
+          "title": "Robotic inspection",
+          "text": "A camera robot travels through the pipe from a manhole and records video. Engineers use the footage to find cracks, leaks, deposits and joint displacement.",
+          "fit": "Before any repair, to show which sections need rehabilitation and how much work is involved."
+        },
+        "cipp": {
+          "title": "Hot-cured CIPP",
+          "text": "A liner impregnated with polymer resin is inserted into the pipe and cured with hot water or steam, forming a new seamless pipe inside the old one.",
+          "fit": "For worn sections with cracks, corrosion and leaks, provided the pipe has kept its shape."
+        },
+        "uv": {
+          "title": "UV-CIPP — ultraviolet curing",
+          "text": "A resin-impregnated glass-fibre liner is cured by ultraviolet lamps pulled through the pipe.",
+          "fit": "When time on site needs to be kept short."
+        }
+      }
+    },
+    "stages": {
+      "eyebrow": "How we work",
+      "title": "Four stages of rehabilitation",
+      "items": [
+        {
+          "title": "Robotic inspection",
+          "text": "CCTV inspection, defect detection and identification of sections that need rehabilitation."
+        },
+        {
+          "title": "Pipe cleaning",
+          "text": "Removal of deposits and debris and preparation of the inner surface."
+        },
+        {
+          "title": "Trenchless rehabilitation",
+          "text": "Liner installation and curing with the selected technology. Spot repairs of individual sections are possible."
+        },
+        {
+          "title": "Quality control",
+          "text": "Follow-up CCTV inspection, required testing and as-built documentation."
+        }
+      ]
+    },
+    "partner": {
+      "eyebrow": "Technology partner",
+      "title": "Tongsheng Environmental Technology (Hebei)",
+      "text": "KZ–CHINA ENGINEERING has signed a cooperation agreement with Tongsheng. The companies plan to introduce robotic inspection, CIPP and UV-CIPP for water supply and sewer networks in Kazakhstan.",
+      "link": "Read article"
+    },
+    "assessment": {
+      "eyebrow": "Site assessment",
+      "title": "Request a preliminary assessment",
+      "description": "Tell us what you know about the pipeline. An engineer will review the details, contact you and suggest suitable technologies and what is needed to estimate the cost.",
+      "needTitle": "Helpful for the assessment",
+      "need": [
+        "Pipeline purpose",
+        "Pipe diameter and material",
+        "Section length",
+        "Project budget, if already set",
+        "Drawings, CCTV footage or manhole photos"
+      ],
+      "hint": "If some details are missing, choose “Not sure” or leave the field empty — we’ll clarify during the consultation.",
+      "form": {
+        "title": "Assessment request",
+        "name": "First name",
+        "phone": "Phone number",
+        "organization": "Company or public institution",
+        "purpose": "Pipeline purpose",
+        "purposeOptions": {
+          "unknown": "Not sure — need advice",
+          "water": "Water supply",
+          "sewer": "Sewerage",
+          "industrial": "Industrial pipeline",
+          "other": "Other"
+        },
+        "diameter": "Pipe diameter",
+        "diameterOptions": {
+          "unknown": "Not sure — need advice",
+          "upTo300": "Up to DN300",
+          "dn300": "DN300–DN500",
+          "dn500": "DN500–DN1000",
+          "over1000": "Over DN1000"
+        },
+        "length": "Section length, m (optional)",
+        "lengthPlaceholder": "For example, 400",
+        "comment": "Comment (optional)",
+        "commentPlaceholder": "City, pipe condition, preferred timing",
+        "submit": "Request an assessment",
+        "note": "The assessment is preliminary and is not a commercial offer. The exact cost is determined after reviewing the documentation and surveying the site."
+      }
+    }
+  },
   "estimate": {
     "title": "Preliminary estimate",
     "inputs": "Inputs",

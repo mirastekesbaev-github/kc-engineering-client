@@ -232,6 +232,22 @@ export function TextField({ label, error, ...props }: { label: string; error?: s
   )
 }
 
+export function SelectField({
+  label, options, ...props
+}: { label: string; options: readonly { value: string; label: string }[] } & ComponentPropsWithoutRef<'select'>) {
+  return (
+    <label className={styles.field}>
+      {label}
+      <span className={styles.selectWrap}>
+        <select className={`${styles.control} ${styles.select}`} {...props}>
+          {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+        </select>
+        <ChevronDownIcon />
+      </span>
+    </label>
+  )
+}
+
 export function TextArea({ label, ...props }: { label: string } & ComponentPropsWithoutRef<'textarea'>) {
   return (
     <label className={styles.field}>
