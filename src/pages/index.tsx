@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Calculator } from '../features/calculators'
 import { FeedbackForm } from '../features/contacts'
 import {
-  brand, contacts, directionMedia, directions, emailHref, mapHref, newsArticleRoute, newsStories, phoneHref, route, whatsappHref,
+  brand, contacts, directionMedia, directions, directionTitleKey, emailHref, mapHref, newsArticleRoute, newsStories, phoneHref, route, whatsappHref,
   type Language, type NewsStory, type Sector,
 } from '../shared/site'
 import {
@@ -112,7 +112,7 @@ export function HomePage({ language }: { language: Language }) {
 
 export function NewDirectionPage({ direction, language }: { direction: 'cables' | 'chemicals'; language: Language }) {
   const { t } = useTranslation()
-  const title = t(`home.directions.${direction}.title`)
+  const title = t(directionTitleKey(direction))
   const page = directionPages[direction]
   return (
     <>
@@ -141,7 +141,7 @@ export function SectorPage({ sector, language }: { sector: Sector; language: Lan
   return (
     <>
       <Hero
-        title={t(`sectors.${sector}.title`)}
+        title={t(directionTitleKey(sector))}
         description={t(`sectors.${sector}.description`)}
         media={page ? <DirectionHeroImage page={page} /> : <img className={styles.heroImage} src={directionMedia[sector]} alt="" width="1280" height="720" fetchPriority="high" />}
         target={page ? 'assessment' : 'estimate'}

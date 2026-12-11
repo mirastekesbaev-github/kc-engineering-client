@@ -4,8 +4,8 @@ import { Container, FactoryIcon, ScaleIcon, UserCheckIcon } from '../shared/ui'
 import styles from './consultation.module.css'
 
 const points = [
-  { key: 'equipment', Icon: FactoryIcon },
   { key: 'survey', Icon: UserCheckIcon },
+  { key: 'equipment', Icon: FactoryIcon },
   { key: 'estimate', Icon: ScaleIcon },
 ] as const
 

@@ -88,18 +88,24 @@ export function useExitAnimation(open: boolean, ref: RefObject<HTMLElement | nul
 }
 
 export function Dropdown({
-  label, ariaLabel, className = '', triggerClassName = '', children,
+  label, ariaLabel, className = '', triggerClassName = '', panelRef, hoverMediaQuery, children,
 }: {
   label: ReactNode
   ariaLabel?: string
   className?: string
   triggerClassName?: string
+  panelRef?: RefObject<HTMLDivElement | null>
+  hoverMediaQuery?: string
   children: ReactNode
 }) {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
+  const hoverCloseTimer = useRef<number | undefined>(undefined)
+  const hoveredByMouse = useRef(false)
   const panelId = useId()
+
+  useEffect(() => () => window.clearTimeout(hoverCloseTimer.current), [])
 
   useEffect(() => {
     if (!open) return
@@ -114,6 +120,18 @@ export function Dropdown({
     <div
       ref={root}
       className={`${styles.dropdown} ${className}`}
+      onPointerEnter={event => {
+        if (event.pointerType !== 'mouse' || !hoverMediaQuery || !window.matchMedia(hoverMediaQuery).matches) return
+        window.clearTimeout(hoverCloseTimer.current)
+        hoveredByMouse.current = true
+        setOpen(true)
+      }}
+      onPointerLeave={event => {
+        if (event.pointerType !== 'mouse' || !hoveredByMouse.current) return
+        hoveredByMouse.current = false
+        window.clearTimeout(hoverCloseTimer.current)
+        hoverCloseTimer.current = window.setTimeout(() => setOpen(false), 180)
+      }}
       onKeyDown={event => {
         if (event.key !== 'Escape' || !open) return
         setOpen(false)
@@ -127,13 +145,14 @@ export function Dropdown({
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={ariaLabel}
-        onClick={() => setOpen(!open)}
+        onClick={event => setOpen(current => (event.detail > 0 && hoveredByMouse.current) || !current)}
       >
         {label}
         <ChevronDownIcon />
       </button>
       <div
         id={panelId}
+        ref={panelRef}
         className={styles.dropdownPanel}
         data-open={open}
         inert={!open}

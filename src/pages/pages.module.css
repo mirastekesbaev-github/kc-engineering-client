@@ -4,6 +4,7 @@
 .heroLayout { position: relative; display: grid; grid-template-columns: 0.84fr 1fr; align-items: center; gap: clamp(25px, 4vw, 62px); }
 @media (min-width: 1001px) {
   .heroLayout:has(> section) { grid-template-columns: minmax(0, .42fr) minmax(0, .58fr); column-gap: 0; }
+  .heroLayout:has(> section) > div:is(:lang(kk), :lang(zh)) { padding-inline-end: 24px; }
 }
 .heroLayout > div { min-width: 0; }
 .eyebrow { font-size: .8125rem; font-weight: 700; color: var(--gold); margin-bottom: 23px; }
@@ -17,8 +18,11 @@
 .heroLayout:has(> section) > div { container-type: inline-size; }
 .heroLayout:has(> section) h1 {
   font-size: min(clamp(2.2rem, 4.15vw, 3.875rem), 11cqi);
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   text-wrap: balance;
+}
+.heroLayout:has(> section) h1:lang(zh) {
+  font-size: min(clamp(1.75rem, 3.2vw, 3rem), 9cqi);
 }
 .heroDescription { color: var(--muted); font-size: clamp(.9375rem, 1.2vw, 1.125rem); line-height: 1.35; }
 .heroDescription { margin-block: 24px 21px; }
@@ -297,13 +301,6 @@
   50% { rotate: calc(var(--tilt) + var(--sway)); }
 }
 @media (prefers-reduced-motion: reduce) { .whoBadge { animation: none; } }
-@media (max-width: 575px) {
-  .whoBadge { gap: 10px; padding: 10px 14px 10px 10px; border-radius: 12px; }
-  .whoBadge > span:first-child { width: 36px; height: 36px; font-size: 1.125rem; }
-  .whoBadge > span:last-child { font-size: .75rem; }
-  .whoBadge strong { font-size: .875rem; }
-  .whoBadge:nth-child(3) { left: 24px; }
-}
 .whoBadge > span:first-child {
   display: grid;
   place-items: center;
@@ -316,6 +313,21 @@
 }
 .whoBadge > span:last-child { display: grid; gap: 2px; color: var(--secondary); font-size: .8125rem; }
 .whoBadge strong { color: var(--navy); font-size: 1rem; }
+@media (prefers-reduced-transparency: no-preference) {
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .teamSection .person,
+    .consortium .side,
+    .aboutDirections .directionGrid a,
+    .partnersLayout a,
+    .whoBadge {
+      background:
+        radial-gradient(ellipse at 12% 0%, #fffffff0, transparent 72%),
+        linear-gradient(150deg, #f8fbffdb, #dcebf6a6);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+    }
+  }
+}
 .explainer { padding-block: var(--section); background: var(--white); }
 .explainerLayout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; gap: clamp(32px, 5vw, 72px); }
 .scopeTitle { margin-top: 32px; color: var(--navy); font-size: 1.125rem; }
@@ -506,12 +518,25 @@
   .heroImage { aspect-ratio: 1.62; }
   .heroDescription { margin-block: 14px 16px; }
   .contactGrid { grid-template-columns: 1fr; }
-  .statGrid { gap: 24px 16px; }
-  .statGrid li { flex-direction: column; gap: 12px; }
-  .statIcon { width: 44px; height: 44px; font-size: 1.25rem; }
+  .stats { padding-block: 20px; }
+  .statGrid { gap: 18px 16px; }
+  .statGrid li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    align-content: start;
+    gap: 6px 9px;
+  }
+  .statGrid div { display: contents; }
+  .statGrid div span { grid-column: 1 / -1; overflow-wrap: anywhere; }
+  .statIcon { width: 32px; height: 32px; border-radius: 9px; font-size: 1rem; }
+  .whoBadge { max-width: calc(100% - 16px); gap: 7px; padding: 6px 10px 6px 7px; border-radius: 10px; }
+  .whoBadge > span:first-child { flex: none; width: 28px; height: 28px; font-size: 1rem; }
+  .whoBadge > span:last-child { font-size: .75rem; line-height: 1.2; }
+  .whoBadge strong { font-size: .875rem; }
   .whoBadge:nth-child(1) { left: -8px; }
-  .whoBadge:nth-child(2) { right: -8px; }
-  .whoBadge:nth-child(3) { left: 24px; }
+  .whoBadge:nth-child(2) { right: -8px; margin-top: -22px; }
+  .whoBadge:nth-child(3) { left: 12px; }
   .whoMedia::before { inset: -10px -10px 10px 10px; }
   .scope { grid-template-columns: 1fr; }
   .insight dl { grid-template-columns: 1fr; }

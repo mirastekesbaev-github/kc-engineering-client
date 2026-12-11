@@ -60,7 +60,7 @@ function Site({ language, section, sector, story }: { language: Language; sectio
 
   return (
     <>
-      <Header language={language} section={section} />
+      <Header key={pathname} language={language} section={section} />
       <main>
         {sector && <SectorPage sector={sector} language={language} />}
         {(section === 'cables' || section === 'chemicals') && <NewDirectionPage direction={section} language={language} />}

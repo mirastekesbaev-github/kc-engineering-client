@@ -15,6 +15,10 @@ export const sectors = ['pipelines', 'power', 'facades', 'cooling'] as const
 export type Sector = typeof sectors[number]
 export const directions = [...sectors, 'cables', 'chemicals'] as const
 export type Direction = typeof directions[number]
+export const directionTitleKey = (direction: Direction) =>
+  direction === 'cables' || direction === 'chemicals'
+    ? `home.directions.${direction}.title`
+    : `sectors.${direction}.title`
 export const directionMedia: Record<Direction, string> = {
   pipelines: '/media/pipelines/cipp-scheme.svg',
   power: '/media/power/grid-scheme.svg',

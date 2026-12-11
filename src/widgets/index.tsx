@@ -1,15 +1,16 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { FeedbackButton, PhoneLink, WhatsAppLink } from '../features/contacts'
 import { LanguageMenu, LanguageOptions } from '../features/language'
 import {
-  brand, contacts, emailHref, languageLabels, languageNames, phoneHref, route, directions, sectors, type Direction, type Language, type Section,
+  brand, contacts, directionTitleKey, emailHref, languageLabels, languageNames, phoneHref, route, directions, sectors, type Direction, type Language, type Section,
 } from '../shared/site'
 import {
   CheckIcon, CloseIcon, Container, Dropdown, MailIcon, MapPinIcon, MenuIcon, PhoneIcon, useExitAnimation,
 } from '../shared/ui'
+import { DirectionIcon } from './direction-icon'
 import styles from './widgets.module.css'
 
 export function directionName(t: TFunction, direction: Direction) {
@@ -27,13 +28,33 @@ type NavigationProps = { language: Language; section: Section }
 export function Header({ language, section }: NavigationProps) {
   const { t } = useTranslation()
   const [menuOpen, setMenuOpen] = useState(false)
+  const header = useRef<HTMLElement>(null)
+  const directionsPanel = useRef<HTMLDivElement>(null)
   const menu = useRef<HTMLDivElement>(null)
   const { visible: menuVisible, closing: menuClosing } = useExitAnimation(menuOpen, menu)
   const menuId = useId()
   const home = route(language)
 
+  useEffect(() => {
+    const element = header.current
+    const desktopPanel = directionsPanel.current
+    const tabletPanel = menu.current
+    if (!element || !desktopPanel || !tabletPanel) return
+
+    const updatePanelHeight = () => {
+      element.style.setProperty('--directions-panel-height', `${desktopPanel.offsetHeight}px`)
+      element.style.setProperty('--tablet-menu-height', `${tabletPanel.offsetHeight}px`)
+    }
+    const observer = new ResizeObserver(updatePanelHeight)
+    observer.observe(desktopPanel)
+    observer.observe(tabletPanel)
+    updatePanelHeight()
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <header
+      ref={header}
       className={styles.header}
       onKeyDown={event => {
         if (event.key === 'Escape' && !(event.target as Element).closest('dialog')) setMenuOpen(false)
@@ -49,15 +70,27 @@ export function Header({ language, section }: NavigationProps) {
           className={styles.menu}
           data-open={menuVisible}
           data-closing={menuClosing}
+          inert={menuClosing}
           onClick={event => {
             if ((event.target as Element).closest('a')) setMenuOpen(false)
           }}
         >
           <nav className={styles.mainNav} aria-label={t('nav.main')}>
             <NavLink to={home} end>{t('nav.home')}</NavLink>
-            <Dropdown label={t('nav.sectors')} className={styles.services}>
+            <Dropdown
+              label={t('nav.sectors')}
+              className={styles.services}
+              panelRef={directionsPanel}
+              hoverMediaQuery="(min-width: 1440px) and (hover: hover) and (pointer: fine)"
+            >
               {directions.map(direction => (
-                <NavLink key={direction} to={route(language, direction)}>{directionName(t, direction)}</NavLink>
+                <NavLink key={direction} to={route(language, direction)} className={styles.directionLink}>
+                  <span className={styles.directionIcon}><DirectionIcon direction={direction} /></span>
+                  <span className={styles.directionText}>
+                    <strong>{directionName(t, direction)}</strong>
+                    <span>{t(directionTitleKey(direction))}</span>
+                  </span>
+                </NavLink>
               ))}
             </Dropdown>
             <NavLink to={route(language, 'news')}>{t('nav.news')}</NavLink>
