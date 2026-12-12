@@ -215,6 +215,21 @@
           "text": "We discuss how to apply what you saw at your facility and prepare an offer."
         }
       ],
+      "banner": {
+        "consortium": "Kazakhstan–China Engineering Consortium",
+        "subtitle": "in construction modernisation\nand a range of industries!",
+        "flight": "Round-trip flights",
+        "transfer": "Transfers and logistics",
+        "hotel": "Hotel accommodation",
+        "meals": "Full-board meals",
+        "factory": "Factory and site visits",
+        "meetings": "Business meetings and negotiations",
+        "expensesLead": "All agreed visit costs are covered by",
+        "expensesAccent": "the Chinese side!",
+        "titleLead": "We invite you to see",
+        "titleAccent": "our advanced technologies",
+        "apply": "Apply to visit\nindustrial sites in China"
+      },
       "programmeTitle": "What the visit programme includes",
       "programme": {
         "flight": "International flights",

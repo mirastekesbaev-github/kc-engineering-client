@@ -1,4 +1,4 @@
-import { Fragment, useId, type ReactNode } from 'react'
+import { Fragment, useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Calculator } from '../features/calculators'
@@ -67,12 +67,13 @@ function Hero({
 
 export function HomePage({ language }: { language: Language }) {
   const { t } = useTranslation()
+  const [visitOpen, setVisitOpen] = useState(false)
   return (
     <>
       <Hero
         title={t('home.title')}
         description={t('home.description')}
-        media={<HeroSlider language={language} />}
+        media={<HeroSlider language={language} onVisitApply={() => setVisitOpen(true)} />}
         animated
       />
       <section id="sectors" className={`${styles.catalog} ${styles.sectors}`}>
@@ -102,7 +103,7 @@ export function HomePage({ language }: { language: Language }) {
           </div>
         </Container>
       </section>
-      <BusinessVisits language={language} />
+      <BusinessVisits language={language} open={visitOpen} onOpenChange={setVisitOpen} />
       <HomeNews language={language} />
       <Process />
       <Consultation />

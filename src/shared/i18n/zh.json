@@ -215,6 +215,21 @@
           "text": "讨论如何在您的项目中应用所见，并准备方案。"
         }
       ],
+      "banner": {
+        "consortium": "哈萨克斯坦—中国工程联合体",
+        "subtitle": "涵盖建筑现代化\n及多个行业领域！",
+        "flight": "往返机票",
+        "transfer": "接送与行程安排",
+        "hotel": "酒店住宿",
+        "meals": "全程餐饮",
+        "factory": "参观工厂及生产基地",
+        "meetings": "商务会晤与洽谈",
+        "expensesLead": "访问的所有商定费用均由",
+        "expensesAccent": "中方承担！",
+        "titleLead": "诚邀您参观",
+        "titleAccent": "我们的先进技术",
+        "apply": "申请参观中国企业"
+      },
       "programmeTitle": "考察行程包括",
       "programme": {
         "flight": "国际航班",

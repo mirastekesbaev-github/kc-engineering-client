@@ -1,20 +1,34 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { directionMedia, directions, route, type Language } from '../shared/site'
 import { ArrowRightIcon, ChevronRightIcon } from '../shared/ui'
+import { VisitBanner } from './visit-banner'
 import styles from './hero-slider.module.css'
 
 const slides = ['visit', ...directions] as const
 const swipeDistance = 40
 
-export function HeroSlider({ language }: { language: Language }) {
+export function HeroSlider({ language, onVisitApply }: { language: Language; onVisitApply: () => void }) {
   const { t } = useTranslation()
   const [active, setActive] = useState(0)
+  const stage = useRef<HTMLDivElement>(null)
+  const previousActive = useRef(active)
   const swipeStart = useRef<number | null>(null)
   const swiped = useRef(false)
 
   const show = (index: number) => setActive((index + slides.length) % slides.length)
+
+  useLayoutEffect(() => {
+    const previous = previousActive.current
+    previousActive.current = active
+    if (previous === active || (previous !== 0 && active !== 0) || !stage.current) return
+
+    const top = stage.current.getBoundingClientRect().top
+    const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+    if (top < headerBottom) stage.current.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }, [active])
+
 
   return (
     <section
@@ -23,6 +37,7 @@ export function HeroSlider({ language }: { language: Language }) {
       aria-label={t('home.slider.label')}
     >
       <div
+        ref={stage}
         className={styles.stage}
         onPointerDown={event => {
           swipeStart.current = event.clientX
@@ -47,10 +62,11 @@ export function HeroSlider({ language }: { language: Language }) {
           const offset = ((index - active + slides.length + 3) % slides.length) - 3
           const visit = slide === 'visit'
           const title = t(visit ? 'home.visit.title' : 'home.directions.' + slide + '.title')
+          const image = visit ? '/content/home/visit-delegation.webp' : directionMedia[slide].replace(/\.svg$/, '-slide.svg')
           return (
             <div
               key={slide}
-              className={styles.slide}
+              className={visit ? `${styles.slide} ${styles.visitSlide}` : styles.slide}
               data-offset={offset}
               role="group"
               aria-roledescription={t('home.slider.item')}
@@ -59,33 +75,28 @@ export function HeroSlider({ language }: { language: Language }) {
               onClick={() => offset !== 0 && show(index)}
             >
               <img
-                src={(visit ? '/media/home/visit-scheme.svg' : directionMedia[slide]).replace(/\.svg$/, '-slide.svg')}
+                src={image}
                 alt=""
                 width="1280"
                 height="720"
                 draggable={false}
                 fetchPriority={index === 0 ? 'high' : 'low'}
               />
-              {offset === 0 && (
+              {offset === 0 && (visit ? (
+                <VisitBanner language={language} onApply={onVisitApply} />
+              ) : (
                 <div className={styles.overlay}>
                   <div>
-                    <p className={styles.kicker}>{t(visit ? 'home.visit.eyebrow' : 'nav.sectors')}</p>
+                    <p className={styles.kicker}>{t('nav.sectors')}</p>
                     <h2>{title}</h2>
                   </div>
                   <div className={styles.details}>
-                    {visit ? (
-                      <a className={styles.cta} href="#visits">
-                        {t('home.visit.more')}
-                        <span className={styles.arrowDown} aria-hidden="true"><ArrowRightIcon /></span>
-                      </a>
-                    ) : (
-                      <Link className={styles.cta} to={route(language, slide)}>
-                        {t('home.directionMore')} <ArrowRightIcon />
-                      </Link>
-                    )}
+                    <Link className={styles.cta} to={route(language, slide)}>
+                      {t('home.directionMore')} <ArrowRightIcon />
+                    </Link>
                   </div>
                 </div>
-              )}
+              ))}
             </div>
           )
         })}

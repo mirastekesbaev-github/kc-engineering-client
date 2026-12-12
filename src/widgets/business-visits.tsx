@@ -81,9 +81,12 @@ function directionName(t: (key: string) => string, direction: Direction) {
     : t(`home.directions.${direction}.name`)
 }
 
-export function BusinessVisits({ language }: { language: Language }) {
+export function BusinessVisits({ language, open, onOpenChange }: {
+  language: Language
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
   const { t } = useTranslation()
-  const [open, setOpen] = useState(false)
   const titleId = useId()
 
   return (
@@ -99,13 +102,13 @@ export function BusinessVisits({ language }: { language: Language }) {
               <p>{t('home.visit.confirm')}</p>
               <p>{t('home.visit.conditions')}</p>
             </div>
-            <ActionButton onClick={() => setOpen(true)}>
+            <ActionButton onClick={() => onOpenChange(true)}>
               {t('home.visit.applyShort')} <ArrowRightIcon />
             </ActionButton>
           </div>
 
           <div className={styles.programme}>
-            <img src="/media/home/visit-scheme.svg" alt="" width="1280" height="800" loading="lazy" />
+            <img src="/content/home/visit-delegation.webp" alt="" width="1280" height="720" loading="lazy" />
             <h3>{t('home.visit.programmeTitle')}</h3>
             <ol>
               {programme.map(({ key, Icon }) => (
@@ -150,7 +153,7 @@ export function BusinessVisits({ language }: { language: Language }) {
 
       <Modal
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={() => onOpenChange(false)}
         title={t('home.visit.form.title')}
         closeLabel={t('feedback.close')}
       >

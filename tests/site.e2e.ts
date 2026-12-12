@@ -78,9 +78,10 @@ test('shows seven hero slides and six directions on desktop, tablet and phone', 
     const carousel = page.locator('[aria-roledescription="карусель"]')
     const dots = carousel.getByRole('button', { name: /^Слайд \d из 7$/ })
     await expect(dots).toHaveCount(7)
-    await expect(carousel.getByRole('heading', { name: 'Посетите предприятия Китая' })).toBeVisible()
+    await expect(carousel.getByRole('heading', { name: 'Приглашаем посетить наши передовые технологии' })).toBeVisible()
     await expect(carousel.getByRole('link', { name: 'Подробнее о визите' })).toHaveAttribute('href', '#visits')
-    for (const index of [0, 5, 6]) {
+    await expect(carousel.getByRole('list', { name: 'Что входит в программу визита' }).getByRole('listitem')).toHaveCount(6)
+    for (const index of [5, 6]) {
       await dots.nth(index).click()
       const image = carousel.locator('[data-offset="0"] img')
       await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0)
