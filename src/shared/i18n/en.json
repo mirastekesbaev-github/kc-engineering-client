@@ -82,6 +82,20 @@
     "all": "All news",
     "read": "Read article",
     "items": {
+      "ekaterina": {
+        "title": "Ekaterina Ledeneva on Kazakhstan–China cooperation",
+        "summary": "Ekaterina Ledeneva on promoting advanced technologies and strengthening business ties between Kazakhstan and China.",
+        "bio": [
+          "She graduated from Hunan Normal University in China and earned her HSK Level 4 certificate in 2013.",
+          "She brings critical and analytical thinking to international business communication, assessing information objectively and finding practical solutions."
+        ],
+        "body": [
+          "“I support the adoption of advanced technologies, the development of international cooperation, and stronger business ties between Kazakhstan and China. I believe that combining knowledge, innovation, and professional expertise is essential to sustainable development and the success of large-scale projects.”"
+        ],
+        "authorName": "Ekaterina Ledeneva",
+        "authorRole": "Chinese interpreter | International communications specialist",
+        "authorText": "Chinese interpreter | International communications specialist"
+      },
       "partnership": {
         "title": "Strategic partnership is the foundation of long-term growth",
         "summary": "Denis Li, co-founder of KZ–CHINA ENGINEERING, on what cooperation between companies in Kazakhstan and China should look like.",

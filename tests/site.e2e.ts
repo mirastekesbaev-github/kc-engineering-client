@@ -104,7 +104,7 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await page.goto('/ru')
   const news = page.getByRole('region', { name: 'Новости компании' })
   await news.scrollIntoViewIfNeeded()
-  await expect(news.getByRole('article')).toHaveCount(3)
+  await expect(news.getByRole('article')).toHaveCount(4)
   await expect.poll(() => news.locator('img').evaluateAll(
     images => images.every(image => (image as HTMLImageElement).naturalWidth > 0),
   )).toBe(true)
@@ -124,6 +124,12 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await expect(page).toHaveURL('/ru/news/partnership')
   await expect(page.locator('blockquote p')).toHaveCount(7)
   await expect(page.getByRole('complementary').getByRole('heading', { name: 'Ли Денис Валерьевич' })).toBeVisible()
+  await page.goto('/ru/news')
+  await page.getByRole('link', { name: /Леденёва Екатерина/ }).click()
+  await expect(page).toHaveURL('/ru/news/ekaterina')
+  await expect(page.getByRole('article').getByText(/HSK 4 \(2013 год\)/)).toBeVisible()
+  await expect(page.locator('blockquote')).toContainText('Я выступаю за продвижение передовых технологий')
+  await expect(page.getByRole('complementary').locator('img')).toHaveAttribute('src', '/content/news/ekaterina/portrait.jpg')
 })
 
 test('opens and validates the visit application without leaving the page', async ({ page }) => {

@@ -82,6 +82,20 @@
     "all": "全部新闻",
     "read": "阅读新闻",
     "items": {
+      "ekaterina": {
+        "title": "Ekaterina Ledeneva谈哈中合作",
+        "summary": "Ekaterina Ledeneva 谈如何推广先进技术，并加强哈萨克斯坦与中国之间的商务联系。",
+        "bio": [
+          "毕业于中国湖南师范大学（Hunan Normal University），于 2013 年获得 HSK 四级证书。",
+          "她具备批判性思维和分析能力，能够客观评估信息，并在国际商务沟通中找到有效的解决方案。"
+        ],
+        "body": [
+          "“我支持推广先进技术、发展国际合作，并加强哈萨克斯坦与中国之间的商务关系。我相信，将知识、创新与专业经验相结合，是实现可持续发展和成功推进大型项目的基础。”"
+        ],
+        "authorName": "Ekaterina Ledeneva",
+        "authorRole": "中文翻译 | 国际沟通专员",
+        "authorText": "中文翻译 | 国际沟通专员"
+      },
       "partnership": {
         "title": "战略合作是长期发展的基础",
         "summary": "KZ–CHINA ENGINEERING 联合创始人 Denis Li 谈哈萨克斯坦与中国企业应如何开展合作。",

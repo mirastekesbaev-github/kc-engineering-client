@@ -18,12 +18,16 @@ const windFarm = { src: '/content/news/longi/wind-farm.jpg', width: 1080, height
 const tongshengMeeting = { src: '/content/news/tongsheng/handshake.jpg', width: 899, height: 674 }
 const denisLi = { src: '/content/news/partnership/denis-li.jpg', width: 960, height: 1280 }
 
+const ekaterina = { src: '/content/news/ekaterina/portrait.jpg', width: 890, height: 1338 }
+
 // Stories told by a person from the company: the body is their quote, the side card shows them instead of a partner.
 const newsAuthors: Partial<Record<NewsStory, Photo>> = {
+  ekaterina,
   partnership: denisLi,
 }
 
 const newsMedia: Partial<Record<NewsStory, StoryMedia>> = {
+  ekaterina: { cover: ekaterina, photos: [] },
   partnership: { cover: denisLi, photos: [] },
   tongsheng: {
     cover: tongshengMeeting,
@@ -71,7 +75,7 @@ function NewsGrid({ language, heading: Heading }: { language: Language; heading:
           <Link to={newsArticleRoute(language, story)} className={styles.cardLink}>
             {newsMedia[story]?.cover ? (
               <div className={styles.coverPanel}>
-                <img src={newsMedia[story].cover.src} alt="" width={newsMedia[story].cover.width} height={newsMedia[story].cover.height} loading="lazy" />
+                <img className={story === 'ekaterina' ? styles.portrait : undefined} src={newsMedia[story].cover.src} alt="" width={newsMedia[story].cover.width} height={newsMedia[story].cover.height} loading="lazy" />
                 {newsLogos[story] && (
                   <span className={styles.coverLogo}>
                     {story === 'tongsheng' ? (
@@ -135,6 +139,7 @@ export function NewsPage({ language, story }: { language: Language; story?: News
 
   const key = `news.items.${story}`
   const paragraphs = t(`${key}.body`, { returnObjects: true }) as string[]
+  const bio = t(`${key}.bio`, { returnObjects: true, defaultValue: [] }) as string[]
   const facts = t(`${key}.facts`, { returnObjects: true, defaultValue: [] }) as Fact[]
   const captions = t(`${key}.photos`, { returnObjects: true, defaultValue: [] }) as string[]
   const sections = t(`${key}.sections`, { returnObjects: true, defaultValue: [] }) as Section[]
@@ -145,6 +150,9 @@ export function NewsPage({ language, story }: { language: Language; story?: News
     <section className={styles.page}>
       <Container className={styles.storyLayout}>
         <article className={styles.story}>
+          {bio.map((paragraph, index) => (
+            <p key={paragraph} className={index === 0 ? styles.lead : undefined}>{paragraph}</p>
+          ))}
           {author ? (
             <figure className={styles.quote}>
               <blockquote>
@@ -192,7 +200,7 @@ export function NewsPage({ language, story }: { language: Language; story?: News
           {author ? (
             <div className={styles.partnerCard}>
               <p className={styles.eyebrow}>{t('news.author')}</p>
-              <img className={styles.authorPhoto} src={author.src} alt="" width={author.width} height={author.height} />
+              <img className={story === 'ekaterina' ? `${styles.authorPhoto} ${styles.portrait}` : styles.authorPhoto} src={author.src} alt="" width={author.width} height={author.height} />
               <h2>{t(`${key}.authorName`)}</h2>
               <p>{t(`${key}.authorText`)}</p>
             </div>
