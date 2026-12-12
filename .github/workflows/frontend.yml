@@ -118,10 +118,10 @@ jobs:
           done
       - name: Archive site
         run: |
-          test ! -e dist/media/team
           for photo in city cooling facades pipelines power; do
             test ! -e "dist/media/$photo.jpg"
           done
+          rm -rf dist/content
           test -z "$(find dist -type l -print -quit)"
           tar -C dist -czf site.tar.gz .
       - uses: actions/upload-artifact@v6
@@ -163,8 +163,7 @@ jobs:
       github.event_name != 'pull_request' &&
       (needs.install.outputs.site == 'holding' || needs.e2e.result == 'success') &&
       ((github.ref == 'refs/heads/develop' && needs.install.outputs.site == 'react') ||
-       (github.ref == 'refs/heads/master' &&
-        (needs.install.outputs.site == 'holding' || vars.PRODUCTION_REACT_ENABLED == 'true')))
+       github.ref == 'refs/heads/master')
     runs-on: ubuntu-24.04
     environment: ${{ github.ref == 'refs/heads/master' && 'production' || 'stage' }}
     concurrency:

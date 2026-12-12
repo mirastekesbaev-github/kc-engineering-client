@@ -1,0 +1,18 @@
+.menu > div { left: auto; right: 0; min-width: 200px; }
+.menuTrigger {
+  min-height: 48px;
+  padding-inline: 4px;
+  color: var(--navy);
+  font-size: .875rem;
+  font-weight: 650;
+  transition: color .18s;
+}
+.menuTrigger svg:first-child { font-size: 1.125rem; }
+.menuTrigger:hover { color: var(--blue); }
+.option { display: grid; grid-template-columns: 1fr 32px 16px; align-items: center; gap: 12px; }
+.option span { justify-self: center; color: var(--secondary); font-size: .75rem; font-weight: 650; }
+.option svg { grid-column: 3; justify-self: center; color: var(--blue); }
+
+@media (max-width: 370px) {
+  .menuTrigger svg:first-child { display: none; }
+}
