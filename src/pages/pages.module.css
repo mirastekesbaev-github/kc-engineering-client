@@ -344,6 +344,29 @@
   }
 }
 .explainer { padding-block: var(--section); background: var(--white); }
+.residentBenefit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: clamp(12px, 1.5vw, 20px);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--light);
+}
+.residentIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #0a66c214;
+  color: var(--blue);
+  font-size: 1.125rem;
+}
+.residentBenefit h3 { color: var(--navy); font-size: 1.0625rem; line-height: 1.35; }
+.residentBenefit p { margin-top: 4px; color: var(--secondary); font-size: .9375rem; line-height: 1.5; }
 .explainerLayout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; gap: clamp(32px, 5vw, 72px); }
 .scopeTitle { margin-top: 32px; color: var(--navy); font-size: 1.125rem; }
 .scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
