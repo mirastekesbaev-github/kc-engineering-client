@@ -71,7 +71,7 @@ export function VisitBanner({ onApply }: { language: Language; onApply: () => vo
           <span className={styles.titleAccent}>{t('home.visit.banner.titleAccent')}</span>
         </h2>
         <p>{t('home.visit.banner.subtitle')}</p>
-        <span className={styles.plane} aria-hidden="true"><img src="/media/home/visit-plane-jet.webp" alt="" width="760" height="357" /></span>
+        <span className={styles.plane} aria-hidden="true"><img src="/content/home/visit-plane-jet.webp" alt="" width="760" height="357" /></span>
       </div>
 
       <strong className={styles.expenses}>
