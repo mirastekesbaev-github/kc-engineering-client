@@ -200,7 +200,9 @@ export function NewsPage({ language, story }: { language: Language; story?: News
           {author ? (
             <div className={styles.partnerCard}>
               <p className={styles.eyebrow}>{t('news.author')}</p>
-              <img className={story === 'ekaterina' ? `${styles.authorPhoto} ${styles.portrait}` : styles.authorPhoto} src={author.src} alt="" width={author.width} height={author.height} />
+              <div className={styles.authorPhotoFrame}>
+                <img className={story === 'ekaterina' ? `${styles.authorPhoto} ${styles.portrait}` : styles.authorPhoto} src={author.src} alt="" width={author.width} height={author.height} />
+              </div>
               <h2>{t(`${key}.authorName`)}</h2>
               <p>{t(`${key}.authorText`)}</p>
             </div>
