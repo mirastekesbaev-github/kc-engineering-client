@@ -1212,7 +1212,6 @@
       "description": "Something went wrong while loading this page. Reload it or try again a little later."
     },
     "retry": "Try again",
-    "code": "Error {{code}}",
-    "help": "If the error keeps happening, call us:"
+    "code": "Error {{code}}"
   }
 }
