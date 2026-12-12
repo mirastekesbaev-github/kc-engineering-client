@@ -1205,12 +1205,14 @@
     "home": "Back to home",
     "notFound": {
       "title": "Page not found",
-      "description": "Check the address or return to the homepage."
+      "description": "The page may have moved, or there is a typo in the address. Go back to the homepage or pick a section below."
     },
     "error": {
       "title": "Something went wrong",
-      "description": "Try opening this page again."
+      "description": "Something went wrong while loading this page. Reload it or try again a little later."
     },
-    "retry": "Try again"
+    "retry": "Try again",
+    "code": "Error {{code}}",
+    "help": "If the error keeps happening, call us:"
   }
 }

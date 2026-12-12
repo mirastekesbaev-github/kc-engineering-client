@@ -12,6 +12,14 @@ const pages = [
   ['/contacts', 'Контакты'],
 ] as const
 
+// Фото и видео из /content/ живут на сервере, а не в репозитории: в тестах подменяем их заглушкой.
+test.beforeEach(async ({ page }) => {
+  await page.route(/\/content\/.+/, route => route.fulfill({
+    contentType: 'image/svg+xml',
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
+  }))
+})
+
 for (const [section, title] of pages) {
   test(`renders /ru${section} on direct navigation`, async ({ page }) => {
     const errors: string[] = []

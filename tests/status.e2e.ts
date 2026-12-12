@@ -1,16 +1,16 @@
 import { expect, test } from '@playwright/test'
 
 test('keeps the requested URL and offers a localized way home on an unknown page', async ({ page }) => {
-  for (const [path, heading, home] of [
-    ['/en/missing/nested?source=test', 'Page not found', '/en'],
-    ['/kk/missing', 'Бет табылмады', '/kk'],
-    ['/zh/missing', '页面未找到', '/zh'],
-    ['/missing', 'Страница не найдена', '/ru'],
+  for (const [path, heading, home, homeText] of [
+    ['/en/missing/nested?source=test', 'Page not found', '/en', 'Back to home'],
+    ['/kk/missing', 'Бет табылмады', '/kk', 'Басты бетке'],
+    ['/zh/missing', '页面未找到', '/zh', '返回首页'],
+    ['/missing', 'Страница не найдена', '/ru', 'На главную'],
   ]) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
     await expect(page).toHaveURL(url => url.pathname + url.search === path)
-    await page.getByRole('main').getByRole('link').click()
+    await page.getByRole('main').getByRole('link', { name: homeText, exact: true }).click()
     await expect(page).toHaveURL(url => url.pathname === home)
   }
 })

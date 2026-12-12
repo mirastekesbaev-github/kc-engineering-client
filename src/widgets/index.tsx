@@ -23,7 +23,7 @@ export { BlueprintBackdrop } from './blueprint-backdrop'
 export { Consultation } from './consultation'
 export { HeroSlider } from './hero-slider'
 
-type NavigationProps = { language: Language; section: Section }
+type NavigationProps = { language: Language; section?: Section }
 
 export function Header({ language, section }: NavigationProps) {
   const { t } = useTranslation()

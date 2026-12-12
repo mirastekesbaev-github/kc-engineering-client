@@ -1,10 +1,10 @@
 import { NavLink, useLocation, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { languages, languageNames, languageLabels, newsArticleRoute, newsStories, route, type Language, type Section } from '../../shared/site'
+import { languages, languageNames, languageLabels, newsArticleRoute, newsStories, pathLanguage, route, type Language, type Section } from '../../shared/site'
 import { CheckIcon, Dropdown, GlobeIcon } from '../../shared/ui'
 import styles from './language.module.css'
 
-export function LanguageMenu({ language, section }: { language: Language; section: Section }) {
+export function LanguageMenu({ language, section }: { language: Language; section?: Section }) {
   const { t } = useTranslation()
 
   return (
@@ -19,15 +19,15 @@ export function LanguageMenu({ language, section }: { language: Language; sectio
   )
 }
 
-export function LanguageOptions({ section }: { section: Section }) {
-  const { hash, search } = useLocation()
+export function LanguageOptions({ section }: { section?: Section }) {
+  const { pathname, hash, search } = useLocation()
   const { article } = useParams()
   const story = newsStories.find(name => name === article)
 
   return languages.map(option => (
     <NavLink
       key={option}
-      to={{ pathname: story ? newsArticleRoute(option, story) : route(option, section), hash, search }}
+      to={{ pathname: story ? newsArticleRoute(option, story) : section ? route(option, section) : samePath(pathname, option), hash, search }}
       end
       lang={option}
       hrefLang={option}
@@ -42,4 +42,11 @@ export function LanguageOptions({ section }: { section: Section }) {
       )}
     </NavLink>
   ))
+}
+
+// Без раздела (страница 404) оставляем тот же адрес, меняя только языковой префикс.
+function samePath(pathname: string, language: Language) {
+  const [, ...parts] = pathname.split('/')
+  const tail = (pathLanguage(pathname) ? parts.slice(1) : parts).filter(Boolean)
+  return ['', language, ...tail].join('/')
 }

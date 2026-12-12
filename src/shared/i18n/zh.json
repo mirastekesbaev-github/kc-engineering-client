@@ -1205,12 +1205,14 @@
     "home": "返回首页",
     "notFound": {
       "title": "页面未找到",
-      "description": "请检查网址或返回首页。"
+      "description": "该页面可能已移动，或网址有误。请返回首页或选择以下栏目。"
     },
     "error": {
       "title": "页面出现错误",
-      "description": "请尝试重新打开此页面。"
+      "description": "页面加载时出现错误。请刷新页面或稍后再试。"
     },
-    "retry": "重试"
+    "retry": "重试",
+    "code": "错误 {{code}}",
+    "help": "如果问题持续出现，请致电："
   }
 }
