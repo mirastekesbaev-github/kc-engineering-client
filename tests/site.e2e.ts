@@ -19,7 +19,7 @@ for (const [section, title] of pages) {
     page.on('console', message => {
       if (message.type() === 'error') errors.push(message.text())
     })
-    await page.route(/\/media\/(?:team\/[^/]+|(?:city|cooling|facades|pipelines|power)\.jpg)$/, route => route.fulfill({
+    await page.route(/\/(?:content\/.+|media\/(?:city|cooling|facades|pipelines|power)\.jpg)$/, route => route.fulfill({
       contentType: 'image/svg+xml',
       body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
     }))
@@ -116,7 +116,7 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await expect(page).toHaveURL('/en/news/tongsheng')
   await page.goto('/ru/projects')
   await expect(page).toHaveURL('/ru/news')
-  await page.getByRole('link', { name: /Деловая встреча с представителем LONGi/ }).click()
+  await page.getByRole('link', { name: /Деловая поездка в Китай: встреча с LONGi/ }).click()
   await expect(page).toHaveURL('/ru/news/longi')
 })
 

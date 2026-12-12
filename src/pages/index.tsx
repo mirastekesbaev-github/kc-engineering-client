@@ -380,7 +380,7 @@ export function AboutPage({ language }: { language: Language }) {
           <div className={styles.team}>
             {team.map(person => (
               <Card key={person} className={styles.person}>
-                <img className={styles.photo} src={`/media/team/${person}.jpg`} alt="" width="184" height="184" loading="lazy" />
+                <img className={styles.photo} src={`/content/team/${person}.jpg`} alt="" width="184" height="184" loading="lazy" />
                 <p className={styles.role}>{t(`about.team.${person}.role`)}</p>
                 <h3>{t(`about.team.${person}.name`)}</h3>
                 <p>{t(`about.team.${person}.description`)}</p>

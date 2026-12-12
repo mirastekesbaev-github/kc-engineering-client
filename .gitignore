@@ -5,6 +5,7 @@ test-results/
 /.idea/
 *.tsbuildinfo
 /deploy/stage-auth/
+/public/content/
 .env
 .env.*
 /public/media/city.jpg

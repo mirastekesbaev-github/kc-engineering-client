@@ -121,6 +121,7 @@ jobs:
           for photo in city cooling facades pipelines power; do
             test ! -e "dist/media/$photo.jpg"
           done
+          rm -rf dist/content
           test -z "$(find dist -type l -print -quit)"
           tar -C dist -czf site.tar.gz .
       - uses: actions/upload-artifact@v6

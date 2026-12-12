@@ -40,11 +40,13 @@ export const directionPages: Partial<Record<Direction, DirectionPage>> = {
       { key: 'design', Icon: LayersIcon },
       { key: 'supply', Icon: FactoryIcon },
       { key: 'build', Icon: ShieldCheckIcon },
+      { key: 'solar', Icon: SunIcon },
     ],
     selects: [
-      { name: 'object', options: ['unknown', 'substation', 'overhead', 'cable', 'distribution', 'other'] },
+      { name: 'object', options: ['unknown', 'substation', 'overhead', 'cable', 'distribution', 'solar', 'other'] },
       { name: 'voltage', options: ['unknown', 'low', 'medium', 'high', 'extra'] },
     ],
+    partner: { logo: '/media/news/longi.svg', name: 'LONGi', article: 'longi' },
   },
   facades: {
     prefix: 'facade',

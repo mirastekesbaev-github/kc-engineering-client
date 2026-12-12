@@ -89,17 +89,93 @@
           "The agreement was signed with Tongsheng Environmental Technology (Hebei) Co., Ltd. (通盛环境科技（河北）有限公司). It covers the repair and modernisation of water supply and wastewater networks.",
           "The parties plan to introduce robotic inspections, CIPP and UV-CIPP rehabilitation, and training for local specialists.",
           "The cooperation aims to shorten repair times and improve the reliability of Kazakhstan’s municipal infrastructure."
+        ],
+        "partnerName": "Tongsheng Environmental Technology",
+        "partnerText": "A Chinese technology company: trenchless pipeline repair, CIPP and UV-CIPP technology, robotic diagnostics.",
+        "sections": [
+          {
+            "title": "What trenchless rehabilitation is",
+            "text": [
+              "CIPP technology restores a pipeline from the inside without digging up roads and pavements. A liner soaked in polymer resin is pulled into the old pipe and cured with hot water, steam or, in the case of UV-CIPP, ultraviolet light. A new strong pipe forms inside.",
+              "The work is done through existing manholes, so there is no need to close streets or restore asphalt and landscaping."
+            ]
+          },
+          {
+            "title": "Why it matters for Kazakhstan",
+            "text": [
+              "A significant share of water supply and sewer networks in the country’s cities has reached the end of its service life. Traditional open-cut replacement takes a lot of time and money and causes inconvenience for residents.",
+              "Trenchless technology allows networks to be repaired faster and with lower costs for restoring the urban environment."
+            ]
+          },
+          {
+            "title": "The partners’ roles",
+            "text": [
+              "Tongsheng provides technology, equipment and experience from projects in China. KCENGINEERING is responsible for network surveys, design, adapting solutions to Kazakhstan’s standards and carrying out the work on site.",
+              "If your site needs pipeline repair, leave a request and we will run diagnostics and propose a suitable technology."
+            ]
+          }
         ]
       },
       "longi": {
-        "title": "Business meeting with a LONGi representative",
-        "summary": "The parties discussed opportunities in energy and local manufacturing in Kazakhstan.",
+        "title": "Business trip to China: meeting with LONGi",
+        "summary": "The KCENGINEERING team held talks with LONGi on solar and wind energy projects for Kazakhstan.",
         "body": [
-          "A representative of LONGi Green Energy made a business visit to Kazakhstan. The meeting covered potential joint projects in solar and wind energy.",
-          "The parties also discussed local manufacturing and investment opportunities in Kazakhstan."
+          "The KCENGINEERING team travelled to China on a business trip and met with representatives of LONGi Green Energy. The talks covered possible joint solar and wind energy projects in Kazakhstan.",
+          "The parties also discussed localising production and investment in Kazakhstan."
+        ],
+        "partnerName": "LONGi Green Energy (隆基绿能)",
+        "partnerText": "One of the world leaders in photovoltaics and a developer of monocrystalline silicon and BC solar cell technology.",
+        "facts": [
+          {
+            "value": "#1",
+            "text": "worldwide in monocrystalline silicon wafer shipments"
+          },
+          {
+            "value": "Top 2",
+            "text": "among global solar panel suppliers"
+          },
+          {
+            "value": "160+",
+            "text": "countries of presence"
+          }
+        ],
+        "photos": [
+          "Meeting a LONGi representative",
+          "Business meeting with partners"
+        ],
+        "videoCaption": "Video from the business trip to China",
+        "sections": [
+          {
+            "title": "Purpose of the trip",
+            "text": [
+              "The main topic of the talks was joint projects in solar and wind energy. Kazakhstan has strong renewable energy potential: open steppe land, high solar irradiation in the south of the country and steady winds in many regions.",
+              "The parties also discussed localising production and investment. For clients in Kazakhstan this means shorter equipment lead times and the option of local service."
+            ]
+          },
+          {
+            "title": "Why LONGi",
+            "text": [
+              "LONGi Green Energy is one of the largest manufacturers in global solar energy. The company develops monocrystalline silicon and BC solar cell technology and also produces energy storage systems and equipment for green hydrogen production.",
+              "For KCENGINEERING, working with such a manufacturer means access to proven equipment for solar power plants and energy systems without unnecessary intermediaries."
+            ]
+          },
+          {
+            "title": "What it means for clients",
+            "text": [
+              "We select equipment for the needs of each site, estimate the cost and support the project from the site survey to installation and service. If you are planning a solar or hybrid power plant, leave a request and we will prepare a preliminary assessment."
+            ]
+          }
         ]
       }
-    }
+    },
+    "partner": "Partner",
+    "about": "About the partner",
+    "photos": "Photos",
+    "video": "Video",
+    "ctaTitle": "Have a similar task?",
+    "ctaText": "Tell us about your project and we will find the technology and a partner in China.",
+    "ctaButton": "Leave a request",
+    "media": "Photos and video"
   },
   "upcoming": {
     "description": "This section is coming soon."
@@ -629,6 +705,11 @@
           "title": "Construction and commissioning",
           "text": "We build overhead and cable lines, install substations, run the tests and hand the facility over for operation.",
           "fit": "Turnkey lines and substations"
+        },
+        "solar": {
+          "title": "Solar generation and storage",
+          "text": "We select and supply solar panels and energy storage systems from Chinese manufacturers, design the grid connection and carry out installation.",
+          "fit": "Solar and hybrid power plants, backup power for facilities"
         }
       }
     },
@@ -679,6 +760,7 @@
           "overhead": "Overhead line",
           "cable": "Cable line",
           "distribution": "Distribution network",
+          "solar": "Solar power plant or storage",
           "other": "Other"
         },
         "voltage": "Voltage class",
@@ -696,6 +778,12 @@
         "submit": "Request an assessment",
         "note": "The assessment is preliminary and is not a commercial offer. The exact cost is determined after reviewing the documentation and surveying the facility."
       }
+    },
+    "partner": {
+      "eyebrow": "Technology partner",
+      "title": "LONGi Green Energy",
+      "text": "The KCENGINEERING team held talks in China with LONGi, one of the world leaders in solar energy. The parties discussed joint solar and wind energy projects in Kazakhstan.",
+      "link": "Read the news"
     }
   },
   "facade": {
