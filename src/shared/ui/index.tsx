@@ -345,7 +345,9 @@ export function SelectField({
             role="option"
             aria-selected={index === selected}
             data-active={open && index === active}
-            onPointerEnter={() => setActive(index)}
+            onPointerMove={event => {
+              if (event.pointerType !== 'touch') setActive(index)
+            }}
             onPointerDown={event => event.preventDefault()}
             onClick={() => choose(index)}
           >
