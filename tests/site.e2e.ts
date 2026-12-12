@@ -380,13 +380,19 @@ test('animates the callback dialog through opening and closing', async ({ page }
   await expect(close).toHaveCSS('background-color', 'rgb(220, 234, 246)')
 
   const closedWithContent = await dialog.evaluate(element => new Promise(resolve => {
-    element.addEventListener('animationstart', event => {
-      if (event instanceof AnimationEvent && event.target === element && !event.pseudoElement && element.getAttribute('data-closing') === 'true') {
-        resolve(element.hasAttribute('open') && Boolean(element.querySelector('h2')))
-      }
+    const observer = new MutationObserver(() => {
+      if (element.getAttribute('data-closing') !== 'true') return
+      const animation = getComputedStyle(element).animationName
+      observer.disconnect()
+      clearTimeout(timeout)
+      resolve(element.hasAttribute('open') && Boolean(element.querySelector('h2')) && animation.includes('modal-out'))
     })
+    const timeout = setTimeout(() => {
+      observer.disconnect()
+      resolve(false)
+    }, 1000)
+    observer.observe(element, { attributes: true, attributeFilter: ['data-closing'] })
     element.querySelector('button')?.click()
-    setTimeout(() => resolve(false), 1000)
   }))
   expect(closedWithContent).toBe(true)
   await expect(dialog).toBeHidden()
