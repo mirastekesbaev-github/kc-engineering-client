@@ -1,6 +1,7 @@
 .banner {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding: clamp(12px, 2vw, 22px);
   background: linear-gradient(180deg, #061a36de, #091b3666 22%, #061a36b8 40%, #071b36 70%);
@@ -135,7 +136,7 @@
 .expenseIcon {
   flex: none;
   color: #ffd64f;
-  font-size: 3.4em;
+  font-size: min(3.4em, 11cqi);
   stroke-width: 2.3;
   filter: drop-shadow(0 2px 0 #5a0006) drop-shadow(0 0 6px #ffb3008c);
 }
@@ -154,7 +155,7 @@
   box-shadow: 0 0 12px #ffab3d70;
   transform: skewX(-8deg);
 }
-.expenseText { position: relative; display: grid; flex: 0 1 auto; justify-items: center; gap: .12em; text-align: center; }
+.expenseText { position: relative; display: grid; flex: 0 1 auto; min-width: 0; justify-items: center; gap: .12em; text-align: center; }
 .expenseLead { width: 0; min-width: 100%; text-wrap: balance; text-shadow: 0 2px 0 #5a0006, 0 3px 8px #0000008c; }
 .expenseAccent {
   padding-inline: .1em;
@@ -163,9 +164,10 @@
     linear-gradient(180deg, #fffbd0 0%, #ffe36b 38%, #ffc414 62%, #f09400 100%);
   background-clip: text;
   color: transparent;
-  font-size: 1.55em;
+  font-size: min(1.55em, 4.7cqi);
   font-weight: 900;
   letter-spacing: .01em;
+  white-space: nowrap;
   filter: drop-shadow(0 2px 0 #4f0005) drop-shadow(0 0 8px #ffb3006b);
 }
 .expenseStar {
@@ -243,11 +245,25 @@
 }
 .apply:hover { background: #ffe19b; }
 .apply svg { flex: none; font-size: 1.1rem; }
-.apply span { white-space: pre-line; }
+.apply span { white-space: nowrap; }
+.apply { justify-self: end; }
 @container (max-width: 515px) {
   .itinerary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .itinerary li:nth-child(3n) { border: none; }
   .footer { grid-template-columns: 1fr; }
+  .apply { justify-self: stretch; }
+}
+@media (max-width: 467.98px) {
+  .expenses { margin-inline-start: 0; }
+  .itinerary { display: none; }
+  .plane { width: clamp(115px, 44cqi, 265px); }
+  /* the headline always stays on two lines: each half keeps to one line and the size follows the banner width */
+  .intro h2 { font-size: 6.3cqi; letter-spacing: -.035em; white-space: nowrap; }
+  .intro h2:lang(kk) { font-size: 5.95cqi; }
+  .expenseLead { font-size: .82em; }
+  .summary { font-size: .6875rem; line-height: 1.28; }
+  .apply { gap: 10px; padding-inline: 16px; font-size: .9375rem; }
+  .apply svg { font-size: 1.25rem; }
 }
 .plane { position: relative; }
 .apply { position: relative; z-index: 2; overflow: hidden; pointer-events: auto; }

@@ -1,0 +1,28 @@
+.media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--navy);
+  container-type: inline-size;
+}
+.media img { width: 100%; height: auto; object-position: center top; }
+.caption {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  gap: 2px;
+  padding: clamp(6px, 3.6cqi, 14px);
+  background: linear-gradient(#06172d9c, transparent);
+  color: white;
+  line-height: 1.15;
+  text-shadow: 0 1px 5px #051026;
+  overflow-wrap: break-word;
+}
+.caption strong { font-size: clamp(.75rem, 7cqi, .95rem); font-weight: 800; }
+.caption > span { font-size: clamp(.625rem, 5cqi, .8rem); }
+.caption .technology { color: #ffda78; font-weight: 750; letter-spacing: .035em; }
+.mini .caption { gap: 1px; padding: clamp(5px, 3.3cqi, 10px); }
+.medium .caption { padding-inline-end: 50px; }
+.medium .caption strong { font-size: clamp(1.1rem, 6.1cqi, 1.75rem); }
+.medium .caption > span { font-size: clamp(.75rem, 3.9cqi, 1rem); }

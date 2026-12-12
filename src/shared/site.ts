@@ -13,22 +13,21 @@ export const languageLabels = { ru: 'RU', kk: 'KZ', en: 'EN', zh: '中文' }
 
 export const sectors = ['pipelines', 'power', 'facades', 'cooling'] as const
 export type Sector = typeof sectors[number]
-export const directions = [...sectors, 'cables', 'chemicals'] as const
+export const directions = [...sectors, 'cables'] as const
 export type Direction = typeof directions[number]
 export const directionTitleKey = (direction: Direction) =>
-  direction === 'cables' || direction === 'chemicals'
+  direction === 'cables'
     ? `home.directions.${direction}.title`
     : `sectors.${direction}.title`
 export const directionMedia: Record<Direction, string> = {
-  pipelines: '/media/pipelines/cipp-scheme.svg',
-  power: '/media/power/grid-scheme.svg',
-  facades: '/media/facades/facade-scheme.svg',
-  cooling: '/media/cooling/climate-scheme.svg',
-  cables: '/media/cables/cable-scheme.svg',
-  chemicals: '/media/chemicals/industry-scheme.svg',
+  pipelines: '/content/pipelines/cipp-mini.webp',
+  power: '/content/power/grid-mini.webp',
+  facades: '/content/facades/facade-mini.webp',
+  cooling: '/content/cooling/climate-mini.webp',
+  cables: '/content/cables/cable-mini.webp',
 }
 export const pages = ['products', 'news', 'contacts', 'about'] as const
-export const newsStories = ['tongsheng', 'longi'] as const
+export const newsStories = ['partnership', 'tongsheng', 'longi'] as const
 export type NewsStory = typeof newsStories[number]
 export type Page = typeof pages[number]
 export type Section = Direction | Page | 'home'

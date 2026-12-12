@@ -1,18 +1,18 @@
-import { useId, useState, type ComponentType, type FormEvent } from 'react'
+import { useEffect, useId, useState, type ComponentType, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Calculator } from '../features/calculators'
 import { usePhoneField } from '../features/contacts/use-phone-field'
 import { newsArticleRoute, sectors, type Direction, type Language, type NewsStory, type Sector } from '../shared/site'
 import {
-  ArrowRightIcon, CameraIcon, Card, CheckIcon, Container, FactoryIcon, FlameIcon, LayersIcon, LightbulbIcon, PrimaryButton, RouteIcon, SelectField,
+  ArrowRightIcon, CameraIcon, Card, CheckIcon, ChevronRightIcon, Container, FactoryIcon, FlameIcon, LayersIcon, LightbulbIcon, PrimaryButton, RouteIcon, SelectField,
   ShieldCheckIcon, SunIcon, TextArea, TextField,
 } from '../shared/ui'
 import styles from './direction.module.css'
 
 type DirectionPage = {
   prefix: string
-  image: string
+  images: readonly string[]
   technologies: readonly { key: string; Icon: ComponentType }[]
   selects: readonly { name: string; options: readonly string[] }[]
   partner?: { logo: string; name: string; article: NewsStory }
@@ -21,7 +21,7 @@ type DirectionPage = {
 export const directionPages: Partial<Record<Direction, DirectionPage>> = {
   pipelines: {
     prefix: 'pipeline',
-    image: '/media/pipelines/cipp-scheme.svg',
+    images: ['/content/pipelines/cipp-infographic.webp', '/content/pipelines/cipp-social.webp'],
     technologies: [
       { key: 'diagnostics', Icon: CameraIcon },
       { key: 'cipp', Icon: FlameIcon },
@@ -35,7 +35,7 @@ export const directionPages: Partial<Record<Direction, DirectionPage>> = {
   },
   power: {
     prefix: 'power',
-    image: '/media/power/grid-scheme.svg',
+    images: ['/content/power/grid-infographic.webp'],
     technologies: [
       { key: 'design', Icon: LayersIcon },
       { key: 'supply', Icon: FactoryIcon },
@@ -50,7 +50,7 @@ export const directionPages: Partial<Record<Direction, DirectionPage>> = {
   },
   facades: {
     prefix: 'facade',
-    image: '/media/facades/facade-scheme.svg',
+    images: ['/content/facades/facade-infographic.webp'],
     technologies: [
       { key: 'survey', Icon: LightbulbIcon },
       { key: 'panels', Icon: FactoryIcon },
@@ -63,7 +63,7 @@ export const directionPages: Partial<Record<Direction, DirectionPage>> = {
   },
   cooling: {
     prefix: 'cooling',
-    image: '/media/cooling/climate-scheme.svg',
+    images: ['/content/cooling/climate-infographic.webp'],
     technologies: [
       { key: 'split', Icon: SunIcon },
       { key: 'vrf', Icon: LayersIcon },
@@ -76,7 +76,7 @@ export const directionPages: Partial<Record<Direction, DirectionPage>> = {
   },
   cables: {
     prefix: 'cables',
-    image: '/media/cables/cable-scheme.svg',
+    images: ['/content/cables/cable-infographic.webp'],
     technologies: [
       { key: 'selection', Icon: LayersIcon },
       { key: 'production', Icon: FactoryIcon },
@@ -85,19 +85,6 @@ export const directionPages: Partial<Record<Direction, DirectionPage>> = {
     selects: [
       { name: 'cable', options: ['unknown', 'power', 'control', 'overhead', 'telecom', 'other'] },
       { name: 'request', options: ['unknown', 'supply', 'selection', 'production'] },
-    ],
-  },
-  chemicals: {
-    prefix: 'chemicals',
-    image: '/media/chemicals/industry-scheme.svg',
-    technologies: [
-      { key: 'audit', Icon: LightbulbIcon },
-      { key: 'materials', Icon: FlameIcon },
-      { key: 'equipment', Icon: FactoryIcon },
-    ],
-    selects: [
-      { name: 'industry', options: ['unknown', 'mining', 'energy', 'oil', 'food', 'utilities', 'other'] },
-      { name: 'request', options: ['unknown', 'audit', 'materials', 'equipment'] },
     ],
   },
 }
@@ -158,6 +145,55 @@ function Stages({ page }: { page: DirectionPage }) {
             </li>
           ))}
         </ol>
+      </Container>
+    </section>
+  )
+}
+
+type Highlights = {
+  eyebrow: string
+  title: string
+  description: string
+  benefits: { value?: string; title: string; text: string }[]
+  groups: { title: string; items: string[] }[]
+}
+
+function Highlights({ page }: { page: DirectionPage }) {
+  const { t } = useTranslation()
+  const titleId = useId()
+  const content = t(`${page.prefix}.highlights`, { returnObjects: true }) as Highlights | string
+  if (typeof content === 'string') return null
+  return (
+    <section className={styles.highlights} aria-labelledby={titleId}>
+      <Container>
+        <div className={styles.heading}>
+          <p className={styles.eyebrow}>{content.eyebrow}</p>
+          <h2 id={titleId}>{content.title}</h2>
+          <p>{content.description}</p>
+        </div>
+        <ul className={styles.benefitGrid}>
+          {content.benefits.map(benefit => (
+            <li key={benefit.title}>
+              <Card className={styles.benefit}>
+                {benefit.value && <strong className={styles.benefitValue}>{benefit.value}</strong>}
+                <h3>{benefit.title}</h3>
+                <p>{benefit.text}</p>
+              </Card>
+            </li>
+          ))}
+        </ul>
+        <div className={styles.highlightGroups}>
+          {content.groups.map(group => (
+            <div key={group.title}>
+              <h3>{group.title}</h3>
+              <ul className={styles.checkList}>
+                {group.items.map(item => (
+                  <li key={item}><CheckIcon />{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </Container>
     </section>
   )
@@ -291,8 +327,77 @@ function Assessment({ page }: { page: DirectionPage }) {
   )
 }
 
+const slideDuration = 5000
+
 export function DirectionHeroImage({ page }: { page: DirectionPage }) {
-  return <img className={styles.heroImage} src={page.image} alt="" width="1280" height="800" fetchPriority="high" />
+  const { t } = useTranslation()
+  const { images } = page
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (images.length < 2 || paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = setTimeout(() => setActive(index => (index + 1) % images.length), slideDuration)
+    return () => clearTimeout(timer)
+  }, [active, images.length, paused])
+
+  if (images.length === 1) return <img className={styles.heroImage} src={images[0]} alt="" width="1254" height="1254" fetchPriority="high" />
+
+  return (
+    <div
+      role="region"
+      className={styles.gallery}
+      aria-roledescription={t('gallery.carousel')}
+      aria-label={t('gallery.label')}
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className={styles.galleryStage}>
+        {images.map((image, index) => (
+          <img
+            key={image}
+            className={styles.heroImage}
+            src={image}
+            alt=""
+            width="1254"
+            height="1254"
+            aria-hidden={index !== active}
+            data-active={index === active}
+            fetchPriority={index === 0 ? 'high' : 'low'}
+          />
+        ))}
+        <button
+          className={`${styles.galleryArrow} ${styles.galleryPrevious}`}
+          type="button"
+          aria-label={t('gallery.previous')}
+          onClick={() => setActive(index => (index + images.length - 1) % images.length)}
+        >
+          <ChevronRightIcon />
+        </button>
+        <button
+          className={`${styles.galleryArrow} ${styles.galleryNext}`}
+          type="button"
+          aria-label={t('gallery.next')}
+          onClick={() => setActive(index => (index + 1) % images.length)}
+        >
+          <ChevronRightIcon />
+        </button>
+      </div>
+      <div className={styles.galleryDots}>
+        {images.map((image, index) => (
+          <button
+            key={image}
+            type="button"
+            aria-label={t('gallery.slide', { number: index + 1, total: images.length })}
+            aria-current={index === active}
+            onClick={() => setActive(index)}
+          />
+        ))}
+      </div>
+    </div>
+  )
 }
 
 export function DirectionSections({ direction, page, language }: { direction: Direction; page: DirectionPage; language: Language }) {
@@ -300,6 +405,7 @@ export function DirectionSections({ direction, page, language }: { direction: Di
     <>
       <Technologies page={page} />
       <Stages page={page} />
+      <Highlights page={page} />
       <Partner page={page} language={language} />
       {isSector(direction) && <Calculator sector={direction} language={language} />}
       <Assessment page={page} />

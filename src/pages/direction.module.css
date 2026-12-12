@@ -76,6 +76,34 @@
 .stageList h3 { color: var(--navy); font-size: 1.0625rem; line-height: 1.25; }
 .stageList p { color: var(--secondary); font-size: .9375rem; line-height: 1.5; }
 
+.highlights { padding-block: var(--section); background: var(--light); }
+.highlights + .partner { padding-top: var(--section); }
+.benefitGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.benefitGrid > li { display: grid; }
+.benefit {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: clamp(18px, 2vw, 24px);
+  border: 1px solid #ffffffb3;
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 22px #0d22360f;
+}
+.benefitValue { color: var(--blue); font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 800; line-height: 1.05; }
+.benefit h3 { color: var(--navy); font-size: 1.0625rem; line-height: 1.25; }
+.benefit p { color: var(--secondary); font-size: .9375rem; line-height: 1.5; }
+.highlightGroups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; margin-top: clamp(28px, 3.5vw, 44px); }
+.highlightGroups h3 { margin-bottom: 14px; color: var(--navy); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.2; }
+.checkList { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.checkList li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; color: var(--navy); font-size: .9375rem; line-height: 1.45; }
+.checkList svg { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: #1a9e5a1f; color: #1a9e5a; stroke-width: 3; }
+
 .partner { padding-block: 0 var(--section); background: var(--white); }
 .partnerCard {
   display: grid;
@@ -150,9 +178,81 @@
   .technologyGrid { grid-template-columns: 1fr; }
   .stageList { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
 }
+@media (max-width: 1000px) {
+  .benefitGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 575px) {
+  .benefitGrid, .highlightGroups { grid-template-columns: 1fr; }
   .stageList, .form { grid-template-columns: 1fr; }
   .partnerCard { grid-template-columns: 1fr; justify-items: start; }
 }
 
-.heroImage { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 800; object-fit: contain; border-radius: var(--radius); }
+.heroImage { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+.gallery { min-width: 0; }
+/* on desktop the square image is only as tall as the screen allows, so the hero fits in one window */
+@media (min-width: 1001px) {
+  .heroImage, .gallery {
+    --fit: calc(100svh - var(--header) - 2 * clamp(34px, 4.6vw, 68px));
+    justify-self: end;
+    width: min(100%, var(--fit));
+  }
+  .gallery { width: min(100%, calc(var(--fit) - 40px)); }
+  .gallery .heroImage { width: 100%; }
+}
+.galleryStage { position: relative; display: grid; }
+.galleryStage > img { grid-area: 1 / 1; opacity: 0; transition: opacity .8s ease-in-out; }
+.galleryStage > img[data-active='true'] { opacity: 1; }
+.galleryArrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  translate: 0 -50%;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #0d2236e6;
+  color: white;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.galleryArrow svg { width: 22px; height: 22px; }
+.galleryPrevious { left: 8px; }
+.galleryPrevious svg { transform: rotate(180deg); }
+.galleryNext { right: 8px; }
+.galleryArrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (hover: hover) {
+  .galleryArrow:hover { background: var(--navy); border-color: var(--gold); color: var(--gold); }
+}
+@media (min-width: 1001px) {
+  .galleryPrevious { left: auto; right: calc(100% + 4px); }
+  .galleryNext { right: auto; left: calc(100% + 4px); }
+}
+.galleryDots { display: flex; justify-content: center; margin-top: 10px; }
+.galleryDots button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.galleryDots button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ffffff59;
+  transition: width .3s, background-color .3s;
+}
+.galleryDots button:hover::before { background: #ffffffa6; }
+.galleryDots button[aria-current='true']::before { width: 20px; background: var(--gold); }
+.galleryDots button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) {
+  .galleryStage > img, .galleryArrow, .galleryDots button::before { transition: none; }
+}

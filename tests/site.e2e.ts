@@ -70,26 +70,18 @@ test('opens a sector from the catalog and changes language while keeping the sec
   }
 })
 
-test('shows seven hero slides and six directions on desktop, tablet and phone', async ({ page }) => {
+test('shows the visit banner and five directions on desktop, tablet and phone', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const [width, columns] of [[1440, 3], [834, 2], [390, 1]]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/ru')
-    const carousel = page.locator('[aria-roledescription="карусель"]')
-    const dots = carousel.getByRole('button', { name: /^Слайд \d из 7$/ })
-    await expect(dots).toHaveCount(7)
-    await expect(carousel.getByRole('heading', { name: 'Приглашаем посетить наши передовые технологии' })).toBeVisible()
-    await expect(carousel.getByRole('link', { name: 'Подробнее о визите' })).toHaveAttribute('href', '#visits')
-    await expect(carousel.getByRole('list', { name: 'Что входит в программу визита' }).getByRole('listitem')).toHaveCount(6)
-    for (const index of [5, 6]) {
-      await dots.nth(index).click()
-      const image = carousel.locator('[data-offset="0"] img')
-      await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0)
-      const box = await image.boundingBox()
-      expect(box && box.width / box.height).toBeCloseTo(16 / 13, 2)
-    }
+    const visit = page.getByRole('region', { name: 'Посетите предприятия Китая' })
+    await expect(visit.getByRole('heading', { name: 'Приглашаем посетить наши передовые технологии' })).toBeVisible()
+    await expect(visit.getByRole('link', { name: 'Подробнее о визите' })).toHaveAttribute('href', '#visits')
+    await expect(visit.getByRole('list', { name: 'Что входит в программу визита' }).getByRole('listitem')).toHaveCount(width < 468 ? 0 : 6)
+    await expect(page.getByRole('button', { name: /слайд/i })).toHaveCount(0)
     const cards = page.locator('#sectors').getByRole('article')
-    await expect(cards).toHaveCount(6)
+    await expect(cards).toHaveCount(5)
     await cards.last().scrollIntoViewIfNeeded()
     await expect.poll(() => cards.locator('img').evaluateAll(
       images => images.every(image => (image as HTMLImageElement).naturalWidth > 0),
@@ -98,12 +90,12 @@ test('shows seven hero slides and six directions on desktop, tablet and phone', 
       node.getBoundingClientRect().top === nodes[0].getBoundingClientRect().top,
     ).length)
     expect(firstRow).toBe(columns)
-    await carousel.getByRole('link', { name: 'Подробнее' }).click()
-    await expect(page).toHaveURL('/ru/chemicals')
-    await expect(page.getByRole('heading', { level: 1, name: 'Промышленность и химические решения' })).toBeVisible()
-    await page.getByRole('main').getByRole('link', { name: 'Направления' }).click()
-    await page.locator('#sectors').getByRole('link', { name: /Производство кабелей/ }).click()
+    await cards.last().getByRole('link').click()
     await expect(page).toHaveURL('/ru/cables')
+    await expect(page.getByRole('heading', { level: 1, name: 'Производство кабелей в Казахстане' })).toBeVisible()
+    await page.getByRole('main').getByRole('link', { name: 'Направления' }).click()
+    await page.locator('#sectors').getByRole('link', { name: /Климат/ }).click()
+    await expect(page).toHaveURL('/ru/cooling')
   }
 })
 
@@ -112,7 +104,7 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await page.goto('/ru')
   const news = page.getByRole('region', { name: 'Новости компании' })
   await news.scrollIntoViewIfNeeded()
-  await expect(news.getByRole('article')).toHaveCount(2)
+  await expect(news.getByRole('article')).toHaveCount(3)
   await expect.poll(() => news.locator('img').evaluateAll(
     images => images.every(image => (image as HTMLImageElement).naturalWidth > 0),
   )).toBe(true)
@@ -125,8 +117,13 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await expect(page).toHaveURL('/en/news/tongsheng')
   await page.goto('/ru/projects')
   await expect(page).toHaveURL('/ru/news')
-  await page.getByRole('link', { name: /Деловая поездка в Китай: встреча с LONGi/ }).click()
+  await page.getByRole('link', { name: /Встреча с LONGi в Казахстане/ }).click()
   await expect(page).toHaveURL('/ru/news/longi')
+  await page.goto('/ru/news')
+  await page.getByRole('link', { name: /Стратегическое партнёрство/ }).click()
+  await expect(page).toHaveURL('/ru/news/partnership')
+  await expect(page.locator('blockquote p')).toHaveCount(7)
+  await expect(page.getByRole('complementary').getByRole('heading', { name: 'Ли Денис Валерьевич' })).toBeVisible()
 })
 
 test('opens and validates the visit application without leaving the page', async ({ page }) => {
@@ -135,7 +132,7 @@ test('opens and validates the visit application without leaving the page', async
   await page.getByRole('link', { name: 'Подробнее о визите' }).click()
   const visits = page.locator('#visits')
   await expect(visits.getByRole('heading', { name: 'Посетите предприятия Китая' })).toBeInViewport()
-  await expect(visits.locator('ol').first().getByRole('listitem')).toHaveCount(5)
+  await expect(visits.locator('ol').first().getByRole('listitem')).toHaveCount(6)
   await expect(visits.getByText(/Все согласованные расходы/)).toBeVisible()
   await visits.getByRole('button', { name: 'Подать заявку' }).click()
   const form = page.getByRole('dialog', { name: 'Заявка на программу' })
@@ -347,29 +344,6 @@ test('changes language from the last item of the mobile menu', async ({ page }) 
   await expect(page).toHaveURL(/\/en\/contacts$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(header.getByRole('link', { name: 'Contacts' })).toBeHidden()
-})
-
-test('keeps the visit slide visible until a visitor switches slides', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  const start = Date.UTC(2026, 0, 1)
-  await page.clock.install({ time: start })
-  await page.clock.pauseAt(start + 1000)
-  await page.goto('/ru')
-  const slider = page.getByRole('region', { name: 'Наши направления в фотографиях' })
-  const current = slider.locator('button[aria-current="true"]')
-  await expect(current).toHaveAccessibleName('Слайд 1 из 7')
-  await page.clock.runFor(12_000)
-  await expect(current).toHaveAccessibleName('Слайд 1 из 7')
-  await slider.getByRole('button', { name: 'Следующий слайд' }).click()
-  await expect(current).toHaveAccessibleName('Слайд 2 из 7')
-  await page.clock.runFor(12_000)
-  await expect(current).toHaveAccessibleName('Слайд 2 из 7')
-  await slider.getByRole('button', { name: 'Предыдущий слайд' }).click()
-  await expect(current).toHaveAccessibleName('Слайд 1 из 7')
-  await slider.getByRole('button', { name: 'Предыдущий слайд' }).click()
-  await expect(current).toHaveAccessibleName('Слайд 7 из 7')
-  await slider.getByRole('button', { name: 'Следующий слайд' }).click()
-  await expect(current).toHaveAccessibleName('Слайд 1 из 7')
 })
 
 for (const width of [390, 834, 1440]) {

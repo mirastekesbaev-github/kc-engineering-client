@@ -40,12 +40,6 @@ const drawings = {
       <path d="M24 21c0 5.5 4 3 4 7h2" stroke="#a96800" />
     </>
   ),
-  chemicals: (
-    <>
-      <path d="M4 25V12a4 4 0 0 1 8 0v13M12 18h5v-6a4 4 0 0 1 8 0v13M21 8V4h6v13h2v8M3 27h26M6 17h4m9 2h4" />
-      <path d="M15 7h3m-1.5-1.5v3" stroke="#a96800" />
-    </>
-  ),
 } satisfies Record<Direction, ReactNode>
 
 export function DirectionIcon({ direction }: { direction: Direction }) {

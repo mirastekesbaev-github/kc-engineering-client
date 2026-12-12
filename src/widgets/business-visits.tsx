@@ -4,17 +4,20 @@ import { useTranslation } from 'react-i18next'
 import formStyles from '../features/contacts/contacts.module.css'
 import { usePhoneField } from '../features/contacts/use-phone-field'
 import {
-  ActionButton, ArrowRightIcon, BedIcon, Container, FactoryIcon, LanguagesIcon, Modal,
-  PlaneIcon, PrimaryButton, RouteIcon, TextField,
+  ArrowRightIcon, BedIcon, Container, FactoryIcon, LanguagesIcon, Modal,
+  PlaneIcon, PrimaryButton, TextField, UserCheckIcon,
 } from '../shared/ui'
-import { directionMedia, directions, route, sectors, type Direction, type Language } from '../shared/site'
+import { directions, route, sectors, type Direction, type Language } from '../shared/site'
+import { DirectionCardMedia } from '../shared/ui/direction-card-media'
+import { CalendarIcon, HandshakeIcon, TransferIcon, VisitFlags } from './visit-graphics'
 import styles from './business-visits.module.css'
 
 const programme = [
   { key: 'flight', Icon: PlaneIcon },
-  { key: 'transfer', Icon: RouteIcon },
+  { key: 'transfer', Icon: TransferIcon },
   { key: 'stay', Icon: BedIcon },
   { key: 'factory', Icon: FactoryIcon },
+  { key: 'meetings', Icon: UserCheckIcon },
   { key: 'interpreter', Icon: LanguagesIcon },
 ] as const
 
@@ -91,20 +94,28 @@ export function BusinessVisits({ language, open, onOpenChange }: {
 
   return (
     <section id="visits" className={styles.section} aria-labelledby={titleId}>
-      <Container>
+      <Container className={styles.content}>
         <div className={styles.layout}>
           <div className={styles.intro}>
-            <p className={styles.eyebrow}>{t('home.visit.eyebrow')}</p>
+            <div className={styles.brand}>
+              <VisitFlags className={styles.flags} />
+              <p className={styles.eyebrow}>{t('home.visit.eyebrow')}</p>
+            </div>
             <h2 id={titleId}>{t('home.visit.title')}</h2>
             <p className={styles.description}>{t('home.visit.intro')}</p>
             <div className={styles.expenses}>
+              <HandshakeIcon />
               <strong>{t('home.visit.expenses')}</strong>
+            </div>
+            <div className={styles.conditions}>
               <p>{t('home.visit.confirm')}</p>
               <p>{t('home.visit.conditions')}</p>
             </div>
-            <ActionButton onClick={() => onOpenChange(true)}>
-              {t('home.visit.applyShort')} <ArrowRightIcon />
-            </ActionButton>
+            <button className={styles.apply} type="button" onClick={() => onOpenChange(true)}>
+              <CalendarIcon />
+              <span>{t('home.visit.applyShort')}</span>
+              <ArrowRightIcon />
+            </button>
           </div>
 
           <div className={styles.programme}>
@@ -114,7 +125,7 @@ export function BusinessVisits({ language, open, onOpenChange }: {
               {programme.map(({ key, Icon }) => (
                 <li key={key}>
                   <span className={styles.routeIcon} aria-hidden="true"><Icon /></span>
-                  <span>{t(`home.visit.programme.${key}`)}</span>
+                  <span>{t(key === 'meetings' ? 'home.visit.banner.meetings' : `home.visit.programme.${key}`)}</span>
                 </li>
               ))}
             </ol>
@@ -128,8 +139,8 @@ export function BusinessVisits({ language, open, onOpenChange }: {
             {directions.map(direction => (
               <li key={direction}>
                 <Link to={route(language, direction)}>
-                  <img src={directionMedia[direction]} alt="" width="1280" height="800" loading="lazy" />
-                  <span>{directionName(t, direction)}</span>
+                  <DirectionCardMedia direction={direction} size="mini" />
+                  <span>{direction === 'cooling' ? t('sectors.cooling.cardTitle') : directionName(t, direction)}</span>
                   <ArrowRightIcon />
                 </Link>
               </li>

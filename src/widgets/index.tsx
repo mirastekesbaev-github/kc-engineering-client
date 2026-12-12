@@ -21,7 +21,7 @@ export function directionName(t: TFunction, direction: Direction) {
 
 export { BlueprintBackdrop } from './blueprint-backdrop'
 export { Consultation } from './consultation'
-export { HeroSlider } from './hero-slider'
+export { HeroVisit } from './hero-visit'
 
 type NavigationProps = { language: Language; section: Section }
 

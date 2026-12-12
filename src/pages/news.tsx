@@ -5,20 +5,34 @@ import { newsArticleRoute, newsStories, route, type Language, type NewsStory } f
 import { ArrowRightIcon, Container, PlayIcon } from '../shared/ui'
 import styles from './news.module.css'
 
-export const newsLogos = {
+// Only partner stories have a logo; the about page lists them as partners.
+export const newsLogos: Partial<Record<NewsStory, string>> = {
   tongsheng: '/media/news/tongsheng.png',
   longi: '/media/news/longi.svg',
-} satisfies Record<NewsStory, string>
+}
 
 type Photo = { src: string; width: number; height: number }
 type StoryMedia = { cover?: Photo; photos: Photo[]; video?: { src: string; poster: string } }
 
 const windFarm = { src: '/content/news/longi/wind-farm.jpg', width: 1080, height: 672 }
+const tongshengMeeting = { src: '/content/news/tongsheng/handshake.jpg', width: 899, height: 674 }
+const denisLi = { src: '/content/news/partnership/denis-li.jpg', width: 960, height: 1280 }
+
+// Stories told by a person from the company: the body is their quote, the side card shows them instead of a partner.
+const newsAuthors: Partial<Record<NewsStory, Photo>> = {
+  partnership: denisLi,
+}
 
 const newsMedia: Partial<Record<NewsStory, StoryMedia>> = {
+  partnership: { cover: denisLi, photos: [] },
+  tongsheng: {
+    cover: tongshengMeeting,
+    photos: [tongshengMeeting],
+    video: { src: '/content/news/tongsheng/cipp.mp4', poster: '/content/news/tongsheng/cipp-poster.jpg' },
+  },
   longi: {
     cover: windFarm,
-    photos: [windFarm, { src: '/content/news/longi/handshake.jpg', width: 899, height: 674 }],
+    photos: [windFarm],
     video: { src: '/content/news/longi/visit.mp4', poster: '/content/news/longi/visit-poster.jpg' },
   },
 }
@@ -58,7 +72,13 @@ function NewsGrid({ language, heading: Heading }: { language: Language; heading:
             {newsMedia[story]?.cover ? (
               <div className={styles.coverPanel}>
                 <img src={newsMedia[story].cover.src} alt="" width={newsMedia[story].cover.width} height={newsMedia[story].cover.height} loading="lazy" />
-                <span className={styles.coverLogo}><img src={newsLogos[story]} alt="" /></span>
+                {newsLogos[story] && (
+                  <span className={styles.coverLogo}>
+                    {story === 'tongsheng' ? (
+                      <><img className={styles.coverEmblem} src="/media/news/tongsheng-emblem.png" alt="" width="96" height="96" />Tongsheng</>
+                    ) : <img className={story === 'longi' ? styles.longiLogo : undefined} src={newsLogos[story]} alt="" />}
+                  </span>
+                )}
               </div>
             ) : (
               <div className={styles.logoPanel}>
@@ -119,11 +139,23 @@ export function NewsPage({ language, story }: { language: Language; story?: News
   const captions = t(`${key}.photos`, { returnObjects: true, defaultValue: [] }) as string[]
   const sections = t(`${key}.sections`, { returnObjects: true, defaultValue: [] }) as Section[]
   const media = newsMedia[story]
+  const author = newsAuthors[story]
+  const logo = newsLogos[story]
   return (
     <section className={styles.page}>
       <Container className={styles.storyLayout}>
         <article className={styles.story}>
-          {paragraphs.map((paragraph, index) => (
+          {author ? (
+            <figure className={styles.quote}>
+              <blockquote>
+                {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              </blockquote>
+              <figcaption>
+                <strong>{t(`${key}.authorName`)}</strong>
+                <span>{t(`${key}.authorRole`)}</span>
+              </figcaption>
+            </figure>
+          ) : paragraphs.map((paragraph, index) => (
             <p key={paragraph} className={index === 0 ? styles.lead : undefined}>{paragraph}</p>
           ))}
           {Array.isArray(facts) && facts.length > 0 && (
@@ -142,7 +174,7 @@ export function NewsPage({ language, story }: { language: Language; story?: News
           {media && (media.photos.length > 0 || media.video) && (
             <div className={styles.mediaBlock}>
               <h2>{t(media.video ? 'news.media' : 'news.photos')}</h2>
-              <div className={`${styles.mediaGrid} ${media.video ? styles.withVideo : ''}`}>
+              <div className={`${styles.mediaGrid} ${media.video ? styles.withVideo : ''} ${media.photos.length === 1 ? styles.singlePhoto : ''}`}>
                 {media.photos.map((photo, index) => (
                   <figure key={photo.src} className={styles.mediaPhoto}>
                     <img src={photo.src} alt={captions[index] ?? ''} width={photo.width} height={photo.height} loading="lazy" />
@@ -157,12 +189,21 @@ export function NewsPage({ language, story }: { language: Language; story?: News
           )}
         </article>
         <aside className={styles.aside}>
-          <div className={styles.partnerCard}>
-            <p className={styles.eyebrow}>{t('news.about')}</p>
-            <img className={`${styles.partnerLogo} ${story === 'tongsheng' ? styles.emblem : ''}`} src={newsLogos[story]} alt="" />
-            <h2>{t(`${key}.partnerName`)}</h2>
-            <p>{t(`${key}.partnerText`)}</p>
-          </div>
+          {author ? (
+            <div className={styles.partnerCard}>
+              <p className={styles.eyebrow}>{t('news.author')}</p>
+              <img className={styles.authorPhoto} src={author.src} alt="" width={author.width} height={author.height} />
+              <h2>{t(`${key}.authorName`)}</h2>
+              <p>{t(`${key}.authorText`)}</p>
+            </div>
+          ) : (
+            <div className={styles.partnerCard}>
+              <p className={styles.eyebrow}>{t('news.about')}</p>
+              {logo && <img className={`${styles.partnerLogo} ${story === 'tongsheng' ? styles.emblem : ''}`} src={logo} alt="" />}
+              <h2>{t(`${key}.partnerName`)}</h2>
+              <p>{t(`${key}.partnerText`)}</p>
+            </div>
+          )}
           <div className={styles.ctaCard}>
             <h2>{t('news.ctaTitle')}</h2>
             <p>{t('news.ctaText')}</p>

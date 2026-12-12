@@ -40,7 +40,7 @@ function Site({ language, section, sector, story }: { language: Language; sectio
   useLayoutEffect(() => {
     void i18n.changeLanguage(language)
     document.documentElement.lang = language
-    const newDirection = section === 'cables' || section === 'chemicals'
+    const newDirection = section === 'cables'
     const titleKey = story ? `news.items.${story}.title`
       : sector ? `sectors.${sector}.title` : newDirection ? `home.directions.${section}.title` : `${section}.title`
     document.title = `${i18n.t(titleKey, { lng: language })} | ${brand}`
@@ -63,7 +63,7 @@ function Site({ language, section, sector, story }: { language: Language; sectio
       <Header key={pathname} language={language} section={section} />
       <main>
         {sector && <SectorPage sector={sector} language={language} />}
-        {(section === 'cables' || section === 'chemicals') && <NewDirectionPage direction={section} language={language} />}
+        {section === 'cables' && <NewDirectionPage direction={section} language={language} />}
         {section === 'home' && <HomePage language={language} />}
         {section === 'about' && <AboutPage language={language} />}
         {section === 'contacts' && <ContactsPage language={language} />}

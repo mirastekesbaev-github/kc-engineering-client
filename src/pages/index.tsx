@@ -12,7 +12,8 @@ import {
   FactoryIcon, LayersIcon, LightbulbIcon, MailIcon, MapPinIcon, PhoneIcon, RouteIcon, ScaleIcon, ShieldCheckIcon,
   UserCheckIcon,
 } from '../shared/ui'
-import { BlueprintBackdrop, Consultation, HeroSlider, Process, directionName } from '../widgets'
+import { DirectionCardMedia } from '../shared/ui/direction-card-media'
+import { BlueprintBackdrop, Consultation, HeroVisit, Process, directionName } from '../widgets'
 import { BusinessVisits } from '../widgets/business-visits'
 import { HomeNews, NewsPage, newsLogos } from './news'
 import { DirectionHeroImage, DirectionSections, directionPages } from './direction'
@@ -38,7 +39,7 @@ function Breadcrumbs({
 }
 
 function Hero({
-  title, description, media, target, action, breadcrumbs, animated = false,
+  title, description, media, target, action, breadcrumbs, animated = false, fullScreen = false,
 }: {
   title: string
   description: string
@@ -47,10 +48,11 @@ function Hero({
   action?: string
   breadcrumbs?: ReactNode
   animated?: boolean
+  fullScreen?: boolean
 }) {
   const { t } = useTranslation()
   return (
-    <section className={styles.hero}>
+    <section className={fullScreen ? `${styles.hero} ${styles.heroFull}` : styles.hero}>
       <BlueprintBackdrop animated={animated} />
       <Container className={styles.heroLayout}>
         <div>
@@ -73,7 +75,7 @@ export function HomePage({ language }: { language: Language }) {
       <Hero
         title={t('home.title')}
         description={t('home.description')}
-        media={<HeroSlider language={language} onVisitApply={() => setVisitOpen(true)} />}
+        media={<HeroVisit language={language} onVisitApply={() => setVisitOpen(true)} />}
         animated
       />
       <section id="sectors" className={`${styles.catalog} ${styles.sectors}`}>
@@ -88,7 +90,7 @@ export function HomePage({ language }: { language: Language }) {
               <Card key={sector} className={styles.sectorCard}>
                 <Link to={route(language, sector)}>
                   <span className={styles.sectorMedia}>
-                    <img src={directionMedia[sector]} alt="" width="1280" height="720" loading="lazy" />
+                    <DirectionCardMedia direction={sector} size="medium" />
                     <span className={styles.sectorIndex} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   </span>
                   <h3>{t(`home.directions.${sector}.title`)}</h3>
@@ -111,7 +113,7 @@ export function HomePage({ language }: { language: Language }) {
   )
 }
 
-export function NewDirectionPage({ direction, language }: { direction: 'cables' | 'chemicals'; language: Language }) {
+export function NewDirectionPage({ direction, language }: { direction: 'cables'; language: Language }) {
   const { t } = useTranslation()
   const title = t(directionTitleKey(direction))
   const page = directionPages[direction]
@@ -122,6 +124,7 @@ export function NewDirectionPage({ direction, language }: { direction: 'cables' 
         description={t(`home.directions.${direction}.description`)}
         media={page ? <DirectionHeroImage page={page} /> : <img className={styles.heroImage} src={directionMedia[direction]} alt="" width="1280" height="720" />}
         target={page ? 'assessment' : undefined}
+        fullScreen={Boolean(page)}
         action={page ? t(`${page.prefix}.action`) : undefined}
         breadcrumbs={(
           <Breadcrumbs
@@ -146,6 +149,7 @@ export function SectorPage({ sector, language }: { sector: Sector; language: Lan
         description={t(`sectors.${sector}.description`)}
         media={page ? <DirectionHeroImage page={page} /> : <img className={styles.heroImage} src={directionMedia[sector]} alt="" width="1280" height="720" fetchPriority="high" />}
         target={page ? 'assessment' : 'estimate'}
+        fullScreen={Boolean(page)}
         action={t(page ? `${page.prefix}.action` : 'estimate.title')}
         breadcrumbs={(
           <Breadcrumbs
@@ -245,7 +249,7 @@ const values = [
   { key: 'honesty', icon: <ScaleIcon /> },
 ] as const
 
-const team = ['almat', 'eldar', 'lan', 'denis', 'miras', 'omarov', 'rinit', 'dias', 'leila'] as const
+const team = ['almat', 'eldar', 'lan', 'denis', 'ekaterina', 'miras', 'omarov', 'rinit', 'dias', 'leila'] as const
 
 export function AboutPage({ language }: { language: Language }) {
   const { t } = useTranslation()
@@ -293,7 +297,7 @@ export function AboutPage({ language }: { language: Language }) {
             </ul>
           </div>
           <figure className={styles.whoMedia}>
-            <img src="/media/about/consortium-scheme.svg" alt="" width="1280" height="960" loading="lazy" />
+            <img src="/media/about/consortium-cover.webp" alt="" width="1280" height="960" loading="lazy" />
             <figcaption className={styles.whoBadges}>
               <span className={styles.whoBadge}>
                 <span aria-hidden="true"><ShieldCheckIcon /></span>
@@ -346,8 +350,8 @@ export function AboutPage({ language }: { language: Language }) {
             {directions.map(direction => (
               <li key={direction}>
                 <Link to={route(language, direction)}>
-                  <img src={directionMedia[direction]} alt="" width="1280" height="800" loading="lazy" />
-                  <span>{directionName(t, direction)}<ArrowRightIcon /></span>
+                  <DirectionCardMedia direction={direction} size="medium" />
+                  <span>{direction === 'cooling' ? t('sectors.cooling.cardTitle') : directionName(t, direction)}<ArrowRightIcon /></span>
                 </Link>
               </li>
             ))}
@@ -362,7 +366,7 @@ export function AboutPage({ language }: { language: Language }) {
             <p>{t('about.partnersText')}</p>
           </div>
           <ul>
-            {newsStories.map(story => (
+            {newsStories.filter(story => newsLogos[story]).map(story => (
               <li key={story}>
                 <Link to={newsArticleRoute(language, story)} aria-label={t(`news.items.${story}.title`)}>
                   <img src={newsLogos[story]} alt="" loading="lazy" />

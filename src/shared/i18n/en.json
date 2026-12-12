@@ -82,6 +82,22 @@
     "all": "All news",
     "read": "Read article",
     "items": {
+      "partnership": {
+        "title": "Strategic partnership is the foundation of long-term growth",
+        "summary": "Denis Li, co-founder of KZ–CHINA ENGINEERING, on what cooperation between companies in Kazakhstan and China should look like.",
+        "body": [
+          "“With many years of leadership experience in industry, energy, capital construction and investment attraction, I am convinced that the foundation of successful international cooperation is mutual trust, responsibility and stability.",
+          "Our goal is not simply to deliver individual commercial projects, but to build a long-term strategic partnership between companies in Kazakhstan and China.",
+          "We are open to cooperation with reliable Chinese manufacturers, technology companies and investors interested in sustainable development in the Republic of Kazakhstan.",
+          "We pay particular attention to modernising energy and utility infrastructure, introducing advanced engineering technologies, localising production and creating new jobs.",
+          "We strive to build transparent business relationships, provide professional project support and create favourable conditions for joint development.",
+          "What matters to us is not the number of agreements signed, but the quality of their implementation and the prospects for cooperation for decades to come.",
+          "We offer our partners not one-off contracts, but long-term cooperation based on mutual trust, professionalism and shared responsibility for the result.”"
+        ],
+        "authorName": "Denis Valeryevich Li",
+        "authorRole": "Co-founder, KZ–CHINA ENGINEERING",
+        "authorText": "Manages infrastructure and industrial projects, drawing on experience in energy, construction and international partnerships."
+      },
       "tongsheng": {
         "title": "KCENGINEERING and Tongsheng sign a cooperation agreement",
         "summary": "The consortium and the Chinese technology company will work to develop trenchless pipeline rehabilitation in Kazakhstan.",
@@ -92,6 +108,10 @@
         ],
         "partnerName": "Tongsheng Environmental Technology",
         "partnerText": "A Chinese technology company: trenchless pipeline repair, CIPP and UV-CIPP technology, robotic diagnostics.",
+        "photos": [
+          "Meeting a Tongsheng representative"
+        ],
+        "videoCaption": "Video about trenchless pipeline repair",
         "sections": [
           {
             "title": "What trenchless rehabilitation is",
@@ -117,10 +137,10 @@
         ]
       },
       "longi": {
-        "title": "Business trip to China: meeting with LONGi",
-        "summary": "The KCENGINEERING team held talks with LONGi on solar and wind energy projects for Kazakhstan.",
+        "title": "Meeting with LONGi in Kazakhstan",
+        "summary": "LONGi representatives came to Kazakhstan and discussed solar and wind energy projects with the KCENGINEERING team.",
         "body": [
-          "The KCENGINEERING team travelled to China on a business trip and met with representatives of LONGi Green Energy. The talks covered possible joint solar and wind energy projects in Kazakhstan.",
+          "Representatives of LONGi Green Energy came to Kazakhstan and met the KCENGINEERING team. The talks covered possible joint solar and wind energy projects in Kazakhstan.",
           "The parties also discussed localising production and investment in Kazakhstan."
         ],
         "partnerName": "LONGi Green Energy (隆基绿能)",
@@ -140,13 +160,12 @@
           }
         ],
         "photos": [
-          "Meeting a LONGi representative",
-          "Business meeting with partners"
+          "Meeting a LONGi representative"
         ],
-        "videoCaption": "Video from the business trip to China",
+        "videoCaption": "Video from the meeting with LONGi in Kazakhstan",
         "sections": [
           {
-            "title": "Purpose of the trip",
+            "title": "Purpose of the meeting",
             "text": [
               "The main topic of the talks was joint projects in solar and wind energy. Kazakhstan has strong renewable energy potential: open steppe land, high solar irradiation in the south of the country and steady winds in many regions.",
               "The parties also discussed localising production and investment. For clients in Kazakhstan this means shorter equipment lead times and the option of local service."
@@ -170,6 +189,7 @@
     },
     "partner": "Partner",
     "about": "About the partner",
+    "author": "About the author",
     "photos": "Photos",
     "video": "Video",
     "ctaTitle": "Have a similar task?",
@@ -227,8 +247,7 @@
         "expensesLead": "All agreed visit costs are covered by",
         "expensesAccent": "the Chinese side!",
         "titleLead": "We invite you to see",
-        "titleAccent": "our advanced technologies",
-        "apply": "Apply to visit\nindustrial sites in China"
+        "titleAccent": "our advanced technologies"
       },
       "programmeTitle": "What the visit programme includes",
       "programme": {
@@ -263,48 +282,40 @@
       },
       "cables": {
         "name": "Cables",
+        "cardNote": "Made in Kazakhstan",
         "title": "Cable manufacturing in Kazakhstan",
         "description": "Cable selection, local production coordination and supply."
-      },
-      "chemicals": {
-        "name": "Industry and chemicals",
-        "title": "Industrial and chemical solutions",
-        "description": "Technology and materials selection for industrial facilities."
       }
     },
     "title": "Engineering solutions for Kazakhstan’s infrastructure",
     "description": "Combining Kazakh engineering expertise with Chinese manufacturing capabilities to modernize urban and industrial infrastructure.",
     "explore": "Explore sector",
     "sectorsEyebrow": "What we do",
-    "sectorsDescription": "Six engineering areas, from diagnostics and design to installation and service.",
-    "slider": {
-      "carousel": "carousel",
-      "item": "slide",
-      "label": "Our sectors in photos",
-      "slide": "Slide {{number}} of {{total}}",
-      "city": "Kazakhstan infrastructure against the city skyline",
-      "previous": "Previous slide",
-      "next": "Next slide"
-    }
+    "sectorsDescription": "Five engineering areas, from diagnostics and design to installation and service."
   },
   "sectors": {
     "pipelines": {
       "name": "Pipelines",
+      "cardNote": "Trenchless repair",
       "description": "Robotic inspection, cleaning and rehabilitation with cured-in-place pipe lining (CIPP).",
       "title": "Trenchless pipeline rehabilitation"
     },
     "power": {
       "name": "Power networks",
+      "cardNote": "Lines and substations",
       "description": "Reconstruction of lines and substations, equipment supply and technical oversight.",
       "title": "Power network construction and modernization"
     },
     "facades": {
       "name": "Façades",
+      "cardNote": "Façade systems and windows",
       "description": "Façade solutions for buildings and streets using panels manufactured in Almaty.",
       "title": "Urban façade modernization"
     },
     "cooling": {
       "name": "Climate systems",
+      "cardNote": "Ventilation and cooling",
+      "cardTitle": "Climate systems",
       "description": "From residential split systems to industrial cooling and ventilation.",
       "title": "Climate systems for buildings and industry"
     }
@@ -417,6 +428,11 @@
         "name": "Denis Valeryevich Li",
         "description": "Manages infrastructure and industrial projects, drawing on experience in energy, construction and international partnerships."
       },
+      "ekaterina": {
+        "role": "Chinese interpreter · International communications",
+        "name": "Ekaterina Ledeneva",
+        "description": "Graduate of Hunan Normal University (China), HSK 4 certificate. An analytical approach to international business communication."
+      },
       "miras": {
         "role": "IT Director",
         "name": "Miras Tekesbaev",
@@ -429,7 +445,7 @@
       },
       "rinit": {
         "role": "Logistics and Transportation",
-        "name": "Rinit Mukhatanov",
+        "name": "Rinat Mukhatanov",
         "description": "Organises reliable and safe delivery of equipment, materials and cargo across Kazakhstan, China and the CIS."
       },
       "dias": {
@@ -491,22 +507,22 @@
         "CIPP (cured-in-place pipe) is a method in which a flexible liner saturated with polymer resin is pulled into a worn pipe. Once cured with steam, hot water or UV light, the liner becomes a new seamless pipe inside the old one.",
         "The work is done through existing manholes, so there is no need to dig up roads, close streets or restore landscaping afterwards. The smooth, jointless wall improves flow capacity and keeps roots and soil out."
       ],
-      "context": "Wear of sewer networks in Kazakhstan stands at 54% and of water supply networks at 38%. The national utility modernisation project plans to renew thousands of kilometres of networks by 2029.",
+      "context": "Sewer networks in Kazakhstan are 54% worn and water supply networks 38%, and the national project plans to renew thousands of kilometres of pipes by 2029. Repairing one section by excavation takes 2–6 months: closed streets, traffic jams, water outages and damaged landscaping. Trenchless rehabilitation does the same job in a few days.",
       "facts": [
-        {
-          "value": "50+ years",
-          "label": "design service life of a rehabilitated pipe"
-        },
         {
           "value": "54%",
           "label": "wear of sewer networks in Kazakhstan"
         },
         {
-          "value": "0 m",
-          "label": "of trenches — work is done through manholes"
+          "value": "2–6 months",
+          "label": "to repair a section by excavation"
+        },
+        {
+          "value": "from 3 days",
+          "label": "for the same section with CIPP"
         }
       ],
-      "source": "Sources: NASSCO; Ministry of Industry and Construction of Kazakhstan, 2026.",
+      "source": "Sources: Ministry of Industry and Construction of Kazakhstan, 2026; KCENGINEERING data.",
       "scope": [
         "CCTV inspection and network assessment",
         "Robotic pipe cleaning",
@@ -520,7 +536,7 @@
         "A power grid is made up of transmission lines, substations and distribution points that carry energy from power plants to consumers. Modernisation means replacing worn wires, towers, transformers and switchgear, and moving relay protection and metering to modern digital solutions.",
         "An upgraded grid loses less energy in transmission, fails less often and handles the growing load of new housing and industry."
       ],
-      "context": "Average wear of Kazakhstan’s power grids was 66% at the end of 2025. The national energy and utility modernisation project aims to bring it down to 45% by 2029.",
+      "context": "Average wear of Kazakhstan’s power grids reached 66% in 2025, and the national project aims to bring it down to 45% by 2029. At the same time the country is building wind and solar generation: connecting new plants requires upgraded grids and energy storage systems that smooth out fluctuations in output.",
       "facts": [
         {
           "value": "66%",
@@ -549,22 +565,22 @@
         "A facade is not just the look of a building but also its protection from moisture, cold, noise and temperature swings. Modernisation includes a wall survey, insulation, a support system and cladding with modern materials: composite panels, porcelain stoneware and natural stone.",
         "A well-built facade extends the life of a building, reduces heat loss and makes the street architecturally consistent."
       ],
-      "context": "Almaty is running a large facade renewal programme: nearly 300 facades are scheduled for 2025–2026, with priority given to buildings on main streets. The work follows the city design code.",
+      "context": "Almaty is running a facade renewal programme: almost 300 facades are scheduled for repair in 2025–2026, with buildings on main streets first. Much of the housing stock was built last century without insulation: these buildings lose a lot of heat in winter and overheat in summer. An insulated ventilated facade with energy-efficient windows cuts heating costs and renews the streetscape in line with the city design code.",
       "facts": [
         {
           "value": "≈300",
           "label": "facades in Almaty’s 2025–2026 renewal programme"
         },
         {
-          "value": "2023",
-          "label": "year the Almaty design code was adopted"
+          "value": "up to 50%",
+          "label": "heating savings after facade insulation and new windows"
         },
         {
-          "value": "Almaty",
-          "label": "our own facade panel production"
+          "value": "class A",
+          "label": "fire resistance — non-combustible insulation only"
         }
       ],
-      "source": "Source: Almaty City Akimat, 2026.",
+      "source": "Sources: Almaty city administration, 2026; KCENGINEERING data.",
       "scope": [
         "Facade survey",
         "Design in line with the city code",
@@ -578,22 +594,22 @@
         "Split systems are usually enough for apartments and small offices. Buildings with dozens of rooms use multi-zone VRF systems, where one outdoor unit serves many indoor units with individual control. Large facilities and plants use chillers, which cool water or glycol and distribute it through fan coils.",
         "The choice depends on floor area, heat gains, operating mode and budget. A wrong calculation leads either to wasted electricity or to a lack of capacity in hot weather."
       ],
-      "context": "According to the International Energy Agency, air conditioners and fans use nearly a fifth of all electricity in buildings worldwide, and cooling demand is growing faster than any other end use. The right system directly lowers operating costs.",
+      "context": "According to the International Energy Agency, air conditioners and fans consume almost a fifth of the electricity used in buildings worldwide, and demand for cooling is growing faster than other uses. Kazakhstan adds a sharply continental climate: equipment has to work at −30 °C in winter and in summer heat above +40 °C. Energy-efficient systems noticeably cut electricity bills.",
       "facts": [
         {
           "value": "≈20%",
-          "label": "of electricity in buildings goes to cooling"
+          "label": "of electricity in the world’s buildings goes to cooling"
         },
         {
           "value": "×3",
-          "label": "growth in air conditioner energy use by 2050"
+          "label": "growth in air-conditioning energy use by 2050"
         },
         {
-          "value": "3 types",
-          "label": "of systems — split, VRF and chillers — matched to the site"
+          "value": "30–60%",
+          "label": "electricity savings with energy-efficient systems"
         }
       ],
-      "source": "Source: IEA, The Future of Cooling.",
+      "source": "Sources: IEA, The Future of Cooling; KCENGINEERING data.",
       "scope": [
         "Heat load calculation",
         "Equipment selection",
@@ -646,6 +662,55 @@
         {
           "title": "Quality control",
           "text": "Follow-up CCTV inspection, required testing and as-built documentation."
+        }
+      ]
+    },
+    "highlights": {
+      "eyebrow": "Advantages",
+      "title": "Why trenchless repair beats excavation",
+      "description": "Compared with traditional pipe repair: timing, budget and disruption for residents.",
+      "benefits": [
+        {
+          "value": "from 3 days",
+          "title": "Project time",
+          "text": "A section is renewed in a few days instead of 2–6 months with excavation — 5–10 times faster."
+        },
+        {
+          "value": "up to 30–50%",
+          "title": "Budget savings",
+          "text": "No need to dig up roads, haul away soil or restore landscaping."
+        },
+        {
+          "value": "50+ years",
+          "title": "Service life",
+          "text": "The new seamless pipe inside the old one is watertight and corrosion-resistant."
+        },
+        {
+          "value": "no digging",
+          "title": "Streets stay open",
+          "text": "Work is done through manholes — no road closures, traffic jams or long water outages."
+        }
+      ],
+      "groups": [
+        {
+          "title": "What residents get",
+          "items": [
+            "Reliable water supply and sewerage without long outages",
+            "Clean, safe streets without lengthy excavation",
+            "Roads, pavements and landscaping preserved",
+            "Less traffic, noise, dust and air pollution",
+            "Comfort for older people, families with children and people with limited mobility"
+          ]
+        },
+        {
+          "title": "What the state gets",
+          "items": [
+            "Significant savings of public funds",
+            "Infrastructure service life extended by 50+ years",
+            "Projects delivered in the shortest time",
+            "Lower operating costs",
+            "Compliance with international standards and adoption of advanced technology"
+          ]
         }
       ]
     },
@@ -750,6 +815,51 @@
         }
       ]
     },
+    "highlights": {
+      "eyebrow": "Areas",
+      "title": "Power grids and new energy sources",
+      "description": "We design, supply, build and upgrade energy facilities turnkey — from design and feasibility studies to commissioning and service.",
+      "benefits": [
+        {
+          "title": "Power grids",
+          "text": "Construction, reconstruction and upgrading of power lines and substations."
+        },
+        {
+          "title": "Wind power",
+          "text": "Construction and maintenance of wind farms."
+        },
+        {
+          "title": "Solar power",
+          "text": "Design, equipment supply, including LONGi, and construction of solar power plants."
+        },
+        {
+          "title": "Energy storage (BESS)",
+          "text": "Grid stabilisation, higher reliability and integration of renewable energy."
+        }
+      ],
+      "groups": [
+        {
+          "title": "Turnkey solutions",
+          "items": [
+            "Design and feasibility studies",
+            "Equipment supply",
+            "Construction and installation",
+            "Commissioning",
+            "Service and maintenance"
+          ]
+        },
+        {
+          "title": "What it delivers",
+          "items": [
+            "Reliable power supply for the regions of Kazakhstan",
+            "Lower electricity costs",
+            "Advanced Chinese technology and equipment",
+            "Clean generation",
+            "Support for Kazakhstan’s green transition"
+          ]
+        }
+      ]
+    },
     "assessment": {
       "eyebrow": "Facility assessment",
       "title": "Request a preliminary assessment",
@@ -797,7 +907,7 @@
     "partner": {
       "eyebrow": "Technology partner",
       "title": "LONGi Green Energy",
-      "text": "The KCENGINEERING team held talks in China with LONGi, one of the world leaders in solar energy. The parties discussed joint solar and wind energy projects in Kazakhstan.",
+      "text": "Representatives of LONGi, one of the world leaders in solar energy, came to Kazakhstan for talks with the KCENGINEERING team. The parties discussed joint solar and wind energy projects in Kazakhstan.",
       "link": "Read the news"
     }
   },
@@ -845,6 +955,54 @@
         {
           "title": "Installation and handover",
           "text": "Insulation, subframe, cladding and as-built documentation."
+        }
+      ]
+    },
+    "highlights": {
+      "eyebrow": "Technology",
+      "title": "How a modern facade works",
+      "description": "A ventilated facade system and energy-efficient windows work together: the building loses less heat, is better protected from noise and looks modern.",
+      "benefits": [
+        {
+          "value": "class A",
+          "title": "Fire resistance",
+          "text": "Non-combustible mineral wool insulation and non-combustible cladding."
+        },
+        {
+          "value": "up to 50%",
+          "title": "Heating savings",
+          "text": "Facade insulation and energy-efficient windows cut the building’s heat loss."
+        },
+        {
+          "value": "up to 40 dB",
+          "title": "Sound insulation",
+          "text": "Multi-chamber glazing and insulated walls dampen street noise."
+        },
+        {
+          "value": "25+ years",
+          "title": "Durability",
+          "text": "The system protects walls from moisture, cold and heat and raises the building’s value."
+        }
+      ],
+      "groups": [
+        {
+          "title": "Facade system in section",
+          "items": [
+            "Load-bearing wall",
+            "Insulation — non-combustible mineral wool",
+            "Aluminium or galvanised steel substructure",
+            "Ventilated air gap",
+            "Facade panel — metal, fibre cement or composite"
+          ]
+        },
+        {
+          "title": "Energy-efficient glazing",
+          "items": [
+            "Double or triple glazed units",
+            "Energy-saving Low-E coating",
+            "Argon gas filling",
+            "Thermally broken frame for high insulation"
+          ]
         }
       ]
     },
@@ -939,6 +1097,55 @@
         }
       ]
     },
+    "highlights": {
+      "eyebrow": "Advantages",
+      "title": "Modern climate equipment",
+      "description": "Residential, commercial and industrial solutions: cooling, heating, ventilation, air purification and smart control.",
+      "benefits": [
+        {
+          "value": "30–60%",
+          "title": "Energy savings",
+          "text": "Energy-efficient systems noticeably reduce operating costs."
+        },
+        {
+          "value": "from 19 dB",
+          "title": "Low noise",
+          "text": "Indoor units run almost silently."
+        },
+        {
+          "value": "15–25 years",
+          "title": "Service life",
+          "text": "Reliable equipment with regular maintenance."
+        },
+        {
+          "value": "−30…+55 °C",
+          "title": "Extreme conditions",
+          "text": "Equipment that works in Kazakhstan’s climate — from frost to heat."
+        }
+      ],
+      "groups": [
+        {
+          "title": "Eco-friendly refrigerants",
+          "items": [
+            "R32 — GWP ≈ 675, reduced environmental impact",
+            "R290 — GWP ≈ 3, a natural and especially eco-friendly refrigerant"
+          ]
+        },
+        {
+          "title": "Applications",
+          "items": [
+            "Residential complexes",
+            "Business centres and offices",
+            "Plants and factories",
+            "Hospitals and public facilities",
+            "Shopping centres",
+            "Airports and stations",
+            "Hotels",
+            "Warehouses and logistics complexes"
+          ]
+        }
+      ]
+    },
     "assessment": {
       "eyebrow": "Facility assessment",
       "title": "Request a preliminary assessment",
@@ -1030,6 +1237,52 @@
         }
       ]
     },
+    "highlights": {
+      "eyebrow": "Products",
+      "title": "Cables and electrical consumables",
+      "description": "Local production in Kazakhstan, reliable supply and quality to international standards.",
+      "benefits": [
+        {
+          "title": "Made in Kazakhstan",
+          "text": "Lower costs and growing localisation together with Chinese partners."
+        },
+        {
+          "title": "Reliable supply",
+          "text": "Fast delivery for power line, substation and grid projects."
+        },
+        {
+          "title": "Certified quality",
+          "text": "Compliance with IEC and GOST standards and Kazakhstan’s requirements."
+        },
+        {
+          "title": "Modern lines",
+          "text": "High quality and reliability at an optimal price."
+        }
+      ],
+      "groups": [
+        {
+          "title": "Product range",
+          "items": [
+            "Power cables 0.4–110 kV",
+            "Self-supporting insulated wire (SIP)",
+            "Control and signal cables",
+            "Fibre-optic cables",
+            "Cable support systems: trays, ducts, brackets",
+            "Consumables: insulation, joints, lugs, cable ties"
+          ]
+        },
+        {
+          "title": "Applications",
+          "items": [
+            "Power transmission lines",
+            "Substations and distribution networks",
+            "Industrial facilities",
+            "Residential and commercial buildings",
+            "Wind and solar power plants"
+          ]
+        }
+      ]
+    },
     "assessment": {
       "eyebrow": "Request assessment",
       "title": "Request a preliminary assessment",
@@ -1070,97 +1323,6 @@
         "commentPlaceholder": "Grade, cross-section, timing, delivery place",
         "submit": "Request an assessment",
         "note": "The assessment is preliminary and is not a commercial offer. The exact cost is determined after reviewing the specification."
-      }
-    }
-  },
-  "chemicals": {
-    "action": "Request an assessment",
-    "technologies": {
-      "eyebrow": "What we do",
-      "title": "Technology and materials for industrial plants",
-      "description": "We select process solutions, equipment and chemical materials for production needs and help implement them together with Chinese partners.",
-      "fitLabel": "Best for",
-      "items": {
-        "audit": {
-          "title": "Process audit",
-          "text": "We study the process, raw materials and equipment to find bottlenecks and upgrade options.",
-          "fit": "Higher output, lower costs and losses"
-        },
-        "materials": {
-          "title": "Chemical materials",
-          "text": "We select and supply reagents, additives, coatings and protective compounds for the operating conditions.",
-          "fit": "Water treatment, corrosion protection, production processes"
-        },
-        "equipment": {
-          "title": "Equipment and implementation",
-          "text": "We supply process equipment and help with installation, commissioning and staff training.",
-          "fit": "New lines and upgrades of existing shops"
-        }
-      }
-    },
-    "stages": {
-      "eyebrow": "How we work",
-      "title": "Four project stages",
-      "items": [
-        {
-          "title": "Task analysis",
-          "text": "We study the plant’s process, requirements and source data."
-        },
-        {
-          "title": "Solution selection",
-          "text": "Technology, materials, equipment, timing and cost."
-        },
-        {
-          "title": "Trials and supply",
-          "text": "Trial batches or a pilot, then supply in the required volume."
-        },
-        {
-          "title": "Implementation and support",
-          "text": "Commissioning, staff training and technical support."
-        }
-      ]
-    },
-    "assessment": {
-      "eyebrow": "Request assessment",
-      "title": "Request a preliminary assessment",
-      "description": "Tell us about your plant’s task. A specialist will review the request, contact you and suggest suitable solutions.",
-      "needTitle": "Useful for the assessment",
-      "need": [
-        "Industry and type of production",
-        "The task or problem to solve",
-        "Materials and equipment in use",
-        "Volumes and timing",
-        "Technical requirements or specification"
-      ],
-      "hint": "If some data is missing, choose “Not sure” or leave the field blank — we will clarify it during the consultation.",
-      "form": {
-        "title": "Assessment request",
-        "name": "Name",
-        "phone": "Phone number",
-        "organization": "Company or public institution",
-        "industry": "Industry",
-        "industryOptions": {
-          "unknown": "Not sure — need advice",
-          "mining": "Mining and metallurgy",
-          "energy": "Energy",
-          "oil": "Oil, gas and chemicals",
-          "food": "Food industry",
-          "utilities": "Utilities",
-          "other": "Other"
-        },
-        "request": "What you need",
-        "requestOptions": {
-          "unknown": "Not sure — need advice",
-          "audit": "Process audit",
-          "materials": "Chemical materials",
-          "equipment": "Equipment and implementation"
-        },
-        "length": "Annual volume, t (optional)",
-        "lengthPlaceholder": "For example, 200",
-        "comment": "Comment (optional)",
-        "commentPlaceholder": "Task, conditions, desired timeline",
-        "submit": "Request an assessment",
-        "note": "The assessment is preliminary and is not a commercial offer. The exact cost is determined after reviewing the task and technical requirements."
       }
     }
   },
@@ -1228,5 +1390,12 @@
     },
     "retry": "Try again",
     "code": "Error {{code}}"
+  },
+  "gallery": {
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "carousel": "carousel",
+    "label": "Direction infographics",
+    "slide": "Image {{number}} of {{total}}"
   }
 }
