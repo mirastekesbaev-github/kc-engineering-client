@@ -1205,7 +1205,7 @@
     "home": "Back to home",
     "notFound": {
       "title": "Page not found",
-      "description": "The page may have moved, or there is a typo in the address. Go back to the homepage or pick a section below."
+      "description": "The page may have moved, or there is a typo in the address. Check the link or go back to the homepage."
     },
     "error": {
       "title": "Something went wrong",

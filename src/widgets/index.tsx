@@ -23,7 +23,21 @@ export { BlueprintBackdrop } from './blueprint-backdrop'
 export { Consultation } from './consultation'
 export { HeroSlider } from './hero-slider'
 
-type NavigationProps = { language: Language; section?: Section }
+type NavigationProps = { language: Language; section: Section }
+
+// Упрощённая шапка для служебных страниц (404): только логотип и язык, без фона поверх тёмной страницы.
+export function MinimalHeader({ language }: { language: Language }) {
+  return (
+    <header className={`${styles.header} ${styles.bareHeader}`}>
+      <Container className={`${styles.headerContent} ${styles.minimalHeader}`}>
+        <Link to={route(language)} className={styles.brand}>{brand}</Link>
+        <div className={styles.barLanguage}>
+          <LanguageMenu language={language} />
+        </div>
+      </Container>
+    </header>
+  )
+}
 
 export function Header({ language, section }: NavigationProps) {
   const { t } = useTranslation()

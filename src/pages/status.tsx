@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { i18n } from '../shared/i18n'
-import { Header } from '../widgets'
+import { MinimalHeader } from '../widgets'
 import { brand, contacts, phoneHref, route, type Language } from '../shared/site'
 import styles from './status.module.css'
 
@@ -20,14 +20,16 @@ export function StatusPage({ language, kind }: { language: Language; kind: 'notF
 
   return (
     <>
-    {!isError && <Header language={language} />}
+    {!isError && <MinimalHeader language={language} />}
     <main className={`${styles.page} ${isError ? '' : styles.withHeader}`}>
       <span className={styles.glow} aria-hidden="true" />
       <div className={styles.frame}>
-        {isError && <div className={styles.top}>
-          <a className={styles.brand} href={route(language)}>{brand}</a>
-          <a className={styles.phone} href={phoneHref}>{contacts.phone}</a>
-        </div>}
+        {isError && (
+          <header className={styles.top}>
+            <a className={styles.brand} href={route(language)}>{brand}</a>
+            <a className={styles.phone} href={phoneHref}>{contacts.phone}</a>
+          </header>
+        )}
 
         <div className={styles.layout}>
           <div className={styles.content}>
