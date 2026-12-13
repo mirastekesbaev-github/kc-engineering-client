@@ -256,3 +256,8 @@
 @media (prefers-reduced-motion: reduce) {
   .galleryStage > img, .galleryArrow, .galleryDots button::before { transition: none; }
 }
+
+@media (forced-colors: active) {
+  .galleryDots button::before { border: 1px solid ButtonText; }
+  .galleryDots button[aria-current='true']::before { background: Highlight; }
+}

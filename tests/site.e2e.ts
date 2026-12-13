@@ -104,7 +104,7 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await page.goto('/ru')
   const news = page.getByRole('region', { name: 'Новости компании' })
   await news.scrollIntoViewIfNeeded()
-  await expect(news.getByRole('article')).toHaveCount(4)
+  await expect(news.getByRole('article')).toHaveCount(5)
   await expect.poll(() => news.locator('img').evaluateAll(
     images => images.every(image => (image as HTMLImageElement).naturalWidth > 0),
   )).toBe(true)
@@ -130,6 +130,12 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await expect(page.getByRole('article').getByText(/HSK 4 \(2013 год\)/)).toBeVisible()
   await expect(page.locator('blockquote')).toContainText('Я выступаю за продвижение передовых технологий')
   await expect(page.getByRole('complementary').locator('img')).toHaveAttribute('src', '/content/news/ekaterina/portrait.jpg')
+  await page.goto('/ru/news')
+  await page.getByRole('link', { name: /В Астане состоялась встреча/ }).click()
+  await expect(page).toHaveURL('/ru/news/astana-procurement')
+  await expect(page.getByRole('heading', { level: 1, name: /В Астане состоялась встреча/ })).toBeVisible()
+  await expect(page.getByText(/обладающим десятилетним опытом работы/)).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Деловая встреча в Астане' })).toHaveAttribute('src', '/content/news/astana-procurement/meeting.jpg')
 })
 
 test('opens and validates the visit application without leaving the page', async ({ page }) => {

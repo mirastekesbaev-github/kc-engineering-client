@@ -49,7 +49,7 @@
   border: 0;
   border-radius: 10px;
   padding: 12px 24px;
-  background: linear-gradient(110deg, #0a66c2 0%, #1672d6 60%, #0a66c2 100%);
+  background: linear-gradient(110deg, #0a66c2 0%, #1672d6 60%, #0a66c2 100%), var(--blue);
   box-shadow: inset 0 1px 0 #ffffff38, 0 8px 20px #0a66c240;
   color: white;
   font-size: .9375rem;
@@ -281,4 +281,19 @@ textarea.control { min-height: 96px; resize: vertical; }
 .selectList li[aria-selected='true'] { color: var(--blue); font-weight: 650; }
 .selectList li svg { flex: none; color: var(--blue); }
 @media (prefers-reduced-motion: reduce) { .selectList, .selectTrigger > svg { transition: none; } }
+@media (forced-colors: active) {
+  .inputRow:focus-within, .control:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .primary, .modalClose { border: 1px solid ButtonText; }
+  .modal, .dropdownPanel {
+    background: Canvas;
+    border: 1px solid CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .dropdownPanel a[aria-current='page'] { text-decoration: underline; }
+  .selectList li[data-active='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
 .error { position: absolute; top: calc(100% + 4px); left: 0; color: #b42318; font-size: .75rem; font-weight: 600; line-height: 16px; }

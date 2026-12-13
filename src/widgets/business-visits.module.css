@@ -72,7 +72,7 @@
   padding: clamp(12px, 1.45vw, 18px);
   border: 1px solid #ffc65e;
   border-radius: var(--radius);
-  background: linear-gradient(120deg, #bb1920, #980b16 62%, #690914);
+  background: linear-gradient(120deg, #bb1920, #980b16 62%, #690914), #980b16;
   box-shadow: 0 0 18px #ff9c3e50, inset 0 1px 10px #ffc15d2e;
 }
 .expenses::before {
@@ -117,7 +117,7 @@
   padding: 10px 21px;
   border: 1px solid #fff0bb;
   border-radius: 999px;
-  background: linear-gradient(180deg, #fff0af, #ffd35e 54%, #f0a822);
+  background: linear-gradient(180deg, #fff0af, #ffd35e 54%, #f0a822), var(--gold);
   box-shadow: 0 4px 0 #85570f, 0 8px 22px #ffbf384d;
   color: #241704;
   font-size: .9375rem;
@@ -133,7 +133,7 @@
   overflow: hidden;
   border: 1px solid #ffd67587;
   border-radius: var(--radius);
-  background: linear-gradient(155deg, #12355e, #0a213b);
+  background: linear-gradient(155deg, #12355e, #0a213b), var(--navy);
   box-shadow: 0 0 30px #54a5ff26, 0 15px 30px #020e2299;
 }
 .programme img {

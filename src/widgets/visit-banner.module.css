@@ -4,7 +4,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding: clamp(12px, 2vw, 22px);
-  background: linear-gradient(180deg, #061a36de, #091b3666 22%, #061a36b8 40%, #071b36 70%);
+  background: linear-gradient(180deg, #061a36de, #091b36a6 22%, #061a36b8 40%, #071b36 70%);
   color: #fff;
   text-align: left;
   isolation: isolate;
@@ -42,7 +42,7 @@
 .flags { display: flex; flex: none; align-items: center; gap: 4px; }
 .flags img { width: auto; height: clamp(14px, 3.8cqi, 26px); border-radius: 2px; }
 .brand p { display: grid; gap: 3px; line-height: 1.16; }
-.brand strong { color: #ffdc80; font-size: clamp(.75rem, 3.3cqi, 1.375rem); }
+.brand strong { color: #ffdc80; font-size: clamp(.75rem, 3.3cqi, 1.375rem); text-shadow: 0 2px 5px #020a18; }
 .brand p span { color: #e0ebf9; font-size: clamp(.6875rem, 2cqi, .8125rem); }
 .intro {
   display: grid;
@@ -61,19 +61,13 @@
   line-height: .94;
   letter-spacing: -.01em;
 }
+/* Forced dark mode can recolor gradient fills separately from text. */
 .titleLead, .titleAccent {
   padding-inline-end: .12em;
-  background-clip: text;
-  color: transparent;
+  text-shadow: 0 2px 0 #0b1d3b, 0 4px 8px #020a18b3;
 }
-.titleLead {
-  background-image: linear-gradient(180deg, #fff 0%, #f4f7fb 45%, #c9d3e1 100%);
-  filter: drop-shadow(0 2px 0 #0b1d3b) drop-shadow(0 4px 8px #020a18b3);
-}
-.titleAccent {
-  background-image: linear-gradient(180deg, #fffbd0 0%, #ffe36b 40%, #ffc414 65%, #f09400 100%);
-  filter: drop-shadow(0 2px 0 #3d2500) drop-shadow(0 4px 10px #020a18b3);
-}
+.titleLead { color: #fff; }
+.titleAccent { color: #ffdf70; }
 .intro p {
   position: relative;
   isolation: isolate;
@@ -96,7 +90,7 @@
   z-index: -1;
   border: 1px solid #fff2bf;
   border-radius: 8px;
-  background: linear-gradient(180deg, #fff1b8 0%, #ffd25c 45%, #f2a91f 100%);
+  background: linear-gradient(180deg, #fff1b8 0%, #ffd25c 45%, #f2a91f 100%), var(--gold);
   box-shadow: 0 0 14px #ffc2477a, 0 3px 8px #020a1899;
   transform: skewX(-12deg);
 }
@@ -150,7 +144,7 @@
   background:
     linear-gradient(110deg, transparent 45%, #ffe9b05c 50%, transparent 55%) padding-box,
     linear-gradient(120deg, #d21d23, #a80811 60%, #680610) padding-box,
-    linear-gradient(110deg, #b07a12 0%, #ffd56a 35%, #fffbe8 50%, #ffd56a 65%, #b07a12 100%) border-box;
+    linear-gradient(110deg, #b07a12 0%, #ffd56a 35%, #fffbe8 50%, #ffd56a 65%, #b07a12 100%) border-box #980b16;
   background-size: 300% 100%, 100% 100%, 300% 100%;
   box-shadow: 0 0 12px #ffab3d70;
   transform: skewX(-8deg);
@@ -159,16 +153,12 @@
 .expenseLead { width: 0; min-width: 100%; text-wrap: balance; text-shadow: 0 2px 0 #5a0006, 0 3px 8px #0000008c; }
 .expenseAccent {
   padding-inline: .1em;
-  background:
-    linear-gradient(110deg, transparent 42%, #fffef2 50%, transparent 58%) 0 0 / 300% 100%,
-    linear-gradient(180deg, #fffbd0 0%, #ffe36b 38%, #ffc414 62%, #f09400 100%);
-  background-clip: text;
-  color: transparent;
+  color: #ffe379;
   font-size: min(1.55em, 4.7cqi);
   font-weight: 900;
   letter-spacing: .01em;
   white-space: nowrap;
-  filter: drop-shadow(0 2px 0 #4f0005) drop-shadow(0 0 8px #ffb3006b);
+  text-shadow: 0 2px 0 #4f0005, 0 0 8px #ffb3006b;
 }
 .expenseStar {
   position: absolute;
@@ -236,7 +226,7 @@
   padding: 8px 18px;
   border: 1px solid #ffe4a2;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffe5a6, #f4b426);
+  background: linear-gradient(180deg, #ffe5a6, #f4b426), var(--gold);
   color: #151d2b;
   text-align: start;
   font-size: .8125rem;
@@ -285,12 +275,6 @@
   .intro p { animation: visit-wipe .6s .35s cubic-bezier(.6, 0, .2, 1) both; }
   .flags img { animation: visit-wave 3.2s ease-in-out infinite; transform-origin: left center; }
   .flags img + img { animation-delay: -1.6s; }
-  .brand strong {
-    background: linear-gradient(100deg, #ffdc80 40%, #fff7da 50%, #ffdc80 60%) 0 0 / 250% 100%;
-    background-clip: text;
-    color: transparent;
-    animation: visit-text-shine 5s 1s linear infinite;
-  }
 
   .plane { animation: visit-fly 1.6s .3s cubic-bezier(.16, .8, .24, 1) both, visit-float 3.5s 1.6s ease-in-out infinite; }
   .plane::before {
@@ -310,7 +294,6 @@
   .expenses::before { animation: visit-border-shine 3s linear infinite; }
   .expenseIcon { animation: visit-pop .5s 1.2s cubic-bezier(.3, 1.6, .5, 1) both, visit-handshake 2.6s 1.8s ease-in-out infinite; }
   .expenseText { animation: visit-in .5s 1.25s ease-out both; }
-  .expenseAccent { animation: visit-text-shine 4s 1.9s linear infinite; }
   .expenseStar { animation: visit-star 3.2s calc(1.6s + var(--d, 0s)) ease-in-out infinite; }
   .expenseStar:nth-of-type(2) { --d: 1.1s; }
   .expenseStar:nth-of-type(3) { --d: 2.1s; }
@@ -336,7 +319,6 @@
 @keyframes visit-wipe { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px -20px -20px -20px); } }
 @keyframes visit-pop { from { opacity: 0; transform: scale(.85); } }
 @keyframes visit-wave { 50% { transform: skewY(-3deg) scaleX(.96); } }
-@keyframes visit-text-shine { from { background-position: 100% 0; } 40%, to { background-position: -50% 0; } }
 @keyframes visit-fly {
   from { opacity: 0; transform: translate(-75cqi, 26px) rotate(5deg) scale(.88); }
   25% { opacity: 1; }

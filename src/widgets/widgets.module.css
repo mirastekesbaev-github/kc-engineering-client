@@ -454,3 +454,14 @@
 @media (min-width: 576px) and (max-width: 1000px) {
   .process h2 { font-size: 2.25rem; }
 }
+
+@media (forced-colors: active) {
+  .header {
+    --header-glass-surface: Canvas;
+    --header-glass-filter: none;
+  }
+  .headerContent { border-block-end: 1px solid CanvasText; }
+  .mainNav > a[aria-current='page'],
+  .services:has(.directionLink[aria-current='page']) > button,
+  .directionLink[aria-current='page'] .directionText strong { text-decoration: underline; }
+}
