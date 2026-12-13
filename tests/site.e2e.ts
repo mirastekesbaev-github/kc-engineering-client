@@ -133,7 +133,8 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await page.goto('/ru/news')
   await page.getByRole('link', { name: /В Астане состоялась встреча/ }).click()
   await expect(page).toHaveURL('/ru/news/astana-procurement')
-  await expect(page.getByRole('article')).toContainText('обладающим десятилетним опытом работы')
+  await expect(page.getByRole('heading', { level: 1, name: /В Астане состоялась встреча/ })).toBeVisible()
+  await expect(page.getByText(/обладающим десятилетним опытом работы/)).toBeVisible()
   await expect(page.getByRole('img', { name: 'Деловая встреча в Астане' })).toHaveAttribute('src', '/content/news/astana-procurement/meeting.jpg')
 })
 
