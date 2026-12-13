@@ -14,6 +14,7 @@ export const newsLogos: Partial<Record<NewsStory, string>> = {
 type Photo = { src: string; width: number; height: number }
 type StoryMedia = { cover?: Photo; photos: Photo[]; video?: { src: string; poster: string } }
 
+const astanaMeeting = { src: '/content/news/astana-procurement/meeting.jpg', width: 1411, height: 1600 }
 const windFarm = { src: '/content/news/longi/wind-farm.jpg', width: 1080, height: 672 }
 const tongshengMeeting = { src: '/content/news/tongsheng/handshake.jpg', width: 899, height: 674 }
 const denisLi = { src: '/content/news/partnership/denis-li.jpg', width: 960, height: 1280 }
@@ -27,6 +28,7 @@ const newsAuthors: Partial<Record<NewsStory, Photo>> = {
 }
 
 const newsMedia: Partial<Record<NewsStory, StoryMedia>> = {
+  'astana-procurement': { cover: astanaMeeting, photos: [astanaMeeting] },
   ekaterina: { cover: ekaterina, photos: [] },
   partnership: { cover: denisLi, photos: [] },
   tongsheng: {
@@ -146,6 +148,7 @@ export function NewsPage({ language, story }: { language: Language; story?: News
   const media = newsMedia[story]
   const author = newsAuthors[story]
   const logo = newsLogos[story]
+  const partnerName = t(`${key}.partnerName`, { defaultValue: '' })
   return (
     <section className={styles.page}>
       <Container className={styles.storyLayout}>
@@ -206,11 +209,11 @@ export function NewsPage({ language, story }: { language: Language; story?: News
               <h2>{t(`${key}.authorName`)}</h2>
               <p>{t(`${key}.authorText`)}</p>
             </div>
-          ) : (
+          ) : partnerName && (
             <div className={styles.partnerCard}>
               <p className={styles.eyebrow}>{t('news.about')}</p>
               {logo && <img className={`${styles.partnerLogo} ${story === 'tongsheng' ? styles.emblem : ''}`} src={logo} alt="" />}
-              <h2>{t(`${key}.partnerName`)}</h2>
+              <h2>{partnerName}</h2>
               <p>{t(`${key}.partnerText`)}</p>
             </div>
           )}
