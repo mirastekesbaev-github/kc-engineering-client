@@ -38,14 +38,11 @@
   font-weight: 800;
   line-height: 1;
   letter-spacing: -.04em;
-  background: linear-gradient(180deg, #ffffff 0%, #8fc3ff 55%, #0a66c2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 18px 40px #0a66c255);
+  color: #a9d2ff;
+  text-shadow: 0 18px 40px #0a66c255;
 }
 .artError .orbit i { background: #ff7a59; box-shadow: 0 0 0 6px #ff7a5933, 0 0 24px #ff7a59; }
-.artError .code { background-image: linear-gradient(180deg, #ffffff 0%, #ffd27a 55%, #f5b301 100%); filter: drop-shadow(0 18px 40px #f5b30140); }
+.artError .code { color: #ffdc91; text-shadow: 0 18px 40px #f5b30140; }
 @keyframes status-orbit { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .orbit { animation: none; } }
 @media (max-width: 900px) {
@@ -55,6 +52,9 @@
   .actions { justify-content: center; }
   .art { order: -1; width: min(70vw, 300px); }
   .code { font-size: clamp(5rem, 22vw, 7.5rem); }
+}
+@media (forced-colors: active) {
+  .primary, .secondary { border: 1px solid ButtonText; }
 }
 @media (max-width: 575px) {
   .primary, .secondary { flex: 1 1 100%; }
