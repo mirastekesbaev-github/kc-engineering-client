@@ -63,8 +63,6 @@
 .poster { display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--white); cursor: zoom-in; }
 .poster img { display: block; width: 100%; height: auto; transition: transform .3s; }
 .poster:hover img { transform: scale(1.02); }
-.withPoster { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-.withPoster .partnerAside { width: 100%; max-width: 360px; justify-self: end; }
 
 .galleryGroup { margin-top: clamp(28px, 3.6vw, 44px); }
 .galleryGroup h4 { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--navy); font-size: 1.125rem; }
@@ -143,8 +141,9 @@
 .homeCards em { justify-self: start; margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: #f5b30126; color: #7a5600; font-size: .8125rem; font-style: normal; font-weight: 700; }
 
 @media (max-width: 1000px) {
-  .partnerBody, .withPoster { grid-template-columns: minmax(0, 1fr); }
-  .withPoster .partnerAside { justify-self: start; }
+  .partnerBody { grid-template-columns: minmax(0, 1fr); }
+  /* one column: a full-width 3:4 poster would be taller than the screen */
+  .withPoster .partnerAside { max-width: 420px; }
   .overview ul, .homeCards { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 730px) {
