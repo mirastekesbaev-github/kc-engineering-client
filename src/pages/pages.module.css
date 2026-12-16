@@ -1,9 +1,12 @@
 .hero { background: var(--navy); color: white; }
 .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(34px, 4.6vw, 68px); }
 .hero:has(> .heroLayout > section) { display: grid; align-content: center; min-height: calc(100svh - var(--header)); }
-/* direction pages: the first screen ends exactly at the bottom of the window */
-@media (min-width: 1001px) {
-  .heroFull { display: grid; align-content: center; min-height: calc(100svh - var(--header)); }
+.heroFull {
+  --hero-padding: clamp(34px, min(4.6vw, 7.5dvh), 68px);
+  padding-block: var(--hero-padding);
+  display: grid;
+  align-content: center;
+  min-height: calc(100dvh - var(--header));
 }
 .heroLayout { position: relative; display: grid; grid-template-columns: 0.84fr 1fr; align-items: center; gap: clamp(25px, 4vw, 62px); }
 @media (min-width: 1001px) {
@@ -344,33 +347,7 @@
   }
 }
 .explainer { padding-block: var(--section); background: var(--white); }
-.residentBenefit {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 12px;
-  margin-top: 20px;
-  padding: clamp(12px, 1.5vw, 20px);
-  border-inline-start: 3px solid var(--gold);
-  border-radius: var(--radius);
-  background: var(--light);
-}
-.residentIcon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #0a66c214;
-  color: var(--blue);
-  font-size: 1.125rem;
-}
-.residentBenefit h3 { color: var(--navy); font-size: 1.0625rem; line-height: 1.35; }
-.residentBenefit p { margin-top: 4px; color: var(--secondary); font-size: .9375rem; line-height: 1.5; }
-.explainerLayout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; gap: clamp(32px, 5vw, 72px); }
-@media (min-width: 1001px) {
-  .explainer[data-sector='power'] .explainerLayout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+.explainerLayout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
 .scopeTitle { margin-top: 32px; color: var(--navy); font-size: 1.125rem; }
 .scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
 .scope li { display: flex; align-items: center; gap: 12px; color: var(--navy); font-weight: 600; line-height: 1.35; }

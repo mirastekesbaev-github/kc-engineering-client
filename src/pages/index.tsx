@@ -180,15 +180,6 @@ function SectorExplainer({ sector, showScope = true }: { sector: Sector; showSco
           {(t(`explainer.${sector}.text`, { returnObjects: true }) as string[]).map(paragraph => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          {sector === 'pipelines' && (
-            <div className={styles.residentBenefit}>
-              <span className={styles.residentIcon} aria-hidden="true"><UserCheckIcon /></span>
-              <div>
-                <h3>{t('explainer.pipelines.residents.title')}</h3>
-                <p>{t('explainer.pipelines.residents.text')}</p>
-              </div>
-            </div>
-          )}
           {showScope && (
             <>
               <h3 className={styles.scopeTitle}>{t('explainer.scopeTitle')}</h3>

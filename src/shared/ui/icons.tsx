@@ -117,7 +117,12 @@ export function BedIcon() {
 }
 
 export function FactoryIcon() {
-  return <StrokeIcon><path d="M3 21V10l6 3v-3l6 3V6h4l2 15H3zM7 17h1m3 0h1m3 0h1" /></StrokeIcon>
+  return (
+    <StrokeIcon>
+      <path d="M3 21V10l6 3v-3l6 3V6h4l2 15H3z" pathLength="1" />
+      <path d="M7 17h1m3 0h1m3 0h1" pathLength="1" />
+    </StrokeIcon>
+  )
 }
 
 export function LanguagesIcon() {
@@ -125,15 +130,21 @@ export function LanguagesIcon() {
 }
 
 export function LayersIcon() {
-  return <StrokeIcon><path d="m12 2 10 5-10 5L2 7Z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></StrokeIcon>
+  return (
+    <StrokeIcon>
+      <path d="m12 2 10 5-10 5L2 7Z" pathLength="1" />
+      <path d="m2 12 10 5 10-5" pathLength="1" />
+      <path d="m2 17 10 5 10-5" pathLength="1" />
+    </StrokeIcon>
+  )
 }
 
 export function RouteIcon() {
   return (
     <StrokeIcon>
-      <circle cx="6" cy="19" r="3" />
-      <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
-      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="19" r="3" pathLength="1" />
+      <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" pathLength="1" />
+      <circle cx="18" cy="5" r="3" pathLength="1" />
     </StrokeIcon>
   )
 }
@@ -141,9 +152,9 @@ export function RouteIcon() {
 export function UserCheckIcon() {
   return (
     <StrokeIcon>
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <path d="m16 11 2 2 4-4" />
+      <circle cx="9" cy="7" r="4" pathLength="1" />
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" pathLength="1" />
+      <path d="m16 11 2 2 4-4" pathLength="1" />
     </StrokeIcon>
   )
 }
@@ -151,8 +162,8 @@ export function UserCheckIcon() {
 export function ShieldCheckIcon() {
   return (
     <StrokeIcon>
-      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z" />
-      <path d="m9 12 2 2 4-4" />
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z" pathLength="1" />
+      <path d="m9 12 2 2 4-4" pathLength="1" />
     </StrokeIcon>
   )
 }
@@ -164,8 +175,8 @@ export function AwardIcon() {
 export function LightbulbIcon() {
   return (
     <StrokeIcon>
-      <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
-      <path d="M9 18h6M10 22h4" />
+      <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" pathLength="1" />
+      <path d="M9 18h6M10 22h4" pathLength="1" />
     </StrokeIcon>
   )
 }
@@ -197,11 +208,44 @@ export function FlameIcon() {
   )
 }
 
+const sunRays = [
+  'M12 4V2', 'M17.7 6.3l1.4-1.4', 'M20 12h2', 'M17.7 17.7l1.4 1.4',
+  'M12 20v2', 'M6.3 17.7l-1.4 1.4', 'M4 12H2', 'M6.3 6.3 4.9 4.9',
+]
+
 export function SunIcon() {
   return (
+    <StrokeIcon data-icon="sun">
+      <circle cx="12" cy="12" r="4" pathLength="1" transform="rotate(-90 12 12)" />
+      {sunRays.map(ray => <path key={ray} d={ray} pathLength="1" />)}
+    </StrokeIcon>
+  )
+}
+
+export function WindIcon() {
+  return (
+    <StrokeIcon data-icon="wind">
+      <path d="M3 8h12a2.5 2.5 0 1 0-2.5-2.5" pathLength="1" />
+      <path d="M2 12h17a2.5 2.5 0 1 1-2.5 2.5" pathLength="1" />
+      <path d="M3 16h8a2.5 2.5 0 1 1-2.5 2.5" pathLength="1" />
+    </StrokeIcon>
+  )
+}
+
+export function BatteryIcon() {
+  return (
     <StrokeIcon>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      <rect x="3" y="6" width="16" height="12" rx="2" pathLength="1" />
+      <path d="M22 10v4m-10-5-3 3h4l-3 3" pathLength="1" />
+    </StrokeIcon>
+  )
+}
+
+export function LeafIcon() {
+  return (
+    <StrokeIcon data-icon="leaf">
+      <path d="M20 4c-8 0-14 3-14 9a5 5 0 0 0 5 5c6 0 9-6 9-14Z" pathLength="1" />
+      <path d="M4 20l8-8" pathLength="1" />
     </StrokeIcon>
   )
 }
