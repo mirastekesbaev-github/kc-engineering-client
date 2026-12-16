@@ -34,16 +34,21 @@
 }
 .waves path:nth-child(2) { stroke-width: .8; opacity: .6; }
 .waves path:nth-child(3) { stroke: #fff0c2; stroke-width: .6; opacity: .5; }
+/* the same brand line as on the direction carousel cards: their cqi count from the carousel, which is
+   1/.9 of a card, so the numbers here are those divided by .9 to come out the same size */
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: clamp(8px, 2.2cqi, 15px);
+  min-width: 0;
+  color: #f1f6ff;
+  text-shadow: 0 1px 2px #061322, 0 2px 8px #061322;
 }
-.flags { display: flex; flex: none; align-items: center; gap: 4px; }
-.flags img { width: auto; height: clamp(14px, 3.8cqi, 26px); border-radius: 2px; }
-.brand p { display: grid; gap: 3px; line-height: 1.16; }
-.brand strong { color: #ffdc80; font-size: clamp(.75rem, 3.3cqi, 1.375rem); text-shadow: 0 2px 5px #020a18; }
-.brand p span { color: #e0ebf9; font-size: clamp(.6875rem, 2cqi, .8125rem); }
+.flags { display: flex; flex: none; align-items: center; gap: clamp(4px, 1.1cqi, 8px); }
+.flags > span { width: clamp(32px, 9.3cqi, 58px); }
+.brand p { display: grid; min-width: 0; gap: 1px; line-height: 1.08; }
+.brand strong { justify-self: start; color: #ffdc80; font-size: clamp(.75rem, 3.6cqi, 1.3rem); font-weight: 850; }
+.brand p span { font-size: clamp(.65625rem, 2.2cqi, .875rem); }
 .intro {
   display: grid;
   align-content: start;

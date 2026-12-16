@@ -44,7 +44,7 @@ export function VisitBanner({ onApply }: { language: Language; onApply: () => vo
     <div className={styles.banner}>
       <Decor />
       <a className={styles.cover} href="#visits" aria-label={t('home.visit.more')} />
-      <ConsortiumBrand className={styles.brand} flagsClassName={styles.flags} />
+      <ConsortiumBrand className={styles.brand} flagsClassName={styles.flags} fabric playing />
 
       <div className={styles.intro}>
         <h2>
