@@ -1,22 +1,25 @@
 import { useEffect, useId, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { route, type Language } from '../shared/site'
+import { newsArticleRoute, route, type Language, type NewsStory } from '../shared/site'
 import {
-  ArrowRightIcon, AwardIcon, CameraIcon, ChevronRightIcon, Container, FactoryIcon, GlobeIcon, MapPinIcon, Modal,
-  ShieldCheckIcon,
+  ArrowRightIcon, AwardIcon, CameraIcon, ChevronRightIcon, Container, FactoryIcon, GlobeIcon, MapPinIcon, Modal, RouteIcon,
+  ShieldCheckIcon, SunIcon,
 } from '../shared/ui'
 import styles from './partners.module.css'
 
 type Photo = { src: string; width: number; height: number; key: string }
 type License = { category: string; number: string; date: string }
 type Partner = {
-  key: 'monolit' | 'koktau' | 'sgfrutis'
+  key: 'monolit' | 'koktau' | 'sgfrutis' | 'tongsheng' | 'longi'
   Icon: typeof FactoryIcon
   license?: License
   gallery?: { group: string; photos: Photo[] }[]
   // the poster is drawn in each site language: {language} in src becomes ru, kk, en or zh
   poster?: Photo
+  logo?: string
+  // a story about the partner: the side card shows its cover and links to it
+  news?: { story: NewsStory; cover: Photo }
 }
 
 const monolitPhoto = (key: string, width: number, height: number): Photo => (
@@ -68,6 +71,19 @@ export const partners: Partner[] = [
     key: 'sgfrutis',
     Icon: GlobeIcon,
     poster: { src: '/content/partners/sg-frutis/poster-{language}.jpg', width: 864, height: 1152, key: 'poster' },
+    logo: '/media/partners/sg-frutis.png',
+  },
+  {
+    key: 'tongsheng',
+    Icon: RouteIcon,
+    logo: '/media/partners/tongsheng.png',
+    news: { story: 'tongsheng', cover: { src: '/content/news/tongsheng/handshake.jpg', width: 899, height: 674, key: 'news' } },
+  },
+  {
+    key: 'longi',
+    Icon: SunIcon,
+    logo: '/media/news/longi.svg',
+    news: { story: 'longi', cover: { src: '/content/news/longi/wind-farm.jpg', width: 1080, height: 672, key: 'news' } },
   },
 ]
 
@@ -187,6 +203,11 @@ function PartnerSection({ partner, index, language }: { partner: Partner; index:
             <h2 id={titleId}>{t(`${key}.name`)}</h2>
             <p className={styles.city}><MapPinIcon aria-hidden="true" />{t(`${key}.city`)}</p>
           </div>
+          {partner.logo && (
+            <span className={styles.partnerLogo}>
+              <img src={partner.logo} alt={t('partners.logo', { name: t(`${key}.name`) })} loading="lazy" />
+            </span>
+          )}
         </header>
         <div className={partner.poster ? `${styles.partnerBody} ${styles.withPoster}` : styles.partnerBody}>
           <div className={styles.partnerText}>
@@ -209,6 +230,15 @@ function PartnerSection({ partner, index, language }: { partner: Partner; index:
               </ul>
             )}
             {partner.license && <LicenseCard license={partner.license} />}
+            {partner.news && (
+              <Link className={styles.newsCard} to={newsArticleRoute(language, partner.news.story)}>
+                <img src={partner.news.cover.src} alt="" width={partner.news.cover.width} height={partner.news.cover.height} loading="lazy" />
+                <span>
+                  <strong>{t(`news.items.${partner.news.story}.title`)}</strong>
+                  <em>{t('partners.news')} <ArrowRightIcon /></em>
+                </span>
+              </Link>
+            )}
             {poster && (
               <>
                 <button type="button" className={styles.poster} onClick={() => setPosterOpen(0)}>

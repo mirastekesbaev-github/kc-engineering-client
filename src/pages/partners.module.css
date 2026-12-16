@@ -29,7 +29,7 @@
 
 .partner { padding-block: clamp(40px, 5vw, 72px); scroll-margin-top: var(--header); background: var(--white); }
 .partner:nth-of-type(even) { background: var(--light); }
-.partnerHeader { display: flex; align-items: flex-start; gap: clamp(14px, 2vw, 24px); margin-bottom: clamp(20px, 2.6vw, 32px); }
+.partnerHeader { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: clamp(14px, 2vw, 24px); margin-bottom: clamp(20px, 2.6vw, 32px); }
 .partnerIndex { flex: none; color: var(--gold); font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
 .partnerHeader h2 { color: var(--navy); font-size: clamp(1.6rem, 3vw, 2.375rem); line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; }
 .field { margin-bottom: 8px; color: var(--blue); font-size: .8125rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
@@ -159,4 +159,46 @@
 }
 @media (forced-colors: active) {
   .license, .facts li, .gallery button, .overview a, .homeCards a { border: 1px solid CanvasText; }
+}
+
+/* the partner's own logo, on white so transparent and white-backed files look the same */
+.partnerLogo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(140px, 16vw, 200px);
+  height: clamp(72px, 7vw, 88px);
+  padding: 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.partnerLogo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+
+.newsCard {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow .2s, transform .2s;
+}
+.newsCard:hover { box-shadow: 0 12px 28px #0d22361a; transform: translateY(-2px); }
+.newsCard img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.newsCard > span { display: grid; gap: 10px; padding: 16px 18px 18px; }
+.newsCard strong { color: var(--navy); line-height: 1.35; text-wrap: balance; }
+.newsCard em { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); font-size: .9375rem; font-style: normal; font-weight: 700; }
+
+@media (max-width: 730px) {
+  /* below the name, lined up with it */
+  .partnerLogo { grid-column: 2; width: 150px; height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .newsCard { transition: none; }
+  .newsCard:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .partnerLogo, .newsCard { border: 1px solid CanvasText; }
 }

@@ -150,7 +150,7 @@ test('shows strategic partners with licences, gallery and the responsibility not
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/ru')
   const block = page.getByRole('region', { name: 'Стратегические партнёры' })
-  await expect(block.getByRole('listitem')).toHaveCount(3)
+  await expect(block.getByRole('listitem')).toHaveCount(5)
   await block.getByRole('link', { name: /ТОО «Коктау Доссор»/ }).click()
   await expect(page).toHaveURL('/ru/partners#koktau')
   await expect(page.getByRole('heading', { level: 1, name: 'Стратегические партнёры' })).toBeVisible()
@@ -160,6 +160,9 @@ test('shows strategic partners with licences, gallery and the responsibility not
   await expect(monolit.getByText('30.06.2014')).toBeVisible()
   await expect(page.getByRole('region', { name: 'ТОО «Коктау Доссор»' }).getByText('№ 17002396')).toBeVisible()
   await expect(page.getByText(/Строительные работы осуществляются профильными партнёрами/)).toBeVisible()
+  const longi = page.getByRole('region', { name: 'LONGi Green Energy' })
+  await expect(longi.getByRole('img', { name: 'Логотип LONGi Green Energy' })).toBeVisible()
+  await expect(longi.getByRole('link', { name: /Встреча с LONGi в Казахстане/ })).toHaveAttribute('href', '/ru/news/longi')
 
   await monolit.getByRole('button', { name: /Школа № 55/ }).click()
   const dialog = page.getByRole('dialog', { name: 'Школа № 55, Астана. 2006 год' })
@@ -176,6 +179,8 @@ test('shows strategic partners with licences, gallery and the responsibility not
   await expect(page).toHaveURL('/zh/partners')
   await expect(page.getByRole('heading', { level: 1, name: '战略合作伙伴' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'MONOLIT 有限责任公司' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '隆基绿能' })).toBeVisible()
+  await expect(page.getByRole('img', { name: /SG-Frutis/ }).last()).toHaveAttribute('src', '/content/partners/sg-frutis/poster-zh.jpg')
 })
 
 test('opens and validates the visit application without leaving the page', async ({ page }) => {

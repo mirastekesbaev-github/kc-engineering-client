@@ -285,7 +285,7 @@
     "title": "Strategic partners",
     "description": "We bring together the professional expertise, international experience and business opportunities of Kazakhstan and China.",
     "eyebrow": "Partners",
-    "homeText": "Companies KZ–CHINA ENGINEERING delivers projects with: licensed construction and exports from Kazakhstan to China.",
+    "homeText": "Companies KZ–CHINA ENGINEERING delivers projects with: licensed construction, technology for utility networks and solar energy, and exports from Kazakhstan to China.",
     "all": "All partners",
     "overview": "Partners on this page",
     "cta": "Discuss a project",
@@ -397,8 +397,51 @@
         "photos": {
           "poster": "Kazakh agricultural exports to China — SG-Frutis LLP"
         }
+      },
+      "tongsheng": {
+        "name": "Tongsheng Environmental Technology",
+        "short": "Trenchless pipeline repair",
+        "field": "Technology for utility networks",
+        "city": "Hebei, China",
+        "text": [
+          "KZ–CHINA ENGINEERING’s technology partner for repairing and modernising water supply and wastewater networks. A cooperation agreement has been signed with Tongsheng Environmental Technology (Hebei) Co., Ltd. (通盛环境科技（河北）有限公司).",
+          "Tongsheng provides the technology, equipment and experience from projects in China. KZ–CHINA ENGINEERING is responsible for network surveys, design, adapting solutions to Kazakhstan’s standards and carrying out the work on site."
+        ],
+        "listTitle": "Technology",
+        "list": [
+          "Robotic network inspection",
+          "CIPP: relining a pipe from the inside with a resin-soaked liner",
+          "UV-CIPP: curing the liner with ultraviolet light",
+          "Training for local specialists"
+        ]
+      },
+      "longi": {
+        "name": "LONGi Green Energy",
+        "short": "Solar and wind energy",
+        "field": "Renewable energy",
+        "city": "Xi’an, China",
+        "text": [
+          "One of the world leaders in photovoltaics and a developer of monocrystalline silicon and BC solar cell technology. The company also makes energy storage systems and equipment for green hydrogen production.",
+          "LONGi representatives came to Kazakhstan for talks with the KZ–CHINA ENGINEERING team. The parties discussed joint solar and wind energy projects, localising production and investment in Kazakhstan."
+        ],
+        "facts": [
+          {
+            "value": "#1",
+            "text": "worldwide in monocrystalline silicon wafer shipments"
+          },
+          {
+            "value": "Top 2",
+            "text": "among global solar panel suppliers"
+          },
+          {
+            "value": "160+",
+            "text": "countries of presence"
+          }
+        ]
       }
-    }
+    },
+    "news": "Read the news",
+    "logo": "{{name}} logo"
   },
   "upcoming": {
     "description": "This section is coming soon."
