@@ -15,6 +15,7 @@ type Partner = {
   Icon: typeof FactoryIcon
   license?: License
   gallery?: { group: string; photos: Photo[] }[]
+  // the poster is drawn in each site language: {language} in src becomes ru, kk, en or zh
   poster?: Photo
 }
 
@@ -66,7 +67,7 @@ export const partners: Partner[] = [
   {
     key: 'sgfrutis',
     Icon: GlobeIcon,
-    poster: { src: '/content/partners/sg-frutis/poster.jpg', width: 900, height: 1600, key: 'poster' },
+    poster: { src: '/content/partners/sg-frutis/poster-{language}.jpg', width: 864, height: 1152, key: 'poster' },
   },
 ]
 
@@ -167,7 +168,7 @@ function LicenseCard({ license }: { license: License }) {
   )
 }
 
-function PartnerSection({ partner, index }: { partner: Partner; index: number }) {
+function PartnerSection({ partner, index, language }: { partner: Partner; index: number; language: Language }) {
   const { t } = useTranslation()
   const titleId = useId()
   const key = `partners.items.${partner.key}`
@@ -175,6 +176,7 @@ function PartnerSection({ partner, index }: { partner: Partner; index: number })
   const facts = t(`${key}.facts`, { returnObjects: true, defaultValue: [] }) as { value: string; text: string }[]
   const list = t(`${key}.list`, { returnObjects: true, defaultValue: [] }) as string[]
   const [posterOpen, setPosterOpen] = useState<number | null>(null)
+  const poster = partner.poster && { ...partner.poster, src: partner.poster.src.replace('{language}', language) }
   return (
     <section id={partner.key} className={styles.partner} aria-labelledby={titleId}>
       <Container>
@@ -207,13 +209,13 @@ function PartnerSection({ partner, index }: { partner: Partner; index: number })
               </ul>
             )}
             {partner.license && <LicenseCard license={partner.license} />}
-            {partner.poster && (
+            {poster && (
               <>
                 <button type="button" className={styles.poster} onClick={() => setPosterOpen(0)}>
-                  <img src={partner.poster.src} alt={t(`${key}.photos.poster`)} width={partner.poster.width} height={partner.poster.height} loading="lazy" />
+                  <img src={poster.src} alt={t(`${key}.photos.poster`)} width={poster.width} height={poster.height} loading="lazy" />
                 </button>
                 <Lightbox
-                  photos={[{ photo: partner.poster, caption: t(`${key}.photos.poster`) }]}
+                  photos={[{ photo: poster, caption: t(`${key}.photos.poster`) }]}
                   index={posterOpen}
                   onIndex={setPosterOpen}
                   label={t(`${key}.name`)}
@@ -249,7 +251,7 @@ export function PartnersContent({ language }: { language: Language }) {
           </ul>
         </Container>
       </nav>
-      {partners.map((partner, index) => <PartnerSection key={partner.key} partner={partner} index={index} />)}
+      {partners.map((partner, index) => <PartnerSection key={partner.key} partner={partner} index={index} language={language} />)}
       <section className={styles.disclaimer}>
         <Container>
           <p>{t('partners.disclaimer')}</p>

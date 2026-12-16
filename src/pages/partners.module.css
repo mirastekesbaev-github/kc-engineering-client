@@ -64,7 +64,7 @@
 .poster img { display: block; width: 100%; height: auto; transition: transform .3s; }
 .poster:hover img { transform: scale(1.02); }
 .withPoster { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-.withPoster .partnerAside { width: 100%; max-width: 300px; justify-self: end; }
+.withPoster .partnerAside { width: 100%; max-width: 360px; justify-self: end; }
 
 .galleryGroup { margin-top: clamp(28px, 3.6vw, 44px); }
 .galleryGroup h4 { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--navy); font-size: 1.125rem; }
