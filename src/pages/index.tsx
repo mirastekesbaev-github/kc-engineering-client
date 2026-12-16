@@ -172,7 +172,7 @@ function SectorExplainer({ sector, showScope = true }: { sector: Sector; showSco
   const { t } = useTranslation()
   const facts = t(`explainer.${sector}.facts`, { returnObjects: true }) as { value: string; label: string }[]
   return (
-    <section className={styles.explainer}>
+    <section className={styles.explainer} data-sector={sector}>
       <Container className={styles.explainerLayout}>
         <div className={styles.whoText}>
           <p className={styles.sectionEyebrow}>{t('explainer.eyebrow')}</p>

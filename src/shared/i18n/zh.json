@@ -1599,6 +1599,17 @@
     "code": "错误 {{code}}"
   },
   "gallery": {
+    "power": {
+      "storage": "变电站旁的集装箱式储能系统",
+      "services": "电力变电站的工程师",
+      "headline": "电力与新能源",
+      "closing": "推动哈萨克斯坦发展的可持续能源",
+      "renewableTitle": "太阳能与风能",
+      "renewableOutcome": "清洁发电，支持哈萨克斯坦的绿色转型。",
+      "storageTitle": "电池储能系统（BESS）",
+      "grid": "哈萨克斯坦草原上的变电站和输电线路",
+      "renewables": "山麓的太阳能电池板和风力发电机"
+    },
     "previous": "上一张",
     "next": "下一张",
     "carousel": "轮播",

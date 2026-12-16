@@ -368,6 +368,9 @@
 .residentBenefit h3 { color: var(--navy); font-size: 1.0625rem; line-height: 1.35; }
 .residentBenefit p { margin-top: 4px; color: var(--secondary); font-size: .9375rem; line-height: 1.5; }
 .explainerLayout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; gap: clamp(32px, 5vw, 72px); }
+@media (min-width: 1001px) {
+  .explainer[data-sector='power'] .explainerLayout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .scopeTitle { margin-top: 32px; color: var(--navy); font-size: 1.125rem; }
 .scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
 .scope li { display: flex; align-items: center; gap: 12px; color: var(--navy); font-weight: 600; line-height: 1.35; }

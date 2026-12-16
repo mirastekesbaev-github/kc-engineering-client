@@ -1599,6 +1599,17 @@
     "code": "Error {{code}}"
   },
   "gallery": {
+    "power": {
+      "storage": "Containerized energy storage next to a substation",
+      "services": "Engineers at an electrical substation",
+      "headline": "Electric power and new energy sources",
+      "closing": "Sustainable energy for Kazakhstan’s development",
+      "renewableTitle": "Solar and wind power",
+      "renewableOutcome": "Clean power generation and support for Kazakhstan’s green transition.",
+      "storageTitle": "Battery energy storage systems (BESS)",
+      "grid": "Electrical substation and power lines in the Kazakh steppe",
+      "renewables": "Solar panels and wind turbines in the foothills"
+    },
     "previous": "Previous slide",
     "next": "Next slide",
     "carousel": "carousel",

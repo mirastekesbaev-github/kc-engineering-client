@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ComponentType, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type ComponentType, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Calculator } from '../features/calculators'
@@ -8,11 +8,15 @@ import {
   ArrowRightIcon, CameraIcon, Card, CheckIcon, ChevronRightIcon, Container, FactoryIcon, FlameIcon, LayersIcon, LightbulbIcon, PrimaryButton, RouteIcon, SelectField,
   ShieldCheckIcon, SunIcon, TextArea, TextField,
 } from '../shared/ui'
+import { ConsortiumBrand } from '../widgets/visit-graphics'
 import styles from './direction.module.css'
 
 type DirectionPage = {
   prefix: string
   images: readonly string[]
+  wideGallery?: boolean
+  imageLabels?: readonly string[]
+  imageCaptions?: readonly { title: string; eyebrow?: string; lines: readonly string[] }[]
   technologies: readonly { key: string; Icon: ComponentType }[]
   selects: readonly { name: string; options: readonly string[] }[]
   partner?: { logo: string; name: string; article: NewsStory }
@@ -35,7 +39,41 @@ export const directionPages: Partial<Record<Direction, DirectionPage>> = {
   },
   power: {
     prefix: 'power',
-    images: ['/content/power/grid-infographic.webp'],
+    images: [
+      '/media/power/power-slide-grid.webp',
+      '/media/power/power-slide-renewables.webp',
+      '/media/power/power-slide-storage.webp',
+      '/media/power/power-slide-services.webp',
+    ],
+    wideGallery: true,
+    imageLabels: ['gallery.power.grid', 'gallery.power.renewables', 'gallery.power.storage', 'gallery.power.services'],
+    imageCaptions: [
+      {
+        eyebrow: 'gallery.power.headline',
+        title: 'power.highlights.benefits.0.title',
+        lines: ['power.highlights.benefits.0.text', 'power.highlights.groups.1.items.0'],
+      },
+      {
+        title: 'gallery.power.renewableTitle',
+        lines: ['power.highlights.benefits.1.text', 'power.highlights.benefits.2.text', 'gallery.power.renewableOutcome'],
+      },
+      {
+        title: 'gallery.power.storageTitle',
+        lines: ['power.highlights.benefits.3.text', 'power.highlights.groups.1.items.1'],
+      },
+      {
+        eyebrow: 'gallery.power.closing',
+        title: 'power.highlights.groups.0.title',
+        lines: [
+          'power.highlights.groups.0.items.0',
+          'power.highlights.groups.0.items.1',
+          'power.highlights.groups.0.items.2',
+          'power.highlights.groups.0.items.3',
+          'power.highlights.groups.0.items.4',
+          'power.highlights.groups.1.items.2',
+        ],
+      },
+    ],
     technologies: [
       { key: 'design', Icon: LayersIcon },
       { key: 'supply', Icon: FactoryIcon },
@@ -331,22 +369,26 @@ const slideDuration = 5000
 
 export function DirectionHeroImage({ page }: { page: DirectionPage }) {
   const { t } = useTranslation()
-  const { images } = page
+  const { images, wideGallery, imageLabels, imageCaptions } = page
+  const width = wideGallery ? 1440 : 1254
+  const height = wideGallery ? 1080 : 1254
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  const swipeStart = useRef<number | null>(null)
 
   useEffect(() => {
-    if (images.length < 2 || paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (images.length < 2 || imageCaptions || paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = setTimeout(() => setActive(index => (index + 1) % images.length), slideDuration)
     return () => clearTimeout(timer)
-  }, [active, images.length, paused])
+  }, [active, imageCaptions, images.length, paused])
 
   if (images.length === 1) return <img className={styles.heroImage} src={images[0]} alt="" width="1254" height="1254" fetchPriority="high" />
 
   return (
     <div
       role="region"
-      className={styles.gallery}
+      className={wideGallery ? `${styles.gallery} ${styles.galleryWide}` : styles.gallery}
+      data-slide={wideGallery ? active : undefined}
       aria-roledescription={t('gallery.carousel')}
       aria-label={t('gallery.label')}
       onPointerEnter={() => setPaused(true)}
@@ -354,20 +396,59 @@ export function DirectionHeroImage({ page }: { page: DirectionPage }) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className={styles.galleryStage}>
-        {images.map((image, index) => (
-          <img
-            key={image}
-            className={styles.heroImage}
-            src={image}
-            alt=""
-            width="1254"
-            height="1254"
-            aria-hidden={index !== active}
-            data-active={index === active}
-            fetchPriority={index === 0 ? 'high' : 'low'}
-          />
-        ))}
+      <div
+        className={styles.galleryStage}
+        onPointerDown={event => {
+          if (wideGallery && event.pointerType === 'touch' && !(event.target as Element).closest('button')) {
+            swipeStart.current = event.clientX
+          }
+        }}
+        onPointerUp={event => {
+          if (swipeStart.current === null) return
+          const distance = event.clientX - swipeStart.current
+          swipeStart.current = null
+          if (Math.abs(distance) < 40) return
+          setActive(index => (index + images.length + (distance < 0 ? 1 : -1)) % images.length)
+        }}
+        onPointerCancel={() => { swipeStart.current = null }}
+      >
+        {images.map((image, index) => {
+          const isActive = index === active
+          const caption = imageCaptions?.[index]
+          const artwork = (
+            <img
+              key={image}
+              className={styles.heroImage}
+              src={image}
+              alt={imageLabels?.[index] ? t(imageLabels[index]) : ''}
+              width={width}
+              height={height}
+              aria-hidden={!isActive}
+              data-active={isActive}
+              draggable={false}
+              fetchPriority={index === 0 ? 'high' : 'low'}
+            />
+          )
+          if (!wideGallery) return artwork
+
+          const relativeIndex = (index - active + images.length) % images.length
+          const offset = relativeIndex > images.length / 2 ? relativeIndex - images.length : relativeIndex
+          return (
+            <div key={image} className={styles.galleryCard} data-offset={offset} data-theme={index} aria-hidden={!isActive}>
+              {artwork}
+              <ConsortiumBrand className={styles.galleryBrand} flagsClassName={styles.galleryFlags} fabric playing={isActive} />
+              {caption && (
+                <div className={styles.galleryCaption} data-active={isActive}>
+                  {caption.eyebrow && <p>{t(caption.eyebrow)}</p>}
+                  <h2>{t(caption.title)}</h2>
+                  <ul>
+                    {caption.lines.map(line => <li key={line}>{t(line)}</li>)}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )
+        })}
         <button
           className={`${styles.galleryArrow} ${styles.galleryPrevious}`}
           type="button"
