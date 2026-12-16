@@ -1,9 +1,106 @@
-export function VisitFlags({ className }: { className: string }) {
+import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import styles from './visit-graphics.module.css'
+
+const kazakhstanFlag = '/media/home/visit-flag-kz.webp'
+const chinaFlag = '/media/home/visit-flag-cn.avif'
+
+export function VisitFlags({ className, animated = false }: { className: string; animated?: boolean }) {
   return (
-    <span className={className} aria-hidden="true">
-      <img src="/media/home/visit-flag-kz.webp" alt="" width="144" height="82" />
-      <img src="/media/home/visit-flag-cn.avif" alt="" width="740" height="390" />
+    <span className={animated ? `${className} ${styles.animatedFlags}` : className} aria-hidden="true">
+      <img src={kazakhstanFlag} alt="" width="144" height="82" />
+      <img src={chinaFlag} alt="" width="740" height="390" />
     </span>
+  )
+}
+
+const fabricWidth = 160
+const fabricHeight = 104
+const strips = 40
+const stripWidth = fabricWidth / strips
+
+function FabricFlag({ src, playing, phase }: { src: string; playing: boolean; phase: number }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const imageRef = useRef<HTMLImageElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const image = imageRef.current
+    const context = canvas?.getContext('2d')
+    if (!playing || !canvas || !image || !context) return
+
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+
+    function draw(time: number) {
+      if (!context || !image?.naturalWidth) return
+
+      const height = fabricWidth * image.naturalHeight / image.naturalWidth
+      const sourceWidth = image.naturalWidth / strips
+      const top = (fabricHeight - height) / 2
+      context.clearRect(0, 0, fabricWidth, fabricHeight)
+
+      for (let index = 0; index < strips; index++) {
+        const progress = (index + .5) / strips
+        const wave = progress * 14 - time * .004 + phase
+        const lift = Math.sin(wave) * progress * 6 + Math.sin(wave * .5) * progress * 2
+        const depth = height * (1 - (Math.cos(wave) + 1) * progress * .045)
+        const x = index * stripWidth
+        const y = top + lift + (height - depth) / 2
+        const light = Math.cos(wave - .7) * progress * .28
+
+        context.drawImage(image, index * sourceWidth, 0, sourceWidth, image.naturalHeight, x, y, stripWidth, depth)
+        context.fillStyle = light < 0 ? `rgba(5, 18, 37, ${-light})` : `rgba(255, 246, 221, ${light})`
+        context.fillRect(x, y, stripWidth, depth)
+      }
+
+      frame = requestAnimationFrame(draw)
+    }
+
+    function syncAnimation() {
+      if (!canvas || !image) return
+      cancelAnimationFrame(frame)
+      delete canvas.dataset.ready
+      if (motion.matches || !image.naturalWidth) return
+      draw(performance.now())
+      canvas.dataset.ready = ''
+    }
+
+    image.addEventListener('load', syncAnimation)
+    motion.addEventListener('change', syncAnimation)
+    syncAnimation()
+
+    return () => {
+      cancelAnimationFrame(frame)
+      delete canvas.dataset.ready
+      image.removeEventListener('load', syncAnimation)
+      motion.removeEventListener('change', syncAnimation)
+    }
+  }, [playing, phase])
+
+  return (
+    <span className={styles.fabricFlag}>
+      <canvas ref={canvasRef} width={fabricWidth} height={fabricHeight} />
+      <img ref={imageRef} src={src} alt="" />
+    </span>
+  )
+}
+
+export function ConsortiumBrand({
+  className, flagsClassName, fabric = false, playing = false,
+}: { className: string; flagsClassName: string; fabric?: boolean; playing?: boolean }) {
+  const { t } = useTranslation()
+
+  return (
+    <div className={className}>
+      {fabric ? (
+        <span className={flagsClassName} aria-hidden="true">
+          <FabricFlag src={kazakhstanFlag} playing={playing} phase={0} />
+          <FabricFlag src={chinaFlag} playing={playing} phase={1.9} />
+        </span>
+      ) : <VisitFlags className={flagsClassName} animated />}
+      <p><strong>KZ–CHINA ENGINEERING</strong><span>{t('home.visit.banner.consortium')}</span></p>
+    </div>
   )
 }
 

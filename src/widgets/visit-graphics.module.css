@@ -1,0 +1,17 @@
+@media (prefers-reduced-motion: no-preference) {
+  .animatedFlags img { animation: flag-wave 3.2s ease-in-out infinite; transform-origin: left center; }
+  .animatedFlags img + img { animation-delay: -1.6s; }
+}
+
+@keyframes flag-wave {
+  50% { transform: skewY(-3deg) scaleX(.96); }
+}
+
+.fabricFlag {
+  display: grid;
+  aspect-ratio: 160 / 104;
+  place-items: center;
+  filter: drop-shadow(0 3px 5px #020b1a9c);
+}
+.fabricFlag > * { grid-area: 1 / 1; width: 100%; }
+.fabricFlag canvas:not([data-ready]), .fabricFlag canvas[data-ready] + img { visibility: hidden; }

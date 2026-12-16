@@ -9,6 +9,7 @@ const pages = [
   ['/about', 'О нас'],
   ['/products', 'Товары'],
   ['/news', 'Новости компании'],
+  ['/partners', 'Стратегические партнёры'],
   ['/contacts', 'Контакты'],
 ] as const
 
@@ -32,7 +33,7 @@ for (const [section, title] of pages) {
       body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
     }))
     await page.goto(`/ru${section}`)
-    const headings: Record<string, string> = { '/contacts': 'Свяжитесь с нами', '/about': 'О компании KCENGINEERING' }
+    const headings: Record<string, string> = { '/contacts': 'Свяжитесь с нами', '/about': 'О компании KZ–CHINA ENGINEERING' }
     const heading = headings[section] ?? title
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
     await expect(page).toHaveTitle(new RegExp(title))
@@ -104,7 +105,7 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await page.goto('/ru')
   const news = page.getByRole('region', { name: 'Новости компании' })
   await news.scrollIntoViewIfNeeded()
-  await expect(news.getByRole('article')).toHaveCount(5)
+  await expect(news.getByRole('article')).toHaveCount(6)
   await expect.poll(() => news.locator('img').evaluateAll(
     images => images.every(image => (image as HTMLImageElement).naturalWidth > 0),
   )).toBe(true)
@@ -136,6 +137,50 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await expect(page.getByRole('heading', { level: 1, name: /В Астане состоялась встреча/ })).toBeVisible()
   await expect(page.getByText(/обладающим десятилетним опытом работы/)).toBeVisible()
   await expect(page.getByRole('img', { name: 'Деловая встреча в Астане' })).toHaveAttribute('src', '/content/news/astana-procurement/meeting.jpg')
+  await page.goto('/ru/news')
+  await page.getByRole('link', { name: /ТОО «РЕАЛ-1»: развитие сотрудничества/ }).click()
+  await expect(page).toHaveURL('/ru/news/real-1')
+  await expect(page.getByText(/Алмата Шаменова с генеральным директором/)).toBeVisible()
+  await expect(page.getByText('ЖК «Акбет» — 11 500 м², 107 квартир. Введён в эксплуатацию в 2023 году.')).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Алмат Шаменов и Арман Мубарак' })).toHaveAttribute('src', '/content/news/real-1/meeting.jpg')
+  await expect(page.getByRole('complementary').getByRole('heading', { name: 'ТОО «РЕАЛ-1»' })).toBeVisible()
+})
+
+test('shows strategic partners with licences, gallery and the responsibility note', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/ru')
+  const block = page.getByRole('region', { name: 'Стратегические партнёры' })
+  await expect(block.getByRole('listitem')).toHaveCount(5)
+  await block.getByRole('link', { name: /ТОО «Коктау Доссор»/ }).click()
+  await expect(page).toHaveURL('/ru/partners#koktau')
+  await expect(page.getByRole('heading', { level: 1, name: 'Стратегические партнёры' })).toBeVisible()
+
+  const monolit = page.getByRole('region', { name: 'ТОО «Монолит»' })
+  await expect(monolit.getByText('№ 14009586')).toBeVisible()
+  await expect(monolit.getByText('30.06.2014')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'ТОО «Коктау Доссор»' }).getByText('№ 17002396')).toBeVisible()
+  await expect(page.getByText(/Строительные работы осуществляются профильными партнёрами/)).toBeVisible()
+  const longi = page.getByRole('region', { name: 'LONGi Green Energy' })
+  await expect(longi.getByRole('img', { name: 'Логотип LONGi Green Energy' })).toBeVisible()
+  await expect(longi.getByRole('link', { name: /Встреча с LONGi в Казахстане/ })).toHaveAttribute('href', '/ru/news/longi')
+
+  await monolit.getByRole('button', { name: /Школа № 55/ }).click()
+  const dialog = page.getByRole('dialog', { name: 'Школа № 55, Астана. 2006 год' })
+  await expect(dialog.getByRole('img')).toHaveAttribute('src', '/content/partners/monolit/school-55.jpg')
+  await expect(dialog.getByText('11 из 18')).toBeVisible()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('dialog', { name: /Детский оздоровительный лагерь/ }).getByText('12 из 18')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
+
+  await page.getByRole('banner').getByRole('link', { name: 'Партнёры' }).click()
+  await page.getByRole('banner').getByRole('button', { name: /Язык сайта/ }).click()
+  await page.getByRole('banner').getByRole('link', { name: '简体中文', exact: true }).click()
+  await expect(page).toHaveURL('/zh/partners')
+  await expect(page.getByRole('heading', { level: 1, name: '战略合作伙伴' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'MONOLIT 有限责任公司' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '隆基绿能' })).toBeVisible()
+  await expect(page.getByRole('img', { name: /SG-Frutis/ }).last()).toHaveAttribute('src', '/content/partners/sg-frutis/poster-zh.jpg')
 })
 
 test('opens and validates the visit application without leaving the page', async ({ page }) => {
@@ -364,6 +409,8 @@ test('changes language from the last item of the mobile menu', async ({ page }) 
 
 for (const width of [390, 834, 1440]) {
   test(`keeps all four locales within a ${width}px viewport`, async ({ page }) => {
+    // four locales × every page: 40 navigations, more than the default 30s on a dev server
+    test.setTimeout(90_000)
     await page.setViewportSize({ width, height: 900 })
     for (const locale of ['ru', 'kk', 'en', 'zh']) {
       for (const [section] of pages) {

@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Language } from '../shared/site'
 import { ArrowRightIcon, BedIcon, FactoryIcon, PlaneIcon, UserCheckIcon } from '../shared/ui'
-import { CalendarIcon, HandshakeIcon, TransferIcon, VisitFlags } from './visit-graphics'
+import { CalendarIcon, ConsortiumBrand, HandshakeIcon, TransferIcon } from './visit-graphics'
 import styles from './visit-banner.module.css'
 
 function MealsIcon() {
@@ -44,10 +44,7 @@ export function VisitBanner({ onApply }: { language: Language; onApply: () => vo
     <div className={styles.banner}>
       <Decor />
       <a className={styles.cover} href="#visits" aria-label={t('home.visit.more')} />
-      <div className={styles.brand}>
-        <VisitFlags className={styles.flags} />
-        <p><strong>KZ–CHINA ENGINEERING</strong><span>{t('home.visit.banner.consortium')}</span></p>
-      </div>
+      <ConsortiumBrand className={styles.brand} flagsClassName={styles.flags} fabric playing />
 
       <div className={styles.intro}>
         <h2>

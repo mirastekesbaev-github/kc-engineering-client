@@ -2,7 +2,7 @@ import { useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { i18n } from '../shared/i18n'
 import { MinimalHeader } from '../widgets'
-import { brand, route, type Language } from '../shared/site'
+import { companyName, route, type Language } from '../shared/site'
 import styles from './status.module.css'
 
 export function StatusPage({ language, kind }: { language: Language; kind: 'notFound' | 'error' }) {
@@ -14,7 +14,7 @@ export function StatusPage({ language, kind }: { language: Language; kind: 'notF
   useLayoutEffect(() => {
     void i18n.changeLanguage(language)
     document.documentElement.lang = language
-    document.title = `${title} | ${brand}`
+    document.title = `${title} | ${companyName}`
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [language, title])
 

@@ -167,13 +167,14 @@ export function Dropdown({
 }
 
 export function Modal({
-  open, onClose, title, closeLabel, children,
+  open, onClose, title, closeLabel, children, className = '',
 }: {
   open: boolean
   onClose: () => void
   title: string
   closeLabel: string
   children: ReactNode
+  className?: string
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [visible, setVisible] = useState(open)
@@ -206,7 +207,7 @@ export function Modal({
   return (
     <dialog
       ref={dialog}
-      className={styles.modal}
+      className={`${styles.modal} ${className}`}
       data-closing={!open && visible}
       aria-labelledby={titleId}
       onCancel={event => {

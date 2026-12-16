@@ -108,8 +108,9 @@ export function Header({ language, section }: NavigationProps) {
               ))}
             </Dropdown>
             <NavLink to={route(language, 'news')}>{t('nav.news')}</NavLink>
-            <NavLink to={route(language, 'contacts')}>{t('nav.contacts')}</NavLink>
+            <NavLink to={route(language, 'partners')}>{t('nav.partners')}</NavLink>
             <NavLink to={route(language, 'about')}>{t('nav.about')}</NavLink>
+            <NavLink to={route(language, 'contacts')}>{t('nav.contacts')}</NavLink>
             <Dropdown
               label={<>{t('nav.language')}<span className={styles.languageCode}>{languageLabels[language]}</span></>}
               ariaLabel={`${t('nav.language')}: ${languageNames[language]}`}
@@ -124,11 +125,11 @@ export function Header({ language, section }: NavigationProps) {
           </div>
           <FeedbackButton className={styles.menuAction} />
         </div>
-        <FeedbackButton className={styles.barAction} />
         <div className={styles.headerActions}>
           <div className={styles.barWhatsapp}>
             <WhatsAppLink />
           </div>
+          <FeedbackButton className={styles.barAction} iconOnly />
           <div className={styles.barLanguage}>
             <LanguageMenu language={language} section={section} />
           </div>
@@ -148,7 +149,7 @@ export function Header({ language, section }: NavigationProps) {
   )
 }
 
-const footerPages = ['news', 'about', 'contacts'] as const
+const footerPages = ['news', 'partners', 'about', 'contacts'] as const
 
 export function Footer({ language }: { language: Language }) {
   const { t } = useTranslation()

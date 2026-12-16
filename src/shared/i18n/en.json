@@ -3,6 +3,7 @@
     "home": "Home",
     "sectors": "Sectors",
     "news": "News",
+    "partners": "Partners",
     "contacts": "Contacts",
     "about": "Company",
     "language": "Site language",
@@ -82,6 +83,59 @@
     "all": "All news",
     "read": "Read article",
     "items": {
+      "real-1": {
+        "title": "KZ–CHINA ENGINEERING and REAL-1 LLP: expanding cooperation in construction",
+        "summary": "The CEOs of KZ–CHINA ENGINEERING and the construction company REAL-1 discussed Chinese technologies, materials and new residential projects.",
+        "body": [
+          "As part of expanding its business ties and developing Kazakh–Chinese cooperation, Almat Shamenov, CEO of KZ–CHINA ENGINEERING, held an informal meeting with Arman Mubarak, CEO of the construction company REAL-1 LLP.",
+          "At the friendly meeting, the parties discussed long-term cooperation, the adoption of advanced Chinese construction technologies, the use of modern materials and new construction projects in Kazakhstan.",
+          "REAL-1 LLP has been operating since 1997 and has many years of experience in residential and commercial construction."
+        ],
+        "facts": [
+          {
+            "value": "1997",
+            "text": "year REAL-1 LLP was founded"
+          },
+          {
+            "value": "4",
+            "text": "residential complexes completed in Pavlodar in 2020–2023"
+          },
+          {
+            "value": "≈₸1.8 bn",
+            "text": "2024 revenue according to the company’s financial statements"
+          },
+          {
+            "value": ">₸775 m",
+            "text": "2024 net profit"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Completed projects in Pavlodar",
+            "text": [
+              "Akbet residential complex — 11,500 m², 107 apartments. Commissioned in 2023.",
+              "AiSuLu residential complex — four club-type residential buildings with a total apartment area of 5,380 m². Completed in 2021.",
+              "Yestaya residential complex — two residential buildings with a total living area of 2,135 m². Completed in 2021.",
+              "Azaliya residential complex — two residential buildings with a total living area of 3,560 m². Completed in 2020.",
+              "The company is now building a new project, the modern Madina residential complex."
+            ]
+          },
+          {
+            "title": "Prospects for cooperation",
+            "text": [
+              "Particular attention is paid to working directly with Chinese manufacturers of building materials, facade panels, window systems, electrical cables and modern engineering equipment.",
+              "The parties are also considering business trips to China to visit factories, study production technologies and establish long-term partnerships.",
+              "KZ–CHINA ENGINEERING continues to expand its business network, bringing together the experience of Kazakhstani construction companies and the technological capabilities of Chinese manufacturers. Our priorities are long-term cooperation, innovation and new opportunities for Kazakhstan’s construction industry."
+            ]
+          }
+        ],
+        "partnerName": "REAL-1 LLP",
+        "partnerText": "A construction company from Pavlodar operating since 1997: residential and commercial real estate.",
+        "photos": [
+          "Almat Shamenov and Arman Mubarak",
+          "Prospects for cooperation with REAL-1 LLP"
+        ]
+      },
       "astana-procurement": {
         "title": "Meeting with a leading public procurement expert in Astana",
         "summary": "KZ–CHINA ENGINEERING met with Askhat Zhanseitov, a lawyer and public procurement expert, in Astana.",
@@ -129,7 +183,7 @@
         "authorText": "Manages infrastructure and industrial projects, drawing on experience in energy, construction and international partnerships."
       },
       "tongsheng": {
-        "title": "KCENGINEERING and Tongsheng sign a cooperation agreement",
+        "title": "KZ–CHINA ENGINEERING and Tongsheng sign a cooperation agreement",
         "summary": "The consortium and the Chinese technology company will work to develop trenchless pipeline rehabilitation in Kazakhstan.",
         "body": [
           "The agreement was signed with Tongsheng Environmental Technology (Hebei) Co., Ltd. (通盛环境科技（河北）有限公司). It covers the repair and modernisation of water supply and wastewater networks.",
@@ -160,7 +214,7 @@
           {
             "title": "The partners’ roles",
             "text": [
-              "Tongsheng provides technology, equipment and experience from projects in China. KCENGINEERING is responsible for network surveys, design, adapting solutions to Kazakhstan’s standards and carrying out the work on site.",
+              "Tongsheng provides technology, equipment and experience from projects in China. KZ–CHINA ENGINEERING is responsible for network surveys, design, adapting solutions to Kazakhstan’s standards and carrying out the work on site.",
               "If your site needs pipeline repair, leave a request and we will run diagnostics and propose a suitable technology."
             ]
           }
@@ -168,9 +222,9 @@
       },
       "longi": {
         "title": "Meeting with LONGi in Kazakhstan",
-        "summary": "LONGi representatives came to Kazakhstan and discussed solar and wind energy projects with the KCENGINEERING team.",
+        "summary": "LONGi representatives came to Kazakhstan and discussed solar and wind energy projects with the KZ–CHINA ENGINEERING team.",
         "body": [
-          "Representatives of LONGi Green Energy came to Kazakhstan and met the KCENGINEERING team. The talks covered possible joint solar and wind energy projects in Kazakhstan.",
+          "Representatives of LONGi Green Energy came to Kazakhstan and met the KZ–CHINA ENGINEERING team. The talks covered possible joint solar and wind energy projects in Kazakhstan.",
           "The parties also discussed localising production and investment in Kazakhstan."
         ],
         "partnerName": "LONGi Green Energy (隆基绿能)",
@@ -205,7 +259,7 @@
             "title": "Why LONGi",
             "text": [
               "LONGi Green Energy is one of the largest manufacturers in global solar energy. The company develops monocrystalline silicon and BC solar cell technology and also produces energy storage systems and equipment for green hydrogen production.",
-              "For KCENGINEERING, working with such a manufacturer means access to proven equipment for solar power plants and energy systems without unnecessary intermediaries."
+              "For KZ–CHINA ENGINEERING, working with such a manufacturer means access to proven equipment for solar power plants and energy systems without unnecessary intermediaries."
             ]
           },
           {
@@ -226,6 +280,168 @@
     "ctaText": "Tell us about your project and we will find the technology and a partner in China.",
     "ctaButton": "Leave a request",
     "media": "Photos and video"
+  },
+  "partners": {
+    "title": "Strategic partners",
+    "description": "We bring together the professional expertise, international experience and business opportunities of Kazakhstan and China.",
+    "eyebrow": "Partners",
+    "homeText": "Companies KZ–CHINA ENGINEERING delivers projects with: licensed construction, technology for utility networks and solar energy, and exports from Kazakhstan to China.",
+    "all": "All partners",
+    "overview": "Partners on this page",
+    "cta": "Discuss a project",
+    "disclaimer": "KZ–CHINA ENGINEERING provides international consulting, project coordination and support. Construction work is carried out by specialised partners under their valid licences and signed contracts.",
+    "license": {
+      "title": "State construction licence",
+      "category": "Category {{category}}",
+      "number": "Number",
+      "date": "Issued"
+    },
+    "gallery": {
+      "objects": "Completed projects",
+      "base": "Production base",
+      "close": "Close",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "counter": "{{number}} of {{total}}"
+    },
+    "items": {
+      "monolit": {
+        "name": "Monolit LLP",
+        "short": "Construction · Category I licence",
+        "field": "Construction",
+        "city": "Astana",
+        "text": [
+          "A strategic construction partner of KZ–CHINA ENGINEERING for projects in the Republic of Kazakhstan within its licensed scope of work.",
+          "The company has been in construction since the early 1990s: it took part in building the Karmet steel plant and has built housing, schools and public buildings in Astana, Atyrau, Pavlodar, Borovoe and Kokshetau. Its clients have included the Pavlodar and Atyrau refineries, Kazakhstan Temir Zholy and the ministries of finance, defence, internal affairs and education.",
+          "Its own production base in Astana includes concrete and mortar plants, wall-block production, woodworking and metalworking shops, a PVC window shop, a fleet of construction machinery and a railway siding. For cast-in-place housing it uses PERI and PASCHAL formwork."
+        ],
+        "facts": [
+          {
+            "value": "1992",
+            "text": "in the construction market since"
+          },
+          {
+            "value": "1997",
+            "text": "building in Astana since the capital’s first years"
+          },
+          {
+            "value": "Cat. I",
+            "text": "construction and installation licence"
+          },
+          {
+            "value": "3 countries",
+            "text": "Kazakhstan, Turkmenistan, Russia"
+          }
+        ],
+        "listTitle": "Licensed scope of work",
+        "list": [
+          "Utility networks and systems",
+          "Roads of all categories",
+          "Cast-in-place and reinforced concrete structures",
+          "Steel structures",
+          "Bridges and bridge structures",
+          "Hydraulic structures",
+          "Power lines",
+          "Communication and telecom lines"
+        ],
+        "photos": {
+          "nursaya": "Nursaya residential complex, Astana",
+          "nauryz": "Nauryz residential complex, Astana. Client: Bakkara LLP",
+          "minfin": "Ministry of Finance of the Republic of Kazakhstan, Astana",
+          "school-198": "198-pupil school in Pogranichnik village, Aksu. 2006",
+          "kazakhtelecom": "Reconstruction of the Kazakhtelecom building. 2005",
+          "pavlodar-center": "Overhaul of Polyclinic No. 3 into a research centre, Pavlodar. 2001",
+          "microdistrict-9": "The first apartment building in Astana’s 9th microdistrict",
+          "dormitory": "Apartment-type dormitories on Kerei-Zhanibek Khandar St, Astana. 2016",
+          "atyrau": "Residential complex for the Atyrau refinery, Atyrau. 2004",
+          "townhouse": "Townhouse with built-in parking on Turan Ave, Astana. 2012",
+          "school-55": "School No. 55, Astana. 2006",
+          "baldauren": "Baldauren children’s health camp, Borovoe. 2002",
+          "house-1999": "18-apartment building, Astana. 1999",
+          "concrete-plant": "Concrete and mortar plant",
+          "railway": "Railway siding at the base",
+          "warehouses": "Warehouses",
+          "crane": "Truck crane",
+          "hotel": "Hotel at the base"
+        }
+      },
+      "koktau": {
+        "name": "Koktau Dossor LLP",
+        "short": "Construction · Category III licence",
+        "field": "Construction",
+        "city": "Atyrau",
+        "text": [
+          "A strategic construction partner working under its valid licence and signed contracts.",
+          "The Atyrau-region company carries out construction and installation work under a Category III state licence issued by the Atyrau Region State Architecture and Construction Control Department."
+        ]
+      },
+      "sgfrutis": {
+        "name": "SG-Frutis LLP",
+        "short": "Agricultural exports to China",
+        "field": "Export and international trade",
+        "city": "Pavlodar",
+        "text": [
+          "A strategic partner for developing export channels, international trade and cooperation with foreign companies.",
+          "The Pavlodar-based company is developing supplies of Kazakh agricultural products to the Chinese market: grains, oilseeds and pulses."
+        ],
+        "listTitle": "Export products",
+        "list": [
+          "Wheat",
+          "Barley",
+          "Rapeseed",
+          "Soybeans",
+          "Flax",
+          "Red and green lentils",
+          "Peas"
+        ],
+        "photos": {
+          "poster": "Kazakh agricultural exports to China — SG-Frutis LLP"
+        }
+      },
+      "tongsheng": {
+        "name": "Tongsheng Environmental Technology",
+        "short": "Trenchless pipeline repair",
+        "field": "Technology for utility networks",
+        "city": "Hebei, China",
+        "text": [
+          "KZ–CHINA ENGINEERING’s technology partner for repairing and modernising water supply and wastewater networks. A cooperation agreement has been signed with Tongsheng Environmental Technology (Hebei) Co., Ltd. (通盛环境科技（河北）有限公司).",
+          "Tongsheng provides the technology, equipment and experience from projects in China. KZ–CHINA ENGINEERING is responsible for network surveys, design, adapting solutions to Kazakhstan’s standards and carrying out the work on site."
+        ],
+        "listTitle": "Technology",
+        "list": [
+          "Robotic network inspection",
+          "CIPP: relining a pipe from the inside with a resin-soaked liner",
+          "UV-CIPP: curing the liner with ultraviolet light",
+          "Training for local specialists"
+        ]
+      },
+      "longi": {
+        "name": "LONGi Green Energy",
+        "short": "Solar and wind energy",
+        "field": "Renewable energy",
+        "city": "Xi’an, China",
+        "text": [
+          "One of the world leaders in photovoltaics and a developer of monocrystalline silicon and BC solar cell technology. The company also makes energy storage systems and equipment for green hydrogen production.",
+          "LONGi representatives came to Kazakhstan for talks with the KZ–CHINA ENGINEERING team. The parties discussed joint solar and wind energy projects, localising production and investment in Kazakhstan."
+        ],
+        "facts": [
+          {
+            "value": "#1",
+            "text": "worldwide in monocrystalline silicon wafer shipments"
+          },
+          {
+            "value": "Top 2",
+            "text": "among global solar panel suppliers"
+          },
+          {
+            "value": "160+",
+            "text": "countries of presence"
+          }
+        ]
+      }
+    },
+    "news": "Read the news",
+    "logo": "{{name}} logo"
   },
   "upcoming": {
     "description": "This section is coming soon."
@@ -383,7 +599,7 @@
   },
   "about": {
     "title": "About us",
-    "description": "KCENGINEERING is a Kazakhstan–China engineering consortium. We bring together local engineering expertise and our Chinese partners’ manufacturing capabilities to modernize buildings and utility networks.",
+    "description": "KZ–CHINA ENGINEERING is a Kazakhstan–China engineering consortium. We bring together local engineering expertise and our Chinese partners’ manufacturing capabilities to modernize buildings and utility networks.",
     "heading": "About",
     "stats": {
       "countries": "Partner countries: Kazakhstan and China",
@@ -530,17 +746,13 @@
   "explainer": {
     "eyebrow": "About the service",
     "contextTitle": "Why it matters",
-    "scopeTitle": "What KCENGINEERING does",
+    "scopeTitle": "What KZ–CHINA ENGINEERING does",
     "pipelines": {
       "title": "What is trenchless CIPP rehabilitation",
       "text": [
         "CIPP (cured-in-place pipe) is a method in which a flexible liner saturated with polymer resin is pulled into a worn pipe. Once cured with steam, hot water or UV light, the liner becomes a new seamless pipe inside the old one.",
         "The work is done through existing manholes, so there is no need to dig up roads, close streets or restore landscaping afterwards. The smooth, jointless wall improves flow capacity and keeps roots and soil out."
       ],
-      "residents": {
-        "title": "Faster repairs mean less disruption for residents",
-        "text": "Restoring pipes quickly through existing manholes helps shorten street restrictions and maintain access to homes."
-      },
       "context": "Sewer networks in Kazakhstan are 54% worn and water supply networks 38%, and the national project plans to renew thousands of kilometres of pipes by 2029. Repairing one section by excavation takes 2–6 months: closed streets, traffic jams, water outages and damaged landscaping. Trenchless rehabilitation does the same job in a few days.",
       "facts": [
         {
@@ -554,9 +766,13 @@
         {
           "value": "from 3 days",
           "label": "for the same section with CIPP"
+        },
+        {
+          "value": "Faster",
+          "label": "Restoring pipes quickly through existing manholes helps shorten street restrictions and maintain access to homes."
         }
       ],
-      "source": "Sources: Ministry of Industry and Construction of Kazakhstan, 2026; KCENGINEERING data.",
+      "source": "Sources: Ministry of Industry and Construction of Kazakhstan, 2026; KZ–CHINA ENGINEERING data.",
       "scope": [
         "CCTV inspection and network assessment",
         "Robotic pipe cleaning",
@@ -614,7 +830,7 @@
           "label": "fire resistance — non-combustible insulation only"
         }
       ],
-      "source": "Sources: Almaty city administration, 2026; KCENGINEERING data.",
+      "source": "Sources: Almaty city administration, 2026; KZ–CHINA ENGINEERING data.",
       "scope": [
         "Facade survey",
         "Design in line with the city code",
@@ -643,7 +859,7 @@
           "label": "electricity savings with energy-efficient systems"
         }
       ],
-      "source": "Sources: IEA, The Future of Cooling; KCENGINEERING data.",
+      "source": "Sources: IEA, The Future of Cooling; KZ–CHINA ENGINEERING data.",
       "scope": [
         "Heat load calculation",
         "Equipment selection",
@@ -751,7 +967,7 @@
     "partner": {
       "eyebrow": "Technology partner",
       "title": "Tongsheng Environmental Technology (Hebei)",
-      "text": "KCENGINEERING has signed a cooperation agreement with Tongsheng. The companies plan to introduce robotic inspection, CIPP and UV-CIPP for water supply and sewer networks in Kazakhstan.",
+      "text": "KZ–CHINA ENGINEERING has signed a cooperation agreement with Tongsheng. The companies plan to introduce robotic inspection, CIPP and UV-CIPP for water supply and sewer networks in Kazakhstan.",
       "link": "Read article"
     },
     "assessment": {
@@ -941,7 +1157,7 @@
     "partner": {
       "eyebrow": "Technology partner",
       "title": "LONGi Green Energy",
-      "text": "Representatives of LONGi, one of the world leaders in solar energy, came to Kazakhstan for talks with the KCENGINEERING team. The parties discussed joint solar and wind energy projects in Kazakhstan.",
+      "text": "Representatives of LONGi, one of the world leaders in solar energy, came to Kazakhstan for talks with the KZ–CHINA ENGINEERING team. The parties discussed joint solar and wind energy projects in Kazakhstan.",
       "link": "Read the news"
     }
   },
@@ -1426,6 +1642,17 @@
     "code": "Error {{code}}"
   },
   "gallery": {
+    "power": {
+      "storage": "Containerized energy storage next to a substation",
+      "services": "Engineers at an electrical substation",
+      "renewableTitle": "Solar and wind power",
+      "renewableOutcome": "Clean power generation and support for Kazakhstan’s green transition.",
+      "storageTitle": "Battery energy storage systems (BESS)",
+      "grid": "Electrical substation and power lines in the Kazakh steppe",
+      "renewables": "Solar panels and wind turbines in the foothills"
+    },
+    "pause": "Pause slideshow",
+    "play": "Resume slideshow",
     "previous": "Previous slide",
     "next": "Next slide",
     "carousel": "carousel",

@@ -5,9 +5,9 @@ import { I18nextProvider } from 'react-i18next'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import '@fontsource-variable/inter'
-import { AboutPage, ContactsPage, HomePage, NewDirectionPage, NewsSectionPage, StatusPage, SectorPage, UpcomingPage } from '../pages'
+import { AboutPage, ContactsPage, HomePage, NewDirectionPage, NewsSectionPage, PartnersPage, StatusPage, SectorPage, UpcomingPage } from '../pages'
 import { i18n } from '../shared/i18n'
-import { brand, directions, newsStories, pages, pathLanguage, route, sectors, type Language, type NewsStory, type Section, type Sector } from '../shared/site'
+import { companyName, directions, newsStories, pages, pathLanguage, route, sectors, type Language, type NewsStory, type Section, type Sector } from '../shared/site'
 import { Footer, Header } from '../widgets'
 import { SiteErrorBoundary } from './error-boundary'
 import './global.css'
@@ -43,7 +43,7 @@ function Site({ language, section, sector, story }: { language: Language; sectio
     const newDirection = section === 'cables'
     const titleKey = story ? `news.items.${story}.title`
       : sector ? `sectors.${sector}.title` : newDirection ? `home.directions.${section}.title` : `${section}.title`
-    document.title = `${i18n.t(titleKey, { lng: language })} | ${brand}`
+    document.title = `${i18n.t(titleKey, { lng: language })} | ${companyName}`
   }, [language, section, sector, story])
 
   useLayoutEffect(() => {
@@ -66,6 +66,7 @@ function Site({ language, section, sector, story }: { language: Language; sectio
         {section === 'cables' && <NewDirectionPage direction={section} language={language} />}
         {section === 'home' && <HomePage language={language} />}
         {section === 'about' && <AboutPage language={language} />}
+        {section === 'partners' && <PartnersPage language={language} />}
         {section === 'contacts' && <ContactsPage language={language} />}
         {section === 'news' && <NewsSectionPage language={language} story={story} />}
         {section === 'products' && <UpcomingPage page={section} language={language} />}
