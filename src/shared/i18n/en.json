@@ -82,6 +82,59 @@
     "all": "All news",
     "read": "Read article",
     "items": {
+      "real-1": {
+        "title": "KZ–CHINA ENGINEERING and REAL-1 LLP: expanding cooperation in construction",
+        "summary": "The CEOs of KZ–CHINA ENGINEERING and the construction company REAL-1 discussed Chinese technologies, materials and new residential projects.",
+        "body": [
+          "As part of expanding its business ties and developing Kazakh–Chinese cooperation, Almat Shamenov, CEO of KZ–CHINA ENGINEERING, held an informal meeting with Arman Mubarak, CEO of the construction company REAL-1 LLP.",
+          "At the friendly meeting, the parties discussed long-term cooperation, the adoption of advanced Chinese construction technologies, the use of modern materials and new construction projects in Kazakhstan.",
+          "REAL-1 LLP has been operating since 1997 and has many years of experience in residential and commercial construction."
+        ],
+        "facts": [
+          {
+            "value": "1997",
+            "text": "year REAL-1 LLP was founded"
+          },
+          {
+            "value": "4",
+            "text": "residential complexes completed in Pavlodar in 2020–2023"
+          },
+          {
+            "value": "≈₸1.8 bn",
+            "text": "2024 revenue according to the company’s financial statements"
+          },
+          {
+            "value": ">₸775 m",
+            "text": "2024 net profit"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Completed projects in Pavlodar",
+            "text": [
+              "Akbet residential complex — 11,500 m², 107 apartments. Commissioned in 2023.",
+              "AiSuLu residential complex — four club-type residential buildings with a total apartment area of 5,380 m². Completed in 2021.",
+              "Yestaya residential complex — two residential buildings with a total living area of 2,135 m². Completed in 2021.",
+              "Azaliya residential complex — two residential buildings with a total living area of 3,560 m². Completed in 2020.",
+              "The company is now building a new project, the modern Madina residential complex."
+            ]
+          },
+          {
+            "title": "Prospects for cooperation",
+            "text": [
+              "Particular attention is paid to working directly with Chinese manufacturers of building materials, facade panels, window systems, electrical cables and modern engineering equipment.",
+              "The parties are also considering business trips to China to visit factories, study production technologies and establish long-term partnerships.",
+              "KZ–CHINA ENGINEERING continues to expand its business network, bringing together the experience of Kazakhstani construction companies and the technological capabilities of Chinese manufacturers. Our priorities are long-term cooperation, innovation and new opportunities for Kazakhstan’s construction industry."
+            ]
+          }
+        ],
+        "partnerName": "REAL-1 LLP",
+        "partnerText": "A construction company from Pavlodar operating since 1997: residential and commercial real estate.",
+        "photos": [
+          "Almat Shamenov and Arman Mubarak",
+          "Prospects for cooperation with REAL-1 LLP"
+        ]
+      },
       "astana-procurement": {
         "title": "Meeting with a leading public procurement expert in Astana",
         "summary": "KZ–CHINA ENGINEERING met with Askhat Zhanseitov, a lawyer and public procurement expert, in Astana.",

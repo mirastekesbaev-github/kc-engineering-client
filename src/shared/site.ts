@@ -27,7 +27,7 @@ export const directionMedia: Record<Direction, string> = {
   cables: '/content/cables/cable-mini.webp',
 }
 export const pages = ['products', 'news', 'contacts', 'about'] as const
-export const newsStories = ['astana-procurement', 'ekaterina', 'partnership', 'tongsheng', 'longi'] as const
+export const newsStories = ['real-1', 'astana-procurement', 'ekaterina', 'partnership', 'tongsheng', 'longi'] as const
 export type NewsStory = typeof newsStories[number]
 export type Page = typeof pages[number]
 export type Section = Direction | Page | 'home'

@@ -11,9 +11,12 @@ export const newsLogos: Partial<Record<NewsStory, string>> = {
   longi: '/media/news/longi.svg',
 }
 
-type Photo = { src: string; width: number; height: number }
+// natural: show the whole image (posters, infographics) instead of cropping it to 4:3.
+type Photo = { src: string; width: number; height: number; natural?: boolean }
 type StoryMedia = { cover?: Photo; photos: Photo[]; video?: { src: string; poster: string } }
 
+const real1Meeting = { src: '/content/news/real-1/meeting.jpg', width: 1448, height: 1086 }
+const real1Infographic = { src: '/content/news/real-1/infographic.jpg', width: 1254, height: 1254, natural: true }
 const astanaMeeting = { src: '/content/news/astana-procurement/meeting.jpg', width: 1411, height: 1600 }
 const windFarm = { src: '/content/news/longi/wind-farm.jpg', width: 1080, height: 672 }
 const tongshengMeeting = { src: '/content/news/tongsheng/handshake.jpg', width: 899, height: 674 }
@@ -28,6 +31,7 @@ const newsAuthors: Partial<Record<NewsStory, Photo>> = {
 }
 
 const newsMedia: Partial<Record<NewsStory, StoryMedia>> = {
+  'real-1': { cover: real1Meeting, photos: [real1Meeting, real1Infographic] },
   'astana-procurement': { cover: astanaMeeting, photos: [astanaMeeting] },
   ekaterina: { cover: ekaterina, photos: [] },
   partnership: { cover: denisLi, photos: [] },
@@ -187,7 +191,7 @@ export function NewsPage({ language, story }: { language: Language; story?: News
               <h2>{t(media.video ? 'news.media' : 'news.photos')}</h2>
               <div className={`${styles.mediaGrid} ${media.video ? styles.withVideo : ''} ${media.photos.length === 1 ? styles.singlePhoto : ''}`}>
                 {media.photos.map((photo, index) => (
-                  <figure key={photo.src} className={styles.mediaPhoto}>
+                  <figure key={photo.src} className={photo.natural ? `${styles.mediaPhoto} ${styles.natural}` : styles.mediaPhoto}>
                     <img src={photo.src} alt={captions[index] ?? ''} width={photo.width} height={photo.height} loading="lazy" />
                     {captions[index] && <figcaption>{captions[index]}</figcaption>}
                   </figure>

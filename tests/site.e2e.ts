@@ -104,7 +104,7 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await page.goto('/ru')
   const news = page.getByRole('region', { name: 'Новости компании' })
   await news.scrollIntoViewIfNeeded()
-  await expect(news.getByRole('article')).toHaveCount(5)
+  await expect(news.getByRole('article')).toHaveCount(6)
   await expect.poll(() => news.locator('img').evaluateAll(
     images => images.every(image => (image as HTMLImageElement).naturalWidth > 0),
   )).toBe(true)
@@ -136,6 +136,13 @@ test('opens company news from the homepage and redirects the old projects URL', 
   await expect(page.getByRole('heading', { level: 1, name: /В Астане состоялась встреча/ })).toBeVisible()
   await expect(page.getByText(/обладающим десятилетним опытом работы/)).toBeVisible()
   await expect(page.getByRole('img', { name: 'Деловая встреча в Астане' })).toHaveAttribute('src', '/content/news/astana-procurement/meeting.jpg')
+  await page.goto('/ru/news')
+  await page.getByRole('link', { name: /ТОО «РЕАЛ-1»: развитие сотрудничества/ }).click()
+  await expect(page).toHaveURL('/ru/news/real-1')
+  await expect(page.getByText(/Алмата Шаменова с генеральным директором/)).toBeVisible()
+  await expect(page.getByText('ЖК «Акбет» — 11 500 м², 107 квартир. Введён в эксплуатацию в 2023 году.')).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Алмат Шаменов и Арман Мубарак' })).toHaveAttribute('src', '/content/news/real-1/meeting.jpg')
+  await expect(page.getByRole('complementary').getByRole('heading', { name: 'ТОО «РЕАЛ-1»' })).toBeVisible()
 })
 
 test('opens and validates the visit application without leaving the page', async ({ page }) => {
