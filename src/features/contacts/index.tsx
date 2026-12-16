@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { contacts, phoneHref, whatsappHref } from '../../shared/site'
-import { Modal, PrimaryButton, SendIcon, TextArea, TextField, WhatsAppIcon } from '../../shared/ui'
+import { Modal, PhoneCallbackIcon, PrimaryButton, SendIcon, TextArea, TextField, WhatsAppIcon } from '../../shared/ui'
 import styles from './contacts.module.css'
 import { usePhoneField } from './use-phone-field'
 
@@ -24,13 +24,18 @@ export function WhatsAppLink() {
   )
 }
 
-export function FeedbackButton({ className }: { className?: string }) {
+export function FeedbackButton({ className, iconOnly = false }: { className?: string; iconOnly?: boolean }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
+  const label = t('feedback.callback')
 
   return (
     <>
-      <PrimaryButton className={className} onClick={() => setOpen(true)}>{t('feedback.callback')}</PrimaryButton>
+      {iconOnly ? (
+        <PrimaryButton className={className} onClick={() => setOpen(true)} aria-label={label} title={label}>
+          <PhoneCallbackIcon />
+        </PrimaryButton>
+      ) : <PrimaryButton className={className} onClick={() => setOpen(true)}>{label}</PrimaryButton>}
       <Modal open={open} onClose={() => setOpen(false)} title={t('feedback.modalTitle')} closeLabel={t('feedback.close')}>
         <FeedbackForm onDone={() => setOpen(false)} />
       </Modal>

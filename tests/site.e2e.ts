@@ -404,6 +404,8 @@ test('changes language from the last item of the mobile menu', async ({ page }) 
 
 for (const width of [390, 834, 1440]) {
   test(`keeps all four locales within a ${width}px viewport`, async ({ page }) => {
+    // four locales × every page: 40 navigations, more than the default 30s on a dev server
+    test.setTimeout(90_000)
     await page.setViewportSize({ width, height: 900 })
     for (const locale of ['ru', 'kk', 'en', 'zh']) {
       for (const [section] of pages) {

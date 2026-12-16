@@ -65,6 +65,18 @@
   padding: 8px 14px;
   font-size: .875rem;
 }
+/* the bar button is a round icon, the same size as the WhatsApp link before it, with the
+   same 12px on both sides as between the phone number and WhatsApp */
+.header .barAction {
+  flex: none;
+  width: 40px;
+  min-height: 40px;
+  height: 40px;
+  margin-inline: 0 6px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.0625rem;
+}
 .mainNav {
   flex: 1;
   display: flex;
@@ -82,7 +94,8 @@
 .services > button svg:last-child,
 .barLanguage button svg:last-child,
 .barLanguage [data-open] { transition: none; }
-.headerActions { display: flex; align-items: center; gap: 6px; }
+/* -8px: the 20px header gap before the bar buttons becomes the 12px used between them */
+.headerActions { display: flex; align-items: center; gap: 6px; margin-inline-start: -8px; }
 .contact { display: flex; align-items: center; gap: 12px; }
 .services a.directionLink {
   display: flex;
@@ -283,7 +296,8 @@
   }
 }
 @media (max-width: 1439px) {
-  .header .barAction { margin-left: auto; }
+  .headerActions { margin-left: auto; }
+  .header .barAction { margin-inline: 6px 0; }
   .menuToggle { display: grid; margin-inline-end: -16px; }
   .menuToggle:focus-visible { outline-offset: -2px; }
   .menu {
