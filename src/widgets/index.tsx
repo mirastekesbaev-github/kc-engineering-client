@@ -108,6 +108,7 @@ export function Header({ language, section }: NavigationProps) {
               ))}
             </Dropdown>
             <NavLink to={route(language, 'news')}>{t('nav.news')}</NavLink>
+            <NavLink to={route(language, 'partners')}>{t('nav.partners')}</NavLink>
             <NavLink to={route(language, 'contacts')}>{t('nav.contacts')}</NavLink>
             <NavLink to={route(language, 'about')}>{t('nav.about')}</NavLink>
             <Dropdown
@@ -148,7 +149,7 @@ export function Header({ language, section }: NavigationProps) {
   )
 }
 
-const footerPages = ['news', 'about', 'contacts'] as const
+const footerPages = ['news', 'partners', 'about', 'contacts'] as const
 
 export function Footer({ language }: { language: Language }) {
   const { t } = useTranslation()

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Calculator } from '../features/calculators'
 import { FeedbackForm } from '../features/contacts'
 import {
-  brand, contacts, directionMedia, directions, directionTitleKey, emailHref, mapHref, newsArticleRoute, newsStories, phoneHref, route, whatsappHref,
+  companyName, contacts, directionMedia, directions, directionTitleKey, emailHref, mapHref, newsArticleRoute, newsStories, phoneHref, route, whatsappHref,
   type Language, type NewsStory, type Sector,
 } from '../shared/site'
 import {
@@ -16,6 +16,7 @@ import { DirectionCardMedia } from '../shared/ui/direction-card-media'
 import { BlueprintBackdrop, Consultation, HeroVisit, Process, directionName } from '../widgets'
 import { BusinessVisits } from '../widgets/business-visits'
 import { HomeNews, NewsPage, newsLogos } from './news'
+import { HomePartners, PartnersContent } from './partners'
 import { DirectionHeroImage, DirectionSections, directionPages } from './direction'
 import styles from './pages.module.css'
 
@@ -107,6 +108,7 @@ export function HomePage({ language }: { language: Language }) {
       </section>
       <BusinessVisits language={language} open={visitOpen} onOpenChange={setVisitOpen} />
       <HomeNews language={language} />
+      <HomePartners language={language} />
       <Process />
       <Consultation />
     </>
@@ -267,7 +269,7 @@ export function AboutPage({ language }: { language: Language }) {
       <PageHero
         language={language}
         current={t('nav.about')}
-        title={<>{t('about.heading')} <span className={styles.heroAccent}>{brand}</span></>}
+        title={<>{t('about.heading')} <span className={styles.heroAccent}>{companyName}</span></>}
         description={t('about.description')}
       />
       <section className={styles.stats}>
@@ -454,6 +456,16 @@ export function NewsSectionPage({ language, story }: { language: Language; story
         <PageHero language={language} current={t('nav.news')} title={t('news.title')} description={t('news.subtitle')} />
       )}
       <NewsPage language={language} story={story} />
+    </>
+  )
+}
+
+export function PartnersPage({ language }: { language: Language }) {
+  const { t } = useTranslation()
+  return (
+    <>
+      <PageHero language={language} current={t('nav.partners')} title={t('partners.title')} description={t('partners.description')} />
+      <PartnersContent language={language} />
     </>
   )
 }
