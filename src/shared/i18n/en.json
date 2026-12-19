@@ -83,6 +83,19 @@
     "all": "All news",
     "read": "Read article",
     "items": {
+      "construction-materials": {
+        "title": "Cement and rebar supply across Kazakhstan",
+        "summary": "Agreements with manufacturers cover every region of Kazakhstan and include a deferred payment option.",
+        "body": [
+          "KZ–CHINA ENGINEERING has reached agreements with manufacturers to supply cement and construction rebar to every region of Kazakhstan. Deferred payment is among the available terms.",
+          "The manufacturers’ willingness to discuss flexible payment terms reflects their confidence in the company and creates more options for supplying major public-sector and infrastructure projects.",
+          "Ahead of the 2027 construction season, KZ–CHINA ENGINEERING continues to expand its network of strategic partners to help keep construction sites supplied with quality materials."
+        ],
+        "photos": [
+          "Banner for the online conference on cement and rebar supply",
+          "Construction rebar in storage"
+        ]
+      },
       "real-1": {
         "title": "KZ–CHINA ENGINEERING and REAL-1 LLP: expanding cooperation in construction",
         "summary": "The CEOs of KZ–CHINA ENGINEERING and the construction company REAL-1 discussed Chinese technologies, materials and new residential projects.",
