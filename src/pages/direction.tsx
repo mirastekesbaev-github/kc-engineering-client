@@ -23,6 +23,8 @@ type DirectionPage = {
   partner?: { logo: string; name: string; article: NewsStory }
 }
 
+const showPowerCarousel = false
+
 export const directionPages: Partial<Record<Direction, DirectionPage>> = {
   pipelines: {
     prefix: 'pipeline',
@@ -40,13 +42,13 @@ export const directionPages: Partial<Record<Direction, DirectionPage>> = {
   },
   power: {
     prefix: 'power',
-    images: [
+    images: showPowerCarousel ? [
       '/media/power/power-slide-grid.webp',
       '/media/power/power-slide-renewables.webp',
       '/media/power/power-slide-storage.webp',
       '/media/power/power-slide-services.webp',
-    ],
-    wideGallery: true,
+    ] : ['/content/power/grid-infographic.webp'],
+    wideGallery: showPowerCarousel,
     slideDuration: 3000,
     imageLabels: ['gallery.power.grid', 'gallery.power.renewables', 'gallery.power.storage', 'gallery.power.services'],
     imageCaptions: [

@@ -22,7 +22,7 @@
 
 .technologies { padding-block: var(--section); background: var(--light); }
 .technologyGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.technologyGrid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.technologyGrid:where(:has(> :nth-child(4):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .technology {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
