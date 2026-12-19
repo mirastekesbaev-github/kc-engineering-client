@@ -12,9 +12,12 @@ export const newsLogos: Partial<Record<NewsStory, string>> = {
 }
 
 // natural: show the whole image (posters, infographics) instead of cropping it to 4:3.
-type Photo = { src: string; width: number; height: number; natural?: boolean }
-type StoryMedia = { cover?: Photo; photos: Photo[]; video?: { src: string; poster: string } }
+type Photo = { src: string; width: number; height: number; natural?: boolean; hideCaption?: boolean }
+type StoryMedia = { cover?: Photo & { position?: string }; photos: Photo[]; video?: { src: string; poster: string } }
 
+const constructionRebar = { src: '/content/news/construction-materials/rebar.jpg', width: 1200, height: 1600, natural: true }
+const constructionCollage = { src: '/content/news/construction-materials/conference-collage.jpg', width: 1536, height: 1024 }
+const constructionConference = { src: '/content/news/construction-materials/conference-corrected.jpg', width: 1086, height: 1448, natural: true, hideCaption: true }
 const real1Meeting = { src: '/content/news/real-1/meeting.jpg', width: 1448, height: 1086 }
 const real1Infographic = { src: '/content/news/real-1/infographic.jpg', width: 1254, height: 1254, natural: true }
 const astanaMeeting = { src: '/content/news/astana-procurement/meeting.jpg', width: 1411, height: 1600 }
@@ -31,6 +34,10 @@ const newsAuthors: Partial<Record<NewsStory, Photo>> = {
 }
 
 const newsMedia: Partial<Record<NewsStory, StoryMedia>> = {
+  'construction-materials': {
+    cover: { ...constructionCollage, position: 'center 10%' },
+    photos: [constructionConference, constructionRebar],
+  },
   'real-1': { cover: real1Meeting, photos: [real1Meeting, real1Infographic] },
   'astana-procurement': { cover: astanaMeeting, photos: [astanaMeeting] },
   ekaterina: { cover: ekaterina, photos: [] },
@@ -71,17 +78,25 @@ function VideoPlayer({ src, poster, label }: { src: string; poster: string; labe
 }
 type Section = { title: string; text: string[] }
 
-function NewsGrid({ language, heading: Heading }: { language: Language; heading: 'h2' | 'h3' }) {
+function NewsGrid({ language, heading: Heading, stories }: { language: Language; heading: 'h2' | 'h3'; stories: readonly NewsStory[] }) {
   const { t } = useTranslation()
 
   return (
     <div className={styles.grid}>
-      {newsStories.map(story => (
+      {stories.map(story => (
         <article key={story} className={styles.card}>
           <Link to={newsArticleRoute(language, story)} className={styles.cardLink}>
             {newsMedia[story]?.cover ? (
               <div className={styles.coverPanel}>
-                <img className={story === 'ekaterina' ? styles.portrait : undefined} src={newsMedia[story].cover.src} alt="" width={newsMedia[story].cover.width} height={newsMedia[story].cover.height} loading="lazy" />
+                <img
+                  className={story === 'ekaterina' ? styles.portrait : undefined}
+                  src={newsMedia[story].cover.src}
+                  alt=""
+                  width={newsMedia[story].cover.width}
+                  height={newsMedia[story].cover.height}
+                  style={{ objectPosition: newsMedia[story].cover.position }}
+                  loading="lazy"
+                />
                 {newsLogos[story] && (
                   <span className={styles.coverLogo}>
                     {story === 'tongsheng' ? (
@@ -119,7 +134,7 @@ export function HomeNews({ language }: { language: Language }) {
           <h2 id={titleId}>{t('news.title')}</h2>
           <p className={styles.subtitle}>{t('news.subtitle')}</p>
         </div>
-        <NewsGrid language={language} heading="h3" />
+        <NewsGrid language={language} heading="h3" stories={newsStories.slice(0, 6)} />
         <div className={styles.archiveRow}>
           <Link className={styles.archive} to={route(language, 'news')}>
             {t('news.all')} <ArrowRightIcon />
@@ -137,7 +152,7 @@ export function NewsPage({ language, story }: { language: Language; story?: News
     return (
       <section className={styles.page}>
         <Container>
-          <NewsGrid language={language} heading="h2" />
+          <NewsGrid language={language} heading="h2" stories={newsStories} />
         </Container>
       </section>
     )
@@ -193,7 +208,7 @@ export function NewsPage({ language, story }: { language: Language; story?: News
                 {media.photos.map((photo, index) => (
                   <figure key={photo.src} className={photo.natural ? `${styles.mediaPhoto} ${styles.natural}` : styles.mediaPhoto}>
                     <img src={photo.src} alt={captions[index] ?? ''} width={photo.width} height={photo.height} loading="lazy" />
-                    {captions[index] && <figcaption>{captions[index]}</figcaption>}
+                    {!photo.hideCaption && captions[index] && <figcaption>{captions[index]}</figcaption>}
                   </figure>
                 ))}
                 {media.video && (
